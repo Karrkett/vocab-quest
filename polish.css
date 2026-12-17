@@ -120,3 +120,21 @@ button.trail-jump{display:none}
 .trail-node.is-current .trail-orb{outline:4px solid #ffdf844d;outline-offset:5px}
 #trailPath .trail-caption{white-space:normal;overflow-wrap:anywhere}
 #lab button:not(.plain):hover:enabled{transform:none}#lab{overflow-anchor:none}
+
+/* A pointer held over the previous answer must not highlight the next question. */
+:is(#game .grid,#lab .stack,#placement .stack) button:not(.gold):not(.picked):enabled {
+ --button:#fff;
+ background:#fff!important;
+ color:#183f39;
+ transform:none;
+ box-shadow:0 4px var(--button-depth);
+ -webkit-tap-highlight-color:transparent;
+ transition:none;
+}
+:is(#game .grid,#lab .stack,#placement .stack) button:not(.gold):is(.picked,:active):enabled {
+ background:#206c54!important;
+ color:white;
+ border-color:#17523f;
+ transform:translateY(3px);
+ box-shadow:0 1px #164936;
+}

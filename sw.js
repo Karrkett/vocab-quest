@@ -1,4 +1,4 @@
-const nameVQ='vocab-quest-2.3.0'
+const nameVQ='vocab-quest-2.3.1'
 self.oninstall=e=>e.waitUntil(caches.open(nameVQ).then(c=>c.addAll(['./','./index.html','./Mitr-Regular.ttf','./Mitr-SemiBold.ttf','./words.js','./trail.js','./trail.css','./polish.css','./art/frog.svg','./art/pond.svg','./art/icons.svg','./market.png','./night.png','./meadow.png','./icon.png','./large.png','./manifest.webmanifest'].map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vocab-quest-')&&k!==nameVQ).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{
