@@ -1,0 +1,34 @@
+main:has(#bottomNav:not([hidden])){padding-bottom:80px}
+#homePage{display:grid;gap:15px}
+.quest-banner{display:flex;align-items:center;gap:12px;color:#10655d}
+.quest-banner img{width:32%;max-width:145px}
+.quest-banner h1{margin:0;font-size:clamp(29px,7vw,45px)}
+button.quest-resume{display:grid;text-align:left;padding:20px;background:#08675a;color:white;border-color:#064e44;box-shadow:0 5px #064237}
+.quest-resume strong{font-size:28px}.quest-resume small{color:white}
+.quest-link{justify-self:center;min-height:44px}
+.quest-tiles,.quest-count,.match-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quest-tiles button,.quest-count>*{display:grid;place-items:center;gap:8px;min-height:90px;padding:10px;text-align:center;background:white;border-radius:17px;border:2px solid #c3ded2}
+.quest-tiles svg{width:34px;height:34px}
+.quest-breakdown{display:grid;gap:12px}
+.quest-breakdown button{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:white;border:1px solid #cce7dd;border-radius:18px 18px 0 0}
+#bottomNav button{min-height:48px;border:0;box-shadow:none;background:white;padding:3px;font-size:.84rem}
+#bottomNav button[aria-current=page]{background:#d8f5e7;color:#125147}
+#trail .trail-hero{display:none}
+#trail .trail-map,#trail .trail-tools{grid-row:1}
+@media(max-width:690px){#trail .trail-tools{grid-row:2}}
+#game .lesson-title{font-size:clamp(17px,4vw,23px);overflow-wrap:anywhere}
+#game:has(.lesson-title):before{height:85px}
+.match-columns button{overflow-wrap:anywhere}.match-columns [aria-pressed=true],.match-columns .matched{background:#c3f3dc!important}
+.order-picked,.order-bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}
+.order-picked{border-bottom:2px solid #c7e5dc;min-height:58px}
+.cross-grid{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:4px;margin:16px auto;width:max-content}
+.cross-grid input{width:100%;text-align:center;font-size:22px;text-transform:uppercase;border:2px solid #7fbcad;border-radius:8px}
+#miniBody>button{margin:5px}
+button.quest-resume:hover:enabled,button.quest-resume:active:enabled{--button:#096c60;background:#096c60!important;color:white}
+#studyTools:has(+ #game .lesson-title) #more{display:none}
+#game:has(.lesson-title) footer .gold{order:-1}
+#game .lesson-summary .gold{margin-bottom:8px}
+.word-picture{display:block;font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif!important;font-size:clamp(38px,10vw,64px);line-height:1.3;margin:8px auto 0}
+#game .picture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .picture-grid .word-picture{margin:0;font-size:clamp(30px,9vw,56px)}

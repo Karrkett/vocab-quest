@@ -51,6 +51,10 @@ with sync_playwright() as p:
         page.locator('#guest').wait_for()
         fits(page,'welcome')
         page.locator('#guest').click()
+        fits(page,'home')
+        page.locator('.quest-resume').click()
+        assert page.locator('#count').inner_text()=='คำที่ 3 / 5'
+        page.locator('.study-back').click()
         assert page.locator('#xp').inner_text().endswith('120 XP')
         assert page.locator('.trail-pill').inner_text().strip()=='1 / 200 ผ่าน'
         assert page.locator('.trail-node.is-passed').count()==1
@@ -111,9 +115,10 @@ with sync_playwright() as p:
         fits(page,'placement result')
         page.locator('#placementGo').click()
         assert '170 XP' in page.locator('#xp').inner_text()
-        page.get_by_role('button',name='แนวข้อสอบ / เกมเสริม').click()
+        page.locator('#bottomNav button').first.click()
+        page.get_by_role('button',name='ฝึกข้อสอบ',exact=True).click()
         fits(page,'activities')
-        page.get_by_role('button',name='TOEFL · ศัพท์เชิงวิชาการ').click()
+        page.get_by_role('button',name='TOEFL',exact=True).click()
         page.get_by_role('button',name='ชุดที่ 1',exact=True).click()
         fits(page,'TOEFL')
         for j in range(5):
@@ -125,7 +130,8 @@ with sync_playwright() as p:
         page.get_by_role('button',name='ไทย → อังกฤษ',exact=True).click()
         fits(page,'reverse')
         page.keyboard.press('Escape')
-        page.get_by_role('button',name='แนวข้อสอบ / เกมเสริม').click()
+        page.locator('#bottomNav button').first.click()
+        page.get_by_role('button',name='เกมฝึกศัพท์',exact=True).click()
         page.get_by_role('button',name='สะกดคำอังกฤษ',exact=True).click()
         fits(page,'spelling')
         page.get_by_role('textbox',name='สะกดคำ',exact=True).fill('word')
@@ -133,6 +139,7 @@ with sync_playwright() as p:
         assert '2/10' in page.locator('#lab .row b').inner_text()
         page.keyboard.press('Escape')
         page.reload()
+        page.locator('#bottomNav button').nth(1).click()
         assert page.locator('#xp').inner_text().endswith('170 XP')
         assert page.locator('.trail-pill').inner_text().strip()=='1 / 6 ผ่าน'
         page.locator('.trail-legacy summary').click()

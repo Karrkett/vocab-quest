@@ -1,0 +1,114 @@
+const wordPictures = {
+ water:'💧', bread:'🍞', rice:'🍚', milk:'🥛', egg:'🥚',
+ apple:'🍎', banana:'🍌', orange:'🍊', cheese:'🧀', key:'🔑',
+ bag:'👜', book:'📕', door:'🚪', phone:'📱', cat:'🐈', dog:'🐕',
+ sun:'☀️', moon:'🌙', fish:'🐟', bird:'🐦', car:'🚗', bus:'🚌'
+}
+function picture(w){
+ return wordPictures[w[0]] ? '<span class="word-picture" aria-hidden="true">'+wordPictures[w[0]]+'</span>' : ''
+}
+function showHomePage(view='home'){
+ trailSetView(view)
+ const page=el('homePage')
+ const tile=(icon,label,action)=>'<button onclick="'+action+'">'+vIcon(icon)+'<span>'+label+'</span></button>'
+ const banner=(title)=>'<div class="quest-banner"><img src="./art/frog.svg" alt=""><h1>'+title+'</h1></div>'
+ if(view==='home'){
+  const card=state.card||0
+  page.innerHTML=banner('Vocab Quest')+
+   '<button class="quest-resume" onclick="learn(state.card||0)"><strong>'+ (Object.keys(state.positions).length>1||state.xp||unit||card?'เรียนต่อ':'เริ่มเรียน')+'</strong><span>บทที่ '+(unit+1)+' · '+lessonName(unit)+'</span><small>คำที่ '+(card+1)+' / 5</small></button>'+
+   '<button class="plain quest-link" onclick="trailBack(false)">ดูบทเรียนทั้งหมด ›</button>'+
+   '<div class="quest-tiles">'+tile('game','เกมฝึกศัพท์',"showHomePage('games')")+tile('book','ฝึกข้อสอบ',"showHomePage('exams')")+'</div>'
+ }else if(view==='games'){
+  page.innerHTML=banner('เกมฝึกศัพท์')+'<div class="quest-tiles">'+
+   tile('game','จับคู่',"miniGame('match')")+tile('book','เรียงประโยค',"miniGame('order')")+tile('flag','Crossword',"miniGame('cross')")+
+   tile('arrow','ทบทวนคำที่พลาด','reviewWords()')+tile('sound','ไทย → อังกฤษ','activities();run(1)')+
+   tile('book','สะกดคำอังกฤษ','activities();run(2)')+tile('game','อังกฤษ → ไทย','start()')+'</div>'
+ }else if(view==='exams'){
+  page.innerHTML=banner('ฝึกข้อสอบ')+'<div class="quest-tiles">'+['TOEIC','IELTS','TOEFL','KMITL-TEP','พื้นฐาน'].map(key=>tile('book',key,"openExam('"+key+"')")).join('')+'</div>'
+ }else{
+  const learned=new Set(state.seen)
+  for(const [key,scores] of Object.entries(state.best)){
+   for(const [index,score] of Object.entries(scores)){
+    if(score>=4)sets[key].slice(Number(index)*5,Number(index)*5+5).forEach(word=>learned.add(word[0]))
+   }
+  }
+  page.innerHTML=banner('ความคืบหน้า')+'<div class="quest-count"><div><b>'+learned.size.toLocaleString()+' / '+new Set(data.map(w=>w[0])).size.toLocaleString()+'</b><span>คำที่เรียนแล้ว</span></div><button onclick="reviewWords()"><b>'+state.miss.length+'</b><span>คำรอทบทวน</span></button></div><div class="quest-breakdown">'+['พื้นฐาน','TOEIC','IELTS'].map(key=>{
+   const count=new Set(sets[key].filter(w=>learned.has(w[0])).map(w=>w[0])).size
+   return '<button onclick="trailCourse(\''+key+'\')"><b>'+key+'</b><span>'+count+' / '+sets[key].length+' คำ</span></button>'
+  }).join('')+'</div>'
+ }
+ window.scrollTo(0,0)
+ page.querySelector('h1')?.setAttribute('tabindex','-1')
+ page.querySelector('h1')?.focus({preventScroll:true})
+}
+function openExam(key){
+ activities()
+ examPart(key,Object.keys(training).indexOf(key))
+}
+function reviewWords(){
+ const words=new Map(data.map(w=>[w[0],w]))
+ deck=shuffle(state.miss.filter(w=>words.has(w)).map(w=>words.get(w))).slice(0,10)
+ if(!deck.length){showHomePage('progress');return}
+ lessonQuiz=false;i=score=0;question()
+}
+function miniGame(kind){
+ activities()
+ lab.innerHTML='<div class="row"><h2></h2><button onclick="lab.close()">ปิด</button></div><div id="miniBody"></div><p id="miniStatus" role="status"></p>'
+ const body=el('miniBody'), status=el('miniStatus')
+ lab.querySelector('h2').textContent={match:'จับคู่',order:'เรียงประโยค',cross:'Crossword'}[kind]
+ function finish(message){
+  status.textContent=message
+  body.insertAdjacentHTML('beforeend','<button class="gold" onclick="miniGame(\''+kind+'\')">เล่นอีกครั้ง</button>')
+ }
+ if(kind==='match'){
+  const used=new Set()
+  const words=shuffle(group()).filter(w=>!used.has(w[2])&&used.add(w[2])).slice(0,4)
+  let pick=null, remaining=words.length
+  const columns=[words,shuffle(words)]
+  body.className='match-columns'
+  columns.forEach((items,side)=>{
+   const col=document.createElement('div');col.className='stack';body.append(col)
+   items.forEach(w=>{
+    const b=document.createElement('button');b.textContent=w[side?2:0];b.lang=side?'th':'en';b.setAttribute('aria-pressed','false');col.append(b)
+    b.onclick=()=>{
+     if(!pick||pick.side===side){
+      pick?.b.setAttribute('aria-pressed','false');pick={b,side,w};b.setAttribute('aria-pressed','true');return
+     }
+     if(pick.w===w){b.disabled=pick.b.disabled=true;b.classList.add('matched');pick.b.classList.add('matched');status.textContent='จับคู่ถูกแล้ว';if(!--remaining)finish('จับคู่ครบแล้ว')}
+     else status.textContent='ลองจับคู่อีกครั้ง'
+     pick.b.setAttribute('aria-pressed','false');pick=null
+    }
+   })
+  })
+ }else if(kind==='order'){
+  const examples=[['ฉันดื่มน้ำทุกวัน','I drink water every day.'],['กุญแจของฉันอยู่ไหน','Where is my key?'],['ฉันขอกาแฟหนึ่งแก้ว','I would like a coffee.'],['รถไฟออกตอนเก้าโมง','The train leaves at nine.']]
+  const [thai,english]=examples[orderIndex++%examples.length]
+  const words=english.split(' '), chosen=[]
+  body.innerHTML='<p></p><div class="order-picked" aria-label="คำที่เลือก"></div><div class="order-bank"></div><button id="orderCheck" class="gold">ตรวจคำตอบ</button><button id="orderHint">ดูตัวอย่าง</button>'
+  body.querySelector('p').textContent=thai
+  const picked=body.querySelector('.order-picked')
+  function render(){picked.replaceChildren(...chosen.map(b=>{
+   const undo=document.createElement('button');undo.textContent=b.textContent;undo.onclick=()=>{chosen.splice(chosen.indexOf(b),1);b.disabled=false;render()};return undo
+  }))}
+  shuffle(words).forEach(word=>{const b=document.createElement('button');b.textContent=word;b.onclick=()=>{chosen.push(b);b.disabled=true;render()};body.querySelector('.order-bank').append(b)})
+  el('orderHint').onclick=()=>status.textContent=english
+  el('orderCheck').onclick=()=>{if(chosen.map(b=>b.textContent).join(' ')===english){body.querySelectorAll('button').forEach(b=>b.disabled=true);finish('เรียงประโยคถูกแล้ว')}else status.textContent='แตะคำที่เลือกเพื่อจัดลำดับใหม่'}
+ }else{
+  const puzzles=[{across:'BAG',down:'BED',a:'กระเป๋า',d:'เตียง'}, {across:'PEN',down:'PET',a:'ปากกา',d:'สัตว์เลี้ยง'}, {across:'CAT',down:'CUP',a:'แมว',d:'ถ้วย'}]
+  const q=puzzles[crossIndex++%puzzles.length]
+  body.innerHTML='<p>แนวนอน · '+q.a+'<br>แนวตั้ง · '+q.d+'</p><div class="cross-grid"></div><button id="crossCheck" class="gold">ตรวจคำตอบ</button><button id="crossHint">ใบ้ตัวแรก</button>'
+  const cells=[[0,0],[0,1],[0,2],[1,0],[2,0]].map(([row,col])=>{
+   const input=document.createElement('input')
+   input.setAttribute('aria-label','แถว '+(row+1)+' ช่อง '+(col+1))
+   input.maxLength=1;input.lang='en';input.autocomplete='off';input.style.gridRow=row+1;input.style.gridColumn=col+1
+   body.querySelector('.cross-grid').append(input);return input
+  })
+  el('crossHint').onclick=()=>{cells[0].value=q.across[0];cells[1].focus()}
+  el('crossCheck').onclick=()=>{
+   const letters=cells.map(c=>c.value.toUpperCase())
+   if(letters.slice(0,3).join('')===q.across&&[letters[0],...letters.slice(3)].join('')===q.down){body.querySelectorAll('input,button').forEach(b=>b.disabled=true);finish('เติมคำครบแล้ว')}
+   else status.textContent='ลองตรวจตัวอักษรอีกครั้ง'
+  }
+ }
+}
+let orderIndex=0,crossIndex=0

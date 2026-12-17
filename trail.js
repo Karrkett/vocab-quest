@@ -58,8 +58,15 @@ function safeSkipped(raw){
   Array.isArray(raw?.[key])?[...new Set(raw[key].filter(v=>Number.isInteger(v)&&v>=0&&v<words.length/5))]:[]]));
 }
 function trailSetView(view){
- const on=view==='trail';
- trail.hidden=!on;game.hidden=on;el('modes').hidden=on;el('studyTools').hidden=on;
+ const studying=view==='study'
+ trail.hidden=view!=='trail';el('homePage').hidden=studying||view==='trail'
+ game.hidden=!studying;el('modes').hidden=true;el('studyTools').hidden=!studying
+ el('bottomNav').hidden=studying
+ for(const [i,key] of ['home','trail','progress'].entries()){
+  const button=el('bottomNav').children[i]
+  if(view===key)button.setAttribute('aria-current','page')
+  else button.removeAttribute('aria-current')
+ }
 }
 function trailHome(move=false){
  trailSetView('trail');
@@ -67,7 +74,7 @@ function trailHome(move=false){
  const tab=trailLevels.map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');
  const legacy=['พื้นฐาน','TOEIC','IELTS'].map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');
  trail.innerHTML=`<section class="trail-hero" aria-labelledby="trailHeading"><img src="./art/frog.svg" alt="" fetchpriority="high" width="470" height="360"><div><span>${vIcon("compass")} VOCAB QUEST</span><h1 id="trailHeading">แผนที่นักสำรวจ</h1><p>ตามเจ้ากบหมวกแดงไปเก็บศัพท์ทีละด่าน</p><button class="trail-jump" type="button" onclick="trailChoose()">${vIcon("compass")} เลือกระดับ</button></div></section>
- <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2 id="trailChooseHeading" tabindex="-1">เลือกจุดเริ่มต้น</h2><p>ฝึกระดับละ 30 คำ · เลือกได้ทุกระดับ</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">${vIcon("compass")} ลองวัดระดับคำศัพท์</button><button type="button" onclick="activities()">${vIcon("game")} แนวข้อสอบ / เกมเสริม</button><button type="button" class="tep" onclick="activities();examPart('KMITL-TEP',Object.keys(training).indexOf('KMITL-TEP'))">${vIcon("book")} KMITL-TEP</button></div></section>
+ <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2 id="trailChooseHeading" tabindex="-1">เลือกจุดเริ่มต้น</h2><p>ฝึกระดับละ 30 คำ · เลือกได้ทุกระดับ</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">${vIcon("compass")} ลองวัดระดับคำศัพท์</button></div></section>
  <section class="trail-card trail-map" aria-label="เส้นทางบทเรียน"><div class="trail-title"><div><span class="trail-kicker">${vIcon("flag")} เส้นทางปัจจุบัน</span><h2 id="trailMapHeading" tabindex="-1">${track} · แผนที่บทเรียน</h2></div><span class="trail-pill">${vIcon("trophy")} ${passed} / ${total} ผ่าน</span></div>
  <progress class="trail-progress" aria-label="บทเรียนที่ผ่าน" value="${passed}" max="${total}"></progress><div id="trailPath"></div><div class="trail-controls"><button type="button" class="arrow-back" onclick="trailFlip(-1)" ${trailOffset<=0?'disabled':''}>${vIcon("arrow")} ช่วงก่อน</button><button type="button" onclick="openMapView()">${vIcon("search")} ค้นหาบท</button><button type="button" onclick="trailFlip(1)" ${trailOffset+trailSize>=total?'disabled':''}>ช่วงถัดไป ${vIcon("arrow")}</button></div></section>`;
  const area=el('trailPath');
@@ -91,7 +98,7 @@ function trailHome(move=false){
   node.querySelector('b').textContent=lessonName(index);node.querySelector('small').textContent=label;
   node.onclick=()=>trailLesson(index);area.append(node);
  }
- if(move)el('trailHeading').scrollIntoView({block:'start'});
+ if(move)el('trailMapHeading').scrollIntoView({block:'start'});
 }
 function trailLesson(index){
  if(index===unit){learn(state.card||0,true);return}

@@ -89,9 +89,9 @@ details{background:white!important}
 #game:has(.grid) .tag{font-size:11px;padding:2px}
 #game .grid button{font-size:16px}
 @media(max-width:480px){#game:has(.grid) h1{margin-top:0;max-width:100%}#game:has(.grid) .grid button{min-height:43px;padding:5px}#game:has(.grid) h3{margin:2px}#game:has(.grid) .row{height:30px}}
-</style><link rel="stylesheet" href="./trail.css"><link rel="stylesheet" href="./polish.css"><link rel="stylesheet" href="./redesign.css">
+</style><link rel="stylesheet" href="./trail.css"><link rel="stylesheet" href="./polish.css"><link rel="stylesheet" href="./redesign.css"><link rel="stylesheet" href="./home.css">
 <dialog id=placement aria-label="ประเมินระดับคำศัพท์"></dialog><dialog id=lab aria-label="เกมและข้อสอบ"></dialog><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">คลังศัพท์</button></nav></header>
-<main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><section id="trail" hidden></section><nav id="modes" aria-label="เลือกโหมด">
+<main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><section id="homePage" hidden></section><section id="trail" hidden></section><nav id="bottomNav" aria-label="เมนูหลัก" hidden><button onclick="showHomePage()">หน้าแรก</button><button onclick="trailBack(false)">บทเรียน</button><button onclick="showHomePage('progress')">ความคืบหน้า</button></nav><nav id="modes" aria-label="เลือกโหมด">
 <button id="playMode" aria-label="เล่นเกม" onclick="if(!playing)start()"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6h10q3 0 4 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 4-6Z M6 11h4 M8 9v4 M15 12h.1 M18 10h.1"/></svg>เล่นเกม</span><small id="playLabel">สุ่มคำศัพท์ 10 ข้อ</small></button>
 <button id="studyMode" aria-label="เรียนศัพท์" onclick="if(playing)learn(state.card||0,true)"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>เรียนศัพท์</span><small id="studyLabel">บทละ 5 คำ</small></button></nav><section id="studyTools"><div class="study-nav"><button class="study-back" onclick="trailBack()">แผนที่บทเรียน</button></div><button id=more onclick="activities()">เกมเพิ่มเติม · แนวข้อสอบ ›</button><div class=row><select id=exam aria-label="หมวดคำศัพท์" onchange="changeCategory()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div></section><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
  Copyright (c)  2003 National Electronics and Computer Technology Center (NECTEC).
@@ -202,7 +202,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
 <div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v2.4.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v2.5.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -315,8 +315,13 @@ function question(){
 if(i===0)answers=[]
 showMode(true)
 points();pick=-1;done=false;bar.max=deck.length;bar.value=i;count.textContent='ข้อ '+Math.min(i+1,deck.length)+' / '+deck.length
-if(i===deck.length){finishRound();game.innerHTML=pet.innerHTML+'<h2>จบรอบแล้ว!</h2><h1>'+score+' / '+i+'</h1><p>ได้รับ '+score*10+' XP</p><footer>'+reviewButton()+'<button class=gold onclick="lessonQuiz?practice():start()">เล่นรอบใหม่ ↻</button></footer>';game.innerHTML+='<p><button onclick="learn()">เรียนซ้ำ</button> '+(lessonQuiz&&unit+1<pool().length/5?'<button onclick="unit++;learn()">เรียนบทต่อไป →</button>':'')+'</p>';showResults();return}
+if(i===deck.length){finishRound();game.innerHTML=pet.innerHTML+'<h2>จบรอบแล้ว!</h2><h1>'+score+' / '+i+'</h1><p>ได้รับ '+score*10+' XP</p><footer>'+reviewButton()+'<button class=gold onclick="lessonQuiz?practice():start()">เล่นรอบใหม่ ↻</button></footer>';game.innerHTML+='<p class="lesson-summary"><button onclick="learn()">เรียนซ้ำ</button> '+(lessonQuiz&&unit+1<pool().length/5?'<button class="gold" onclick="unit++;learn()">เรียนบทต่อไป →</button>':'')+'</p>';showResults();return}
 let w=deck[i];let seen=new Set([w[2]]);options=shuffle([w,...shuffle(lessonQuiz?group():pool()).filter(v=>!seen.has(v[2])&&seen.add(v[2])).slice(0,3)])
+const illustrated=options.every(v=>wordPictures[v[0]])
+if(lessonQuiz&&illustrated){
+ game.innerHTML=`<h3>ฟังแล้วเลือกภาพ</h3><button onclick="say()">${vIcon('sound')} ฟังคำศัพท์</button><div class="grid picture-grid">${options.map((v,j)=>'<button aria-label="'+v[2]+'" onclick="choose('+j+',this)">'+picture(v)+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">ดูคำใบ้</button><small>เฉลยท้ายรอบ</small></footer>`
+ return
+}
 game.innerHTML=`<div class=row><span class=tag>${vIcon('flag')} ${exam.value}</span><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1 aria-live="polite">${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+',this)"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">${vIcon('bulb')} ดูคำใบ้</button><small>แตะเพื่อตอบ · เฉลยท้ายรอบ</small></footer>`
 }
 function say(sentence=false){if(!window.speechSynthesis)return alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน');let u=new SpeechSynthesisUtterance(deck[i][sentence?3:0]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
@@ -433,14 +438,17 @@ let unit=0,lessonQuiz=false
 function meta(w){return notes[data.indexOf(w)]}
 function group(){return pool().slice(unit*5,unit*5+5)}
 function learn(n=0,resuming=false){
+ const word=group()[n][0]
+ const first=!state.seen.includes(word)
+ if(first)state.seen.push(word)
  state.positions[exam.value]={unit,card:n}
  Object.assign(state,{subject:exam.value,unit,card:n})
- if(!resuming)save()
+ if(!resuming||first)save()
 
 showMode(false);lessonQuiz=false;points();deck=group();i=n;bar.max=5;bar.value=i+1;count.textContent='คำที่ '+(i+1)+' / 5'
 let w=deck[i], [sound,translation]=meta(w)
-game.innerHTML=`<div class=row><button id=openMap onclick="openMapView()"><span>บท ${unit+1} · ${lessonName(unit)}<small>${passedCount()} / ${pool().length/5} บทที่ผ่าน</small></span><strong>เช็กอินบทเรียน ›</strong></button></div>
-<p>ฟังแล้วลองพูดตามทีละคำ</p><h1>${w[0]}</h1>
+game.innerHTML=`<h2 class="lesson-title">บทที่ ${unit+1} · ${lessonName(unit)}</h2>
+${picture(w)}<h1>${w[0]}</h1>
 <small>${w[3]?'อ่านใกล้เคียงว่า':'เสียงอ่าน'} ${sound}</small><p><button onclick="say()">${vIcon('sound')} ฟังคำอ่าน</button></p>
 <h2>${w[2]} <small>(${({noun:'คำนาม',verb:'คำกริยา',adjective:'คำคุณศัพท์',adverb:'คำกริยาวิเศษณ์'})[w[1]]})</small></h2>
 <div style="background:#e8f4ff;border-radius:14px;padding:15px;line-height:1.7">${w[3]?`${w[3].replace(w[0],'<b style="color:#50339e">'+w[0]+'</b>')}<br>${translation}<br><button class=plain onclick="say(true)">${vIcon('sound')} ฟังทั้งประโยค</button>`:`<button onclick="this.textContent='${w[0].split('').join(' · ')}'">ฝึกสะกดทีละตัว</button>`}</div>
@@ -451,6 +459,8 @@ let s
 function refresh(){xp.textContent='';game.innerHTML=''}
 function restore(progress){
  state=progress
+ const known=new Set(data.map(w=>w[0]))
+ state.seen=Array.isArray(state.seen)?[...new Set(state.seen.filter(w=>known.has(w)))]:[]
  const positions={}
  for(const [k,words] of Object.entries(sets)){
   const v=state.positions?.[k]
@@ -482,7 +492,7 @@ function enter(person,state){
  epoch++;user=person;s=state;restore(state);failed=false
  el('who').textContent=person?(person.displayName||person.email||'ผู้เล่น'):local('questNick','ผู้เยี่ยมชม')
  el('gate').close();el('panel').hidden=false;el('profile').hidden=false;book.disabled=false
- statusText(person?'บัญชีออนไลน์':'ผู้เยี่ยมชม · บันทึกในเครื่อง');points();trailBack(false)
+ statusText(person?'บัญชีออนไลน์':'ผู้เยี่ยมชม · บันทึกในเครื่อง');points();showHomePage()
 }
 function guest(){
  const nick=el('nick').value.trim()||'ผู้เยี่ยมชม'
@@ -502,7 +512,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.4.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.5.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
@@ -557,7 +567,7 @@ async function importSave(file){
   if(game!=='VocabQuest'||version!==1||!nat(xp)||!Array.isArray(miss)||miss.length>data.length||!miss.every(w=>words.has(w))||
    typeof subject!=='string'||!Object.hasOwn(sets,subject)||!nat(unit)||!nat(card)||card>=5||unit*5+card>=sets[subject].length)throw Error()
   if(!confirm('แทนที่ข้อมูลปัจจุบันด้วย '+xp+' XP · '+subject+' บทที่ '+(unit+1)+'?'))return
-  const next={xp,miss,subject,unit,card,positions:progress.positions,best:cleanBest(progress.best),skipped:safeSkipped(progress.skipped)}
+  const next={xp,miss,subject,unit,card,positions:progress.positions,seen:progress.seen,best:cleanBest(progress.best),skipped:safeSkipped(progress.skipped)}
   if(user){pop.close();enter(user,next);save();return}
   if(!put('quest.previous',s)||!put('quest',next))return alert('พื้นที่ไม่พอ บันทึกไม่ได้')
   pop.close()
@@ -580,7 +590,7 @@ async function boot(){
  finally{busy(false)}
  if(local('questMode','')==='guest'&&!auth?.currentUser)guest()
 }
-</script><script src="./trail.js"></script><script>
+</script><script src="./trail.js"></script><script src="./home.js"></script><script>
 book.insertAdjacentHTML("afterbegin",vIcon("book")+" ");
 el("studyTools").querySelector(".study-back").insertAdjacentHTML("afterbegin",vIcon("arrow")+" ");
 boot()

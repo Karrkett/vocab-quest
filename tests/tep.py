@@ -19,7 +19,7 @@ with sync_playwright() as a:
   p.click('#guest')
   p.evaluate("trailCourse('A2');trailLesson(2);learn(3);trailBack();trailCourse('B1')")
   p.reload()
-  p.wait_for_selector('#trailPath')
+  p.locator('#bottomNav button').nth(1).click()
   p.evaluate("trailCourse('A2')")
   assert p.evaluate('[state.subject,state.unit,state.card]')==['A2',2,3]
   assert p.evaluate('new Set(trailLevels.flatMap(k=>sets[k])).size')==180
@@ -31,7 +31,9 @@ with sync_playwright() as a:
     })
   }))""")
   for part in range(3):
-   p.click('.tep')
+   p.locator('#bottomNav button').first.click()
+   p.get_by_role('button',name='ฝึกข้อสอบ',exact=True).click()
+   p.get_by_role('button',name='KMITL-TEP',exact=True).click()
    p.locator('#lab .stack button').nth(part).click()
    for j in range(5):
     p.wait_for_function('(j)=>document.querySelector("#lab .row b")?.textContent.includes((j+1)+"/5")',arg=j)
