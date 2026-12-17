@@ -7,6 +7,14 @@ const wordPictures = {
 function picture(w){
  return wordPictures[w[0]] ? '<span class="word-picture" aria-hidden="true">'+wordPictures[w[0]]+'</span>' : ''
 }
+function homeLevels(){
+ const levels=['พื้นฐาน',...trailLevels]
+ const chips=levels.map(key=>{
+  const active=key===exam.value
+  return '<button data-home-level="'+key+'" aria-pressed="'+active+'">'+key+'</button>'
+ }).join('')
+ return '<section class="home-levels" aria-labelledby="home-level-title"><h2 id="home-level-title">เลือกระดับ</h2><div class="home-level-grid">'+chips+'</div></section>'
+}
 function showHomePage(view='home'){
  trailSetView(view)
  const page=el('homePage')
@@ -14,8 +22,8 @@ function showHomePage(view='home'){
  const banner=(title)=>'<div class="quest-banner"><img src="./art/frog.svg" alt=""><h1>'+title+'</h1></div>'
  if(view==='home'){
   const card=state.card||0
-  page.innerHTML=banner('Vocab Quest')+
-   '<button class="quest-resume" onclick="learn(state.card||0)"><strong>'+ (Object.keys(state.positions).length>1||state.xp||unit||card?'เรียนต่อ':'เริ่มเรียน')+'</strong><span>บทที่ '+(unit+1)+' · '+lessonName(unit)+'</span><small>คำที่ '+(card+1)+' / 5</small></button>'+
+  page.innerHTML=banner('Vocab Quest')+homeLevels()+
+   '<button class="quest-resume" onclick="learn(state.card||0)"><strong>'+ (Object.keys(state.positions).length>1||state.xp||unit||card?'เรียนต่อ':'เริ่มเรียน')+'</strong><span>บทที่ '+(unit+1)+' · '+lessonName(unit)+'</span><small>คำที่ '+(card+1)+ ' / 5 · '+exam.value+'</small></button>'+
    '<button class="plain quest-link" onclick="trailBack(false)">ดูบทเรียนทั้งหมด ›</button>'+
    '<div class="quest-tiles">'+tile('game','เกมฝึกศัพท์',"showHomePage('games')")+tile('book','ฝึกข้อสอบ',"showHomePage('exams')")+'</div>'
  }else if(view==='games'){
@@ -36,6 +44,17 @@ function showHomePage(view='home'){
    const count=new Set(sets[key].filter(w=>learned.has(w[0])).map(w=>w[0])).size
    return '<button onclick="trailCourse(\''+key+'\')"><b>'+key+'</b><span>'+count+' / '+sets[key].length+' คำ</span></button>'
   }).join('')+'</div>'
+ }
+ for(const choice of page.querySelectorAll('[data-home-level]')){
+  choice.onclick=()=>{
+   const key=choice.dataset.homeLevel
+   if(key===exam.value)return
+   exam.value=key
+   resumeTrack()
+   save()
+   showHomePage()
+   page.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+  }
  }
  window.scrollTo(0,0)
  page.querySelector('h1')?.setAttribute('tabindex','-1')

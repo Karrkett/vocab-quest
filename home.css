@@ -38,3 +38,18 @@ button.quest-resume:hover:enabled,button.quest-resume:active:enabled{--button:#0
 #game .picture-grid .word-picture{margin:0;font-size:clamp(30px,9vw,56px)}
 #game:has(.lesson-title) footer{align-items:stretch}
 #game:has(.lesson-title) footer button{padding-inline:5px}
+
+.home-levels{
+ background:#fff;
+ border:1px solid #c3ded2;
+ border-radius:18px;
+ padding:12px;
+}
+.home-levels h2{font-size:1.05rem;margin:0 0 9px;color:#105752}
+.home-level-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.home-level-grid button{min-height:44px;padding:3px;font-size:.85rem}
+.home-level-grid button[aria-pressed=true]{--button:#126c5f;--button-edge:#0a574b;--button-depth:#074538;color:#fff}
+@media(max-width:690px){
+ #trail .trail-tools{grid-row:1}
+ #trail .trail-map{grid-row:2}
+}
