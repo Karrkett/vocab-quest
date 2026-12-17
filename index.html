@@ -46,11 +46,54 @@ h1,.grid button{overflow-wrap:anywhere}.grid button{min-width:0}.grid{grid-templ
 #openMap strong{font: bold 14px Arial}
 #passport .row{justify-content:space-between}
 body,body *,button,input,select,textarea,option{font-family:Mitr,Arial,Tahoma,sans-serif!important}
+body{--ink:#105dc8;--wash:#dcf3ff;--scene:url(meadow.png);background:linear-gradient(160deg,#fff,var(--wash) 65%) fixed;min-height:100vh;color:#142846}
+header{background:white;border:0;box-shadow:0 3px 16px #16294b0c}
+main{margin:14px auto 36px}
+#pet img,.mascot{width:38px;height:38px;object-fit:cover;border-radius:50%;vertical-align:middle}
+button,select,input,#gate input,#passport input{background:white;border:2px solid var(--ink);border-radius:18px;box-shadow:none;color:#122445}
+button:hover:enabled{background:var(--wash);transform:none}
+button:focus-visible{outline:3px solid #f3b535;outline-offset:2px}
+dialog,#passport,.box{background:var(--wash);border:0;box-shadow:0 10px 32px #1e315717;border-radius:24px}
+dialog::backdrop{background:#122c4966;backdrop-filter:blur(7px)}
+#gate:before,#lab:before,#pop:before,#game:before,#passport .top:before{content:"";display:block;background:var(--scene) center/cover;aspect-ratio:3;border-radius:18px;margin-bottom:12px}
+#gate:before{background-image:url(meadow.png)}
+#gate h2{margin:4px 0}
+#lab,#pop{max-height:93dvh;padding:16px}
+#passport .top:before{height:10dvh;margin:0 auto 6px;max-width:100%}
+#passport .top,#filters [aria-pressed=true],#modes button[aria-pressed=true],body .gold:enabled,body button.picked:enabled,body button:active:enabled{background:var(--ink)!important;color:white;box-shadow:none}
+#passport .top button{background:white}
+#modes button[aria-pressed=false],#openMap,#lessons .active{background:white;color:var(--ink);border-color:var(--ink)}
+#lessons b,#lessons em,.tag,.plain{color:var(--ink)}
+#lessons b,.tag{background:var(--wash)}
+#lessons .active b{background:var(--ink);color:white}
+#profile{margin-bottom:6px}
+#modes{margin-bottom:10px}
+#modes button{min-height:60px;padding:5px}
+#more{width:100%;margin-bottom:10px;padding:7px;color:var(--ink)}
+progress{border:0;height:12px;accent-color:var(--ink)}
+progress::-webkit-progress-value{background:var(--ink)}
+#passport progress::-webkit-progress-value{background:#52da94}
+.box{margin-top:10px;padding:0 15px 14px}
+#game:before{margin:0 -15px 8px;border-radius:24px 24px 45% 45% / 24px 24px 12% 12%}
+.grid,.stack{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+.grid button,.stack button{font-size:18px;min-height:46px;padding:7px;justify-content:center;text-align:center;border-radius:24px;overflow-wrap:anywhere}
+.grid b{display:none}
+.stack form>*{width:100%;padding:12px;margin-bottom:8px;font-size:16px}
+#lab article{white-space:pre-line;overflow-wrap:anywhere;padding:12px;margin-top:8px;border-radius:14px}
+h1{margin:3px 0;font-size:clamp(28px,7vw,40px)}h3{margin:6px 0 12px}
+footer{margin:10px 0 0;flex-wrap:wrap}
+small{color:#43516b;font-size:14px}
+details{background:white!important}
+@media(max-width:400px){header{height:54px}#pet{display:none}#book{font-size:12px}#xp{font-size:12px}#profile button{font-size:12px}main{margin-top:6px}}
+#game:has(.grid) h1{margin-top:0;max-width:65%;margin-inline:auto;font-size:26px}
+#game:has(.grid) .tag{font-size:11px;padding:2px}
+#game .grid button{font-size:16px}
+@media(max-width:480px){#game:has(.grid) h1{margin-top:0;max-width:100%}#game:has(.grid) .grid button{min-height:43px;padding:5px}#game:has(.grid) h3{margin:2px}#game:has(.grid) .row{height:30px}}
 </style>
-<canvas></canvas><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
+<dialog id=lab aria-label="เกมและข้อสอบ"></dialog><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
 <main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><nav id="modes" aria-label="เลือกโหมด">
 <button id="playMode" aria-label="เล่นเกม" onclick="if(!playing)start()"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6h10q3 0 4 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 4-6Z M6 11h4 M8 9v4 M15 12h.1 M18 10h.1"/></svg>เล่นเกม</span><small id="playLabel">สุ่มคำศัพท์ 10 ข้อ</small></button>
-<button id="studyMode" aria-label="เรียนศัพท์" onclick="if(playing)learn(state.card||0,true)"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>เรียนศัพท์</span><small id="studyLabel">บทละ 5 คำ</small></button></nav><div class=row><select id=exam aria-label="หมวดคำศัพท์" onchange="changeCategory()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
+<button id="studyMode" aria-label="เรียนศัพท์" onclick="if(playing)learn(state.card||0,true)"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>เรียนศัพท์</span><small id="studyLabel">บทละ 5 คำ</small></button></nav><button id=more onclick="activities()">เกมเพิ่มเติม · แนวข้อสอบ ›</button><div class=row><select id=exam aria-label="หมวดคำศัพท์" onchange="changeCategory()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
  Copyright (c)  2003 National Electronics and Computer Technology Center (NECTEC).
 All rights reserved.
 LICENSE AGREEMENT
@@ -159,7 +202,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
 <div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v1.4.1</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v2.0.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -171,21 +214,73 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <button id=leave onclick="logout()" hidden>ออกจากระบบ</button>
 </dialog>
 <script src="./words.js"></script><script>
-const c=document.querySelector('canvas'),g=c.getContext('2d')
-function paint(){
-let W=c.width=Math.ceil(innerWidth/4),H=c.height=Math.ceil(innerHeight/4),seed=42,r=()=> (seed=seed*16807%2147483647)/2147483647
-function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),w,h)}
-let sky=g.createLinearGradient(0,0,0,H*.8);sky.addColorStop(0,'#7bcaff');sky.addColorStop(1,'#dcf9ff');rect(0,0,W,H,sky)
-for(let i=0;i<12;i++){let x=r()*W-18,y=H*(.1+r()*.52);for(let j=0;j<2;j++)for(let [a,b,d] of [[0,2,39],[4,5,31],[9,9,18],[13,12,10],[25,7,6]])rect(x+a,y-b-j*2,d,b,j?'#fffef2':'#c2eafa')}
-for(let j=0;j<3;j++)for(let x=0;x<W;x+=2){let y=Math.floor(H*(.65+j*.085)+Math.sin(x*.045+j*4)*9+Math.cos(x*.081)*3);rect(x,y,2,H,['#71b9c4','#56b99b','#81cf68'][j]);rect(x,y,2,2,['#93d6d8','#87d897','#b3eb71'][j])}
-function tree(x,y,s){let block=(a,b,w,h,col)=>rect(x+a*s,y+b*s,w*s,h*s,col);block(-2,-12,4,13,'#774649');block(-1,-10,2,10,'#c77c4e');for(let [a,b,w,h,k] of [[-8,-19,16,11,0],[-10,-16,20,6,0],[-5,-23,10,5,0],[-7,-21,14,10,1],[-9,-16,17,4,1],[-4,-22,8,6,2],[-7,-18,10,4,2],[-3,-22,5,2,3],[-6,-18,4,2,3],[4,-15,3,2,2]])block(a,b,w,h,['#20665e','#319758','#73c748','#beeb64'][k])}
-for(let x=0;x<W;x+=16)tree(x,H*.85,1)
-rect(0,H*.85,W,H,'#ace664');rect(0,H*.85,W,3,'#def384')
-for(let i=0;i<W*.8;i++){let x=r()*W,y=H*(.87+r()*.13);rect(x,y,3,1,'#82cb54');if(i%6==0){rect(x,y-2,1,3,'#439758');rect(x-1,y-3,3,2,i%4?'white':'#ff90a1');rect(x,y-3,1,1,'#ffc338')}}
-tree(10,H*.92,3);tree(W-12,H*.91,3)
+const training={
+'พื้นฐาน':[
+['I ___ a student.','am|is|are|be','ประธาน I ใช้ am ในปัจจุบัน'],
+['We eat breakfast in the ___.','morning|midnight|evening|afternoon','breakfast คืออาหารเช้า'],
+['She ___ to school every day.','walks|walk|walking|to walk','กิจวัตรใช้ present simple ประธาน She จึงเติม s'],
+['A: Thank you!  B: ___',"You're welcome.|Good night.|I'm twelve.|At noon.",'ใช้ You’re welcome เพื่อตอบรับคำขอบคุณ'],
+['There are three ___ on the table.','apples|apple|an apple|a apple','หลัง three ต้องใช้คำนามพหูพจน์']],
+'TOEIC':[
+['Please submit the report ___ Friday at the latest.','by|during|since|throughout','by ระบุเส้นตายว่าต้องส่งภายในวันศุกร์'],
+['The manager approved the travel ___ yesterday.','request|requesting|requested|has requested','travel request เป็นคำนามหมายถึงคำขอเดินทาง'],
+['All visitors must ___ at reception.','register|registers|registered|registering','หลัง must ใช้กริยารูปพื้นฐาน'],
+['Notice: The lift is under repair. Please use the stairs. What is unavailable?','The elevator|The stairs|The lobby|The office','lift และ elevator แปลว่าลิฟต์ ซึ่งกำลังซ่อม'],
+['Email: Our meeting has moved from 9 a.m. to noon. When will it start?','12 p.m.|9 a.m.|12 a.m.|3 p.m.','noon คือเที่ยงวัน เวลาเดิมคือเก้าโมงเช้า']],
+'IELTS':[
+['Many species face habitat loss as cities expand. What does “expand” mean?','Grow larger|Disappear|Become quieter|Shrink','เมืองขยายตัวทำให้พื้นที่อยู่อาศัยลดลง'],
+['The study found a decline in emissions. Which word means “decline” here?','Decrease|Rise|Cause|Limit','a decline หมายถึงการลดลง'],
+['A survey of 60 students found that 45 cycled to class. What proportion cycled?','75%|45%|60%|25%','45 หาร 60 เท่ากับ 0.75'],
+['The trial lasted six weeks. Statement: The trial lasted two months.','False|True|Not Given','ข้อมูลขัดกัน เพราะหกสัปดาห์สั้นกว่าสองเดือน'],
+['Researchers measured rainfall in June. Statement: They also measured wind speed.','Not Given|True|False','บทอ่านไม่ได้ระบุว่ามีการวัดความเร็วลมหรือไม่']]
 }
-onresize=paint;paint()
-const frog='<svg width="42" height="36" viewBox="0 0 16 14" shape-rendering="crispEdges">'+['..####....####..','.######..######.','.#gggg####gggg#.','.#g##gggggg##g#.','##g##gggggg##g##','#gggggggggggggg#','#gppggg##gggppg#','#gggwwwwwwwwggg#','.##wwwwwwwwww##.','..############..'].map((l,y)=>[...l].map((v,x)=>v=='.'?'':'<rect x="'+x+'" y="'+(y+2)+'" width="1" height="1" fill="'+({'#':'#222945',g:'#83db51',w:'#fff6bc',p:'#ff9290'})[v]+'"/>').join('')).join('')+'</svg>'
+function theme(n){
+ const [bg,accent,art]=[['#ffe7d8','#ad400f','market'],['#daf8ea','#087351','meadow'],['#ede2ff','#7133a0','night'],['#dff3ff','#135dc8','meadow'],['#ffe4f1','#a72161','market']][n%5]
+ const s=document.body.style
+ s.setProperty('--wash',bg);s.setProperty('--ink',accent);s.setProperty('--scene','url("./'+art+'.png")')
+}
+const lab=document.getElementById('lab')
+function activities(){
+ lab.innerHTML='<div class=row><strong>เลือกกิจกรรม</strong><button onclick="lab.close()">ปิด</button></div><p>เกมศัพท์ · '+exam.value+'</p><div class=stack><button onclick="run(1)">ไทย → อังกฤษ</button><button onclick="run(2)">สะกดคำอังกฤษ</button></div><p>แนวข้อสอบ · ชุดละ 5 ข้อ</p><small>โจทย์แต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง</small><div class=stack>'+Object.keys(training).map((k,j)=>'<button onclick="run(3,'+j+')">'+k+' · '+['ภาษาอังกฤษทั่วไป','ภาษาในที่ทำงาน','อ่านจับใจความ'][j]+'</button>').join('')+'</div><small>รอบเสริมแสดงคะแนนแยก ไม่เพิ่ม XP หรือเปลี่ยนผลท้ายบท</small>'
+ lab.showModal()
+}
+function run(type,j=0){
+ const key=Object.keys(training)[j], label=type===3?key:['','ไทย → อังกฤษ','สะกดคำ'][type]
+ const words=pool(), rows=type===3?shuffle(training[key]).map(([q,a,n])=>[q,a.split('|'),n]):shuffle(words).slice(0,10).map(w=>{
+ let seen=new Set([w[0]])
+ return [w[2],[w[0],...shuffle(words).filter(v=>v[2]!==w[2]&&!seen.has(v[0])&&seen.add(v[0])).slice(0,3).map(v=>v[0])],w[1]]
+ })
+ const replies=[]
+ function render(){
+ const n=replies.length
+ lab.innerHTML='<div class=row><b>'+label+' · '+Math.min(n+1,rows.length)+'/'+rows.length+'</b><button onclick="lab.close()">ปิด</button></div>'
+ lab.scrollTop=0
+ if(n===rows.length){
+ const correct=rows.map((r,l)=>r[1][0].toLowerCase()===replies[l].toLowerCase())
+ lab.innerHTML+='<h2>คะแนน '+correct.filter(Boolean).length+' / '+n+'</h2><button onclick="activities()">เลือกกิจกรรมใหม่</button>'
+ rows.forEach(([q,a,note],l)=>{
+ const e=document.createElement('article');e.className=correct[l]?'correct':'wrong'
+ e.textContent=(correct[l]?'✓ ':'✕ ')+q+'\nคุณตอบ '+replies[l]+'\nเฉลย '+a[0]+' · '+note;lab.append(e)
+ });return
+ }
+ const [q,a]=rows[n]
+ lab.innerHTML+='<progress style="width:100%" max="'+rows.length+'" value="'+n+'"></progress><h3></h3><div class=stack></div><small>เฉลยเมื่อจบรอบ</small>'
+ lab.querySelector('h3').textContent=q
+ const box=lab.querySelector('.stack')
+ if(type===2){
+ box.innerHTML='<form><input aria-label="สะกดคำ" required maxlength="100" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="พิมพ์คำอังกฤษ '+a[0].length+' ตัว"><button class=gold>ส่งคำตอบ</button></form><button>ข้าม</button>'
+ const field=box.querySelector('input')
+ field.focus()
+ box.querySelector('form').onsubmit=e=>{e.preventDefault();if(field.value.trim()){replies.push(field.value.trim());render()}}
+ box.lastChild.onclick=()=>{replies.push('—');render()}
+ }else shuffle(a).forEach(v=>{
+ const b=document.createElement('button');b.textContent=v;box.append(b)
+ b.onclick=()=>{if(replies.length!==n)return;b.classList.add('picked');replies.push(v);setTimeout(()=>{if(lab.open&&b.isConnected)render()},300)}
+ })
+ }
+ render()
+}
+const frog='<img class="mascot" src="./meadow.png" alt="">'
 pet.innerHTML=frog
 let state={xp:0,miss:[]}
 
@@ -196,6 +291,7 @@ function start(review=false){lessonQuiz=false;deck=shuffle(review?missed():pool(
 function points(){xp.innerHTML='<span style="color:#ffbb16;-webkit-text-stroke:1px #643f14">★</span> '+state.xp+' XP'}
 let playing=false
 function showMode(isGame){
+ theme(isGame&&!lessonQuiz?exam.selectedIndex+1:unit)
  playing=isGame
  el('playMode').setAttribute('aria-pressed',String(isGame))
  el('studyMode').setAttribute('aria-pressed',String(!isGame))
@@ -216,16 +312,20 @@ showMode(true)
 points();pick=-1;done=false;bar.max=deck.length;bar.value=i;count.textContent='ข้อ '+Math.min(i+1,deck.length)+' / '+deck.length
 if(i===deck.length){finishRound();game.innerHTML=pet.innerHTML+'<h2>จบรอบแล้ว!</h2><h1>'+score+' / '+i+'</h1><p>ได้รับ '+score*10+' XP</p><footer>'+reviewButton()+'<button class=gold onclick="lessonQuiz?practice():start()">เล่นรอบใหม่ ↻</button></footer>';game.innerHTML+='<p><button onclick="learn()">เรียนซ้ำ</button> '+(lessonQuiz&&unit+1<pool().length/5?'<button onclick="unit++;learn()">เรียนบทต่อไป →</button>':'')+'</p>';showResults();return}
 let w=deck[i];let seen=new Set([w[2]]);options=shuffle([w,...shuffle(lessonQuiz?group():pool()).filter(v=>!seen.has(v[2])&&seen.add(v[2])).slice(0,3)])
-game.innerHTML=`<div class=row><span class=tag>⚡ ${exam.value}</span><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1 aria-live="polite">${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+')"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">💡 ดูคำใบ้</button><small>แตะเพื่อตอบ · เฉลยท้ายรอบ</small></footer>`
+game.innerHTML=`<div class=row><span class=tag>⚡ ${exam.value}</span><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1 aria-live="polite">${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+',this)"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">💡 ดูคำใบ้</button><small>แตะเพื่อตอบ · เฉลยท้ายรอบ</small></footer>`
 }
 function say(sentence=false){if(!window.speechSynthesis)return alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน');let u=new SpeechSynthesisUtterance(deck[i][sentence?3:0]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function example(){hint.hidden=false;hint.textContent=deck[i][3]||'คำแปลขึ้นต้นด้วย '+deck[i][2].slice(0,1)+'…'}
-function choose(j){
+function choose(j,btn){
  if(done||!playing||i>=deck.length||!options[j])return
  done=true
+ btn.classList.add('picked')
+ setTimeout(()=>{
+ if(!btn.isConnected||!playing)return
  answers.push(options[j])
  i++
  question()
+ },300)
 }
 function cleanBest(raw){
  const scores={}
@@ -385,7 +485,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.4.1 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.0.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
