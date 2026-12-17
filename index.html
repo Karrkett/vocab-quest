@@ -17,6 +17,31 @@ h1,.grid button{overflow-wrap:anywhere}.grid button{min-width:0}.grid{grid-templ
 .correct{background:#e1f6e6}.correct b{color:#12623e}.wrong{background:#ffe7df}.wrong b{color:#a62e22}
 #game:has(#resultsList) footer{flex-wrap:wrap;justify-content:center}
 .grid button{touch-action:manipulation}
+
+#passport{width:min(560px,96vw);padding:0;max-height:92dvh;text-align:left;background:#fffdf5;color:#242541}
+#passport .top{padding:16px;background:#493095;color:white}
+#passport h2{margin:0;font-size:22px}
+#passport .top button{padding:6px 12px;color:#242541}
+#passport progress{width:100%;height:13px;display:block;margin:9px 0;accent-color:#8bf3bd}
+#passport .tools{padding:12px 12px 6px}
+#passport input{width:100%;font:16px Arial;padding:10px;border:2px solid #b8afd7;border-radius:12px}
+#filters{display:flex;gap:5px;margin-top:9px}
+#filters button{flex:1;box-shadow:none;border:1px solid #dad5ed;font-size:14px;padding:9px 2px}
+#filters [aria-pressed=true]{background:#5034a2;color:white}
+#lessons{overflow:auto;height:46dvh;padding:4px 12px 18px;overscroll-behavior:contain}
+#lessons button,#openMap{width:100%;display:flex;align-items:center;text-align:left;gap:10px;padding:12px}
+#lessons button{min-height:74px;margin:6px 0;border:2px solid #e0ddec;box-shadow:0 2px #e0ddec;background:white}
+#lessons .passed{background:#e8fbef;border-color:#94dcba}
+#lessons .active{border-color:#7254c4;background:#f4efff}
+#lessons b{min-width:40px;line-height:40px;text-align:center;border-radius:12px;background:#eeeafa;color:#513299}
+#lessons .passed b{background:#137754;color:white}
+#lessons span,#openMap span{flex:1;min-width:0;overflow-wrap:anywhere}
+#lessons small,#openMap small{display:block;color:#514d6c;font:13px/1.6 Arial;margin-top:2px}
+#lessons em{color:#594696;font: bold 13px Arial}
+#lessons .passed em{color:#156745}
+#openMap{background:#f0ebff;color:#432783;border-color:#483177;justify-content:space-between}
+#openMap strong{font: bold 14px Arial}
+#passport .row{justify-content:space-between}
 </style>
 <canvas></canvas><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
 <main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><nav id="modes" aria-label="เลือกโหมด">
@@ -123,9 +148,14 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-</pre></details></main><dialog id=pop></dialog>
+</pre></details></main><dialog id="passport" aria-labelledby="mapTitle">
+<div class="top"><div class="row"><h2 id="mapTitle">เช็กอินบทเรียน</h2><button aria-label="ปิด" onclick="el('passport').close()">✕</button></div>
+<div id="stats"></div><progress id="track" aria-label="บทที่ผ่าน"></progress>
+✓ ผ่านเมื่อตอบท้ายบทถูก 4 จาก 5 ข้อ</div>
+<div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
+<div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v1.3.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v1.4.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -193,17 +223,78 @@ function choose(j){
  i++
  question()
 }
+function cleanBest(raw){
+ const scores={}
+ for(const [key,words] of Object.entries(sets)){
+  scores[key]={}
+  for(let j=0;j<words.length/5;j++){
+   const v=raw?.[key]?.[j]
+   if(Number.isInteger(v)&&v>=0&&v<=5)scores[key][j]=v
+  }
+ }
+ return scores
+}
+function lessonName(j){
+ return (exam.value==='พื้นฐาน'&&['อาหาร','สิ่งที่ทำ','ของใช้'][j])||pool()[j*5][0]
+}
+const bestFor=j=>state.best[exam.value][j]
+const passedCount=()=>Object.values(state.best[exam.value]).filter(v=>v>=4).length
+let filterMode=0
+function openMapView(){
+ const total=pool().length/5,passed=passedCount()
+ el('stats').textContent=exam.value+' · ผ่านแล้ว '+passed+' จาก '+total+' บท'
+ el('track').max=total
+ el('track').value=passed
+ el('findLesson').value=''
+ el('passport').showModal()
+ renderMap(0)
+ el('lessons').querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+}
+function renderMap(mode=filterMode){
+ filterMode=mode
+ const query=el('findLesson').value.trim().toLowerCase()
+ el('filters').innerHTML=['ทั้งหมด','ผ่านแล้ว','ยังไม่ผ่าน'].map((t,j)=>'<button aria-pressed="'+(j===mode)+'" onclick="renderMap('+j+')">'+t+'</button>').join('')
+ const list=el('lessons')
+ list.replaceChildren()
+ for(let j=0;j<pool().length/5;j++){
+  const best=bestFor(j),passed=best>=4
+  if(mode===1&&!passed||mode===2&&passed)continue
+  const words=pool().slice(5*j,5*j+5)
+  if(query&&(/^\d+$/.test(query)?Number(query)!==j+1:!([lessonName(j),...words.flat()].join(' ').toLowerCase().includes(query))))continue
+  const btn=document.createElement('button')
+  btn.className=passed?'passed':j===unit?'active':''
+  if(j===unit)btn.setAttribute('aria-current','step')
+  const num=document.createElement('b'),title=document.createElement('span'),description=document.createElement('small'),status=document.createElement('em')
+  num.textContent=passed?'✓':j+1
+  title.textContent='บท '+(j+1)+' · '+lessonName(j)
+  description.textContent=words.map(w=>w[0]).join(' · ')
+  title.append(description)
+  status.textContent=(passed?'ผ่านแล้ว':best!==undefined?'ลองอีกครั้ง':j===unit?'เรียนต่อ':'เริ่มเรียน')+(best!==undefined?' '+best+'/5':'')
+  btn.append(num,title,status)
+  btn.onclick=()=>{el('passport').close();if(j===unit)learn(state.card||0,true);else{unit=j;learn()}}
+  list.append(btn)
+ }
+ if(!list.childElementCount)list.textContent=query?'ไม่พบบทเรียน':mode===1?'ยังไม่มีบทที่ผ่าน ลองทำแบบฝึกท้ายบทดูนะ':'ผ่านครบทุกบทแล้ว!'
+ list.scrollTop=0
+}
 function finishRound(){
  for(const [n,w] of deck.entries()){
   state.miss=state.miss.filter(v=>v!==w[0])
   if(answers[n]===w)score++
   else state.miss.push(w[0])
  }
+ if(lessonQuiz)state.best[exam.value][unit]=Math.max(bestFor(unit)??0,score)
  state.xp+=10*score
  points()
  save()
 }
 function showResults(){
+ if(lessonQuiz){
+ const note=document.createElement('p')
+ note.textContent=(score>=4?'✓ ผ่านบทนี้แล้ว':'รอบนี้ยังไม่ถึง 4 ข้อ')+' · ดีที่สุด '+bestFor(unit)+'/5'
+ game.querySelector('footer').before(note)
+ game.querySelector('footer').insertAdjacentHTML('afterend','<p><button onclick="openMapView()">เช็กอินบทเรียน ›</button></p>')
+ }
  const list=document.createElement('section')
  list.id='resultsList'
  list.innerHTML='<h2>เฉลยทุกข้อ</h2>'
@@ -234,7 +325,7 @@ function learn(n=0,resuming=false){
 
 showMode(false);lessonQuiz=false;points();deck=group();i=n;bar.max=5;bar.value=i+1;count.textContent='คำที่ '+(i+1)+' / 5'
 let w=deck[i], [sound,translation]=meta(w)
-game.innerHTML=`<div class=row><select aria-label="เลือกบทเรียน" onchange="unit=+this.value;learn()">${Array.from({length:pool().length/5},(_,j)=>'<option value="'+j+'" '+(j===unit?'selected':'')+'>บท '+(j+1)+' · '+(exam.value==='พื้นฐาน'&&j<3?['อาหาร','สิ่งที่ทำ','ของใช้'][j]:pool()[5*j][0])+'</option>').join('')}</select></div>
+game.innerHTML=`<div class=row><button id=openMap onclick="openMapView()"><span>บท ${unit+1} · ${lessonName(unit)}<small>${passedCount()} / ${pool().length/5} บทที่ผ่าน</small></span><strong>เช็กอินบทเรียน ›</strong></button></div>
 <p>ฟังแล้วลองพูดตามทีละคำ</p><h1>${w[0]}</h1>
 <small>${w[3]?'อ่านใกล้เคียงว่า':'เสียงอ่าน'} ${sound}</small><p><button onclick="say()">🔊 ฟังคำอ่าน</button></p>
 <h2>${w[2]} <small>(${({noun:'คำนาม',verb:'คำกริยา',adjective:'คำคุณศัพท์',adverb:'คำกริยาวิเศษณ์'})[w[1]]})</small></h2>
@@ -246,6 +337,7 @@ let s
 function refresh(){xp.textContent='';game.innerHTML=''}
 function restore(progress){
  state=progress
+ state.best=cleanBest(state.best)
  exam.value=Object.hasOwn(sets,state.subject)?state.subject:'พื้นฐาน'
  unit=Math.max(0,Math.min(pool().length/5-1,Number(state.unit)||0))
 }
@@ -276,7 +368,7 @@ function guest(){
  put('questNick',nick);put('questMode','guest')
  enter(null,local('quest',empty()))
 }
-function gateView(msg=''){
+function gateView(msg=''){el('passport').close()
  el('panel').hidden=true;el('profile').hidden=true;book.disabled=true
  el('nick').value=local('questNick','');el('info').textContent=msg
  if(!el('gate').open)el('gate').showModal()
@@ -289,7 +381,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.3.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.4.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
@@ -344,7 +436,7 @@ async function importSave(file){
   if(game!=='VocabQuest'||version!==1||!nat(xp)||!Array.isArray(miss)||miss.length>data.length||!miss.every(w=>words.has(w))||
    typeof subject!=='string'||!Object.hasOwn(sets,subject)||!nat(unit)||!nat(card)||card>=5||unit*5+card>=sets[subject].length)throw Error()
   if(!confirm('แทนที่ข้อมูลปัจจุบันด้วย '+xp+' XP · '+subject+' บทที่ '+(unit+1)+'?'))return
-  const next={xp,miss,subject,unit,card}
+  const next={xp,miss,subject,unit,card,best:cleanBest(progress.best)}
   if(user){pop.close();enter(user,next);save();return}
   if(!put('quest.previous',s)||!put('quest',next))return alert('พื้นที่ไม่พอ บันทึกไม่ได้')
   pop.close()
