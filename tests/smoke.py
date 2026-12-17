@@ -76,12 +76,12 @@ with sync_playwright() as p:
         page.keyboard.press('Escape')
         page.get_by_role('button',name='แผนที่บทเรียน',exact=False).first.click()
         page.get_by_role('button',name='C2',exact=True).click()
-        assert page.locator('.trail-node').count()==4
+        assert page.locator('.trail-node').count()==5
         page.locator('.trail-node').first.click()
         page.get_by_role('button',name='ข้ามบทนี้').click()
         page.locator('.study-back').click()
         assert page.locator('.trail-node.is-skipped').count()==1
-        assert page.locator('.trail-pill').inner_text().strip()=='0 / 4 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='0 / 6 ผ่าน'
         page.locator('.trail-node.is-skipped').click()
         for _ in range(4): page.get_by_role('button',name='คำถัดไป',exact=False).click()
         page.get_by_role('button',name='ลองตอบ 5 ข้อ',exact=False).click()
@@ -97,7 +97,7 @@ with sync_playwright() as p:
         fits(page,'review/reward')
         page.locator('.study-back').click()
         assert page.locator('.trail-node.is-skipped').count()==0
-        assert page.locator('.trail-pill').inner_text().strip()=='1 / 4 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='1 / 6 ผ่าน'
         page.get_by_role('button',name='ลองวัดระดับคำศัพท์',exact=False).click()
         fits(page,'placement')
         visited=set()
@@ -114,6 +114,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='แนวข้อสอบ / เกมเสริม').click()
         fits(page,'activities')
         page.get_by_role('button',name='TOEFL · ศัพท์เชิงวิชาการ').click()
+        page.get_by_role('button',name='ชุดที่ 1',exact=True).click()
         fits(page,'TOEFL')
         for j in range(5):
             page.wait_for_function("(j)=>document.querySelector('#lab .row b').textContent.includes((j+1)+'/5')",arg=j)
@@ -133,7 +134,7 @@ with sync_playwright() as p:
         page.keyboard.press('Escape')
         page.reload()
         assert page.locator('#xp').inner_text().endswith('170 XP')
-        assert page.locator('.trail-pill').inner_text().strip()=='1 / 4 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='1 / 6 ผ่าน'
         page.locator('.trail-legacy summary').click()
         page.locator('.trail-legacy').get_by_role('button',name='พื้นฐาน',exact=True).click()
         assert page.locator('.trail-pill').inner_text().strip()=='1 / 200 ผ่าน'

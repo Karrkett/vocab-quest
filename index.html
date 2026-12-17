@@ -202,7 +202,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
 <div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v2.2.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v2.3.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -241,12 +241,12 @@ function theme(n){
 }
 const lab=document.getElementById('lab')
 function activities(){
- lab.innerHTML='<div class=row><strong>เลือกกิจกรรม</strong><button onclick="lab.close()">ปิด</button></div><p>เกมศัพท์ · '+exam.value+'</p><div class=stack><button onclick="run(1)">ไทย → อังกฤษ</button><button onclick="run(2)">สะกดคำอังกฤษ</button></div><p>แนวข้อสอบ · ชุดละ 5 ข้อ</p><small>โจทย์แต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง</small><div class=stack>'+Object.keys(training).map((k,j)=>'<button onclick="run(3,'+j+')">'+k+' · '+['ภาษาอังกฤษทั่วไป','ภาษาในที่ทำงาน','อ่านจับใจความ','ศัพท์เชิงวิชาการ'][j]+'</button>').join('')+'</div><small>รอบเสริมแสดงคะแนนแยก ไม่เพิ่ม XP หรือเปลี่ยนผลท้ายบท</small>'
- lab.showModal()
+ lab.innerHTML='<div class=row><strong>เลือกกิจกรรม</strong><button onclick="lab.close()">ปิด</button></div><p>เกมศัพท์ · '+exam.value+'</p><div class=stack><button onclick="run(1)">ไทย → อังกฤษ</button><button onclick="run(2)">สะกดคำอังกฤษ</button></div><p>แนวข้อสอบ · ชุดละ 5 ข้อ</p><small>โจทย์แต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง</small><div class=stack>'+Object.keys(training).map((k,j)=>'<button onclick="examPart(' + JSON.stringify(k).replaceAll('"','&quot;') + ','+j+')">'+k+' · '+examLabels[k]+'</button>').join('')+'</div><small>รอบเสริมแสดงคะแนนแยก ไม่เพิ่ม XP หรือเปลี่ยนผลท้ายบท</small>'
+ if(!lab.open)lab.showModal();lab.scrollTop=0
 }
-function run(type,j=0){
+function run(type,j=0,part=0){
  const key=Object.keys(training)[j], label=type===3?key:['','ไทย → อังกฤษ','สะกดคำ'][type]
- const words=pool(), rows=type===3?shuffle(training[key]).map(([q,a,n])=>[q,a.split('|'),n]):shuffle(words).slice(0,10).map(w=>{
+ const words=pool(), rows=type===3?shuffle(training[key].slice(part*5,part*5+5)).map(([q,a,n,clip])=>[q,a.split('|'),n,clip]):shuffle(words).slice(0,10).map(w=>{
  let seen=new Set([w[0]])
  return [w[2],[w[0],...shuffle(words).filter(v=>v[2]!==w[2]&&!seen.has(v[0])&&seen.add(v[0])).slice(0,3).map(v=>v[0])],w[1]]
  })
@@ -260,12 +260,13 @@ function run(type,j=0){
  lab.innerHTML+='<h2>คะแนน '+correct.filter(Boolean).length+' / '+n+'</h2><button onclick="activities()">เลือกกิจกรรมใหม่</button>'
  rows.forEach(([q,a,note],l)=>{
  const e=document.createElement('article');e.className=correct[l]?'correct':'wrong'
- e.textContent=(correct[l]?'✓ ':'✕ ')+q+'\nคุณตอบ '+replies[l]+'\nเฉลย '+a[0]+' · '+note;lab.append(e)
+ e.textContent=(rows[l][3]?rows[l][3]+'\n':'')+(correct[l]?'✓ ':'✕ ')+q+'\nคุณตอบ '+replies[l]+'\nเฉลย '+a[0]+' · '+note;lab.append(e)
  });return
  }
  const [q,a]=rows[n]
  lab.innerHTML+='<progress style="width:100%" max="'+rows.length+'" value="'+n+'"></progress><h3></h3><div class=stack></div><small>เฉลยเมื่อจบรอบ</small>'
  lab.querySelector('h3').textContent=q
+ if(rows[n][3])audioTask(rows[n][3])
  const box=lab.querySelector('.stack')
  if(type===2){
  box.innerHTML='<form><input aria-label="สะกดคำ" required maxlength="100" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="พิมพ์คำอังกฤษ '+a[0].length+' ตัว"><button class=gold>ส่งคำตอบ</button></form><button>ข้าม</button>'
@@ -275,7 +276,7 @@ function run(type,j=0){
  box.lastChild.onclick=()=>{replies.push('—');render()}
  }else shuffle(a).forEach(v=>{
  const b=document.createElement('button');b.textContent=v;box.append(b)
- b.onclick=()=>{if(replies.length!==n)return;b.classList.add('picked');replies.push(v);setTimeout(()=>{if(lab.open&&b.isConnected)render()},300)}
+ b.onclick=()=>{if(replies.length!==n)return;if(rows[n][3])window.speechSynthesis?.cancel();b.classList.add('picked');replies.push(v);setTimeout(()=>{if(lab.open&&b.isConnected)render()},300)}
  })
  }
  render()
@@ -299,12 +300,15 @@ function showMode(isGame){
  el('playLabel').textContent=isGame?(i===deck.length?'จบรอบแล้ว':'ข้อ '+(i+1)+' จาก '+deck.length):'สุ่มคำศัพท์ 10 ข้อ'
  el('studyLabel').textContent=(isGame?'เรียนต่อ · ':'')+'บท '+(unit+1)+(isGame?'':' · 5 คำ')
 }
+function resumeTrack(){
+ const pos=state.positions[exam.value]
+ unit=pos?.unit??0
+ Object.assign(state,{subject:exam.value,unit,card:pos?.card??0})
+}
 function changeCategory(){
- unit=0
- if(!playing)return learn()
- Object.assign(state,{subject:exam.value,unit,card:0})
- save()
- start()
+ resumeTrack()
+ if(!playing)return learn(state.card)
+ save();start()
 }
 let answers=[]
 function question(){
@@ -429,6 +433,7 @@ let unit=0,lessonQuiz=false
 function meta(w){return notes[data.indexOf(w)]}
 function group(){return pool().slice(unit*5,unit*5+5)}
 function learn(n=0,resuming=false){
+ state.positions[exam.value]={unit,card:n}
  Object.assign(state,{subject:exam.value,unit,card:n})
  if(!resuming)save()
 
@@ -446,9 +451,16 @@ let s
 function refresh(){xp.textContent='';game.innerHTML=''}
 function restore(progress){
  state=progress
+ const positions={}
+ for(const [k,words] of Object.entries(sets)){
+  const v=state.positions?.[k]
+  if(Number.isInteger(v?.unit)&&v.unit>=0&&v.unit<words.length/5&&Number.isInteger(v.card)&&v.card>=0&&v.card<5)positions[k]={unit:v.unit,card:v.card}
+ }
+ state.positions=positions
  state.best=cleanBest(state.best);state.skipped=safeSkipped(state.skipped)
  exam.value=Object.hasOwn(sets,state.subject)?state.subject:'พื้นฐาน'
  unit=Math.max(0,Math.min(pool().length/5-1,Math.trunc(Number(state.unit)||0)));state.card=Math.max(0,Math.min(4,Math.trunc(Number(state.card)||0)))
+ state.positions[exam.value]={unit,card:state.card}
 }
 const config={apiKey:"AIzaSyBj06B56E-aoqFPrkF-wIHfoxcLiXN2vN4",authDomain:"vocab-quest-a5581.firebaseapp.com",projectId:"vocab-quest-a5581",appId:"1:260144914553:web:26c4d263b6055bff6074a8"}
 const el=id=>document.getElementById(id)
@@ -490,7 +502,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.2.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.3.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
@@ -545,7 +557,7 @@ async function importSave(file){
   if(game!=='VocabQuest'||version!==1||!nat(xp)||!Array.isArray(miss)||miss.length>data.length||!miss.every(w=>words.has(w))||
    typeof subject!=='string'||!Object.hasOwn(sets,subject)||!nat(unit)||!nat(card)||card>=5||unit*5+card>=sets[subject].length)throw Error()
   if(!confirm('แทนที่ข้อมูลปัจจุบันด้วย '+xp+' XP · '+subject+' บทที่ '+(unit+1)+'?'))return
-  const next={xp,miss,subject,unit,card,best:cleanBest(progress.best),skipped:safeSkipped(progress.skipped)}
+  const next={xp,miss,subject,unit,card,positions:progress.positions,best:cleanBest(progress.best),skipped:safeSkipped(progress.skipped)}
   if(user){pop.close();enter(user,next);save();return}
   if(!put('quest.previous',s)||!put('quest',next))return alert('พื้นที่ไม่พอ บันทึกไม่ได้')
   pop.close()

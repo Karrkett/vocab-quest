@@ -14,25 +14,30 @@ function vReward(){
 // The legacy tracks keep their original order, names, and saved progress keys.
 const trailLevels = ['A1','A2','B1','B2','C1','C2'];
 const trailWords = [
- 'water rice milk egg bread|eat drink like want buy|book pen bag desk chair|cat dog bird fish horse',
- 'travel weather invite visit arrive|patient vehicle corner bridge village|apply enter option method repair|accident medicine injury ill prevent',
- 'develop suggest variety benefit strategy|invoice receipt deadline appointment budget|approve confirm renew inspect attend|predict preserve adapt decline obtain',
- 'abundant significant sustainable scarce reliable|diverse inevitable temporary accurate beneficial|job shipment vacancy venue warranty|enhance contribute emerge negotiate justify',
- 'autonomy correlation fragile lethal sovereignty|arbitrary constitute manipulation proposition successive|disclose exile monopoly testify tolerate|critique discourse dominance imagery inherent',
- 'methodology predecessor premise remedy stimulus|surge unprecedented decisive epidemic apparatus|sovereignty synthesis inherent discourse critique|arbitrary correlation unprecedented autonomy methodology'
+ 'water rice milk egg bread|eat drink like want buy|book pen bag desk chair|cat dog bird fish horse|mother father sister brother baby|morning day night week year',
+ 'travel weather invite visit arrive|patient vehicle corner bridge village|apply enter option method repair|accident medicine injury ill prevent|bus train station road hotel|kitchen table spoon plate cup',
+ 'develop suggest variety benefit strategy|invoice receipt deadline appointment budget|approve confirm renew inspect attend|predict preserve adapt decline obtain|salary career employee interview manager|protect improve reduce prepare explain',
+ 'abundant significant sustainable scarce reliable|diverse inevitable temporary accurate beneficial|job shipment vacancy venue warranty|enhance contribute emerge negotiate justify|economy industry production demand supply|research analysis theory process evidence',
+ 'autonomy correlation fragile lethal sovereignty|arbitrary constitute manipulation proposition successive|disclose exile monopoly testify tolerate|critique discourse dominance imagery inherent|assumption implication perspective framework consensus|evaluate establish derive demonstrate clarify',
+ 'methodology predecessor premise remedy stimulus|surge unprecedented decisive epidemic apparatus|hypothesis synthesis integrity phenomenon perception|incentive convention irony advocate facilitate|prejudice justification instinct morality projection|assassination congregation injustice outrage reproduction'
 ];
 const trailTitles = [
- ['มื้อแรกของนักสำรวจ','สิ่งที่ฉันอยากทำ','ห้องเรียนเล็ก ๆ','สัตว์เพื่อนรัก'],
- ['ออกเดินทาง','รอบเมือง','ลงมือทำ','สุขภาพและการดูแล'],
- ['คิดและวางแผน','เรื่องงานและเวลา','จัดการงาน','โลกที่เปลี่ยนไป'],
- ['ทรัพยากรและอนาคต','อธิบายให้ชัด','ศัพท์ในที่ทำงาน','เสนอเหตุผล'],
- ['แนวคิดและสังคม','ภาษาของการโต้แย้ง','ข่าวและกฎหมาย','อ่านอย่างวิเคราะห์'],
- ['อ่านงานวิชาการ','การเปลี่ยนแปลงครั้งใหญ่','แนวคิดขั้นสูง','ทบทวนศัพท์ยาก']
+ ['มื้อแรกของนักสำรวจ','สิ่งที่ฉันอยากทำ','ห้องเรียนเล็ก ๆ','สัตว์เพื่อนรัก','ครอบครัว','เวลา'],
+ ['ออกเดินทาง','รอบเมือง','ลงมือทำ','สุขภาพและการดูแล','การเดินทาง','ในครัว'],
+ ['คิดและวางแผน','เรื่องงานและเวลา','จัดการงาน','โลกที่เปลี่ยนไป','ชีวิตการทำงาน','ลงมือพัฒนา'],
+ ['ทรัพยากรและอนาคต','อธิบายให้ชัด','ศัพท์ในที่ทำงาน','เสนอเหตุผล','เศรษฐกิจ','งานวิจัย'],
+ ['แนวคิดและสังคม','ภาษาของการโต้แย้ง','ข่าวและกฎหมาย','อ่านอย่างวิเคราะห์','แนวคิดและกรอบ','การวิเคราะห์'],
+ ['อ่านงานวิชาการ','การเปลี่ยนแปลงครั้งใหญ่','แนวคิดขั้นสูง','ทบทวนศัพท์ยาก','ความคิดและเหตุผล','สังคมและชีวิต']
 ];
+const reviewedMeanings={
+ vehicle:'ยานพาหนะ',patient:'ผู้ป่วย',medicine:'ยา',injury:'การบาดเจ็บ',ill:'ป่วย',prevent:'ป้องกัน',option:'ตัวเลือก',apply:'สมัครหรือประยุกต์ใช้',
+ premise:'ข้อสมมติที่ใช้เป็นฐานของเหตุผล',surge:'เพิ่มขึ้นอย่างรวดเร็ว',sovereignty:'อำนาจอธิปไตย',methodology:'ระเบียบวิธีวิจัย',predecessor:'ผู้ดำรงตำแหน่งก่อนหน้า',apparatus:'ชุดอุปกรณ์',discourse:'วาทกรรม',synthesis:'การสังเคราะห์',testify:'ให้การเป็นพยาน',imagery:'ภาพพจน์',constitute:'ประกอบขึ้นเป็น',dominance:'การครอบงำ',manipulation:'การชักใย',epidemic:'โรคระบาด',inherent:'ที่มีอยู่โดยธรรมชาติ',hypothesis:'สมมติฐาน',integrity:'ความซื่อสัตย์สุจริต',phenomenon:'ปรากฏการณ์',perception:'การรับรู้',incentive:'สิ่งจูงใจ',convention:'ธรรมเนียมปฏิบัติ',irony:'ความย้อนแย้ง',facilitate:'อำนวยความสะดวก',prejudice:'อคติ',justification:'เหตุผลสนับสนุน',projection:'การคาดการณ์',reproduction:'การสืบพันธุ์',instinct:'สัญชาตญาณ',morality:'ศีลธรรม',assassination:'การลอบสังหาร',congregation:'กลุ่มผู้ชุมนุมทางศาสนา',injustice:'ความอยุติธรรม',outrage:'ความโกรธเคืองอย่างรุนแรง'
+}
+for(const w of data)if(Object.hasOwn(reviewedMeanings,w[0]))w[2]=reviewedMeanings[w[0]]
 const wordIndex = new Map(data.map(w=>[w[0],w]));
 trailLevels.forEach((key,n)=>{
  const words=trailWords[n].split('|').flatMap(t=>t.split(' ').map(w=>wordIndex.get(w)));
- if(words.length!==20||words.some(w=>!w))throw new Error('Incomplete starter track: '+key);
+ if(words.length!==30||new Set(words).size!==30||words.some(w=>!w))throw new Error('Incomplete starter track: '+key);
  sets[key]=words;
  const opt=document.createElement('option');opt.value=key;opt.textContent=key;exam.append(opt);
 });
@@ -62,7 +67,7 @@ function trailHome(move=false){
  const tab=trailLevels.map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');
  const legacy=['พื้นฐาน','TOEIC','IELTS'].map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');
  trail.innerHTML=`<section class="trail-hero" aria-labelledby="trailHeading"><img src="./art/frog.svg" alt="" fetchpriority="high" width="470" height="360"><div><span>${vIcon("compass")} VOCAB QUEST</span><h1 id="trailHeading">แผนที่นักสำรวจ</h1><p>ตามเจ้ากบหมวกแดงไปเก็บศัพท์ทีละด่าน</p><button class="trail-jump" type="button" onclick="trailChoose()">${vIcon("compass")} เลือกระดับ</button></div></section>
- <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2 id="trailChooseHeading" tabindex="-1">เลือกจุดเริ่มต้น</h2><p>เริ่มได้ทุกระดับ ไม่ต้องปลดล็อกก่อน</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">${vIcon("compass")} ลองวัดระดับคำศัพท์</button><button type="button" onclick="activities()">${vIcon("game")} แนวข้อสอบ / เกมเสริม</button></div></section>
+ <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2 id="trailChooseHeading" tabindex="-1">เลือกจุดเริ่มต้น</h2><p>ฝึกระดับละ 30 คำ · เลือกได้ทุกระดับ</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">${vIcon("compass")} ลองวัดระดับคำศัพท์</button><button type="button" onclick="activities()">${vIcon("game")} แนวข้อสอบ / เกมเสริม</button><button type="button" class="tep" onclick="activities();examPart('KMITL-TEP',Object.keys(training).indexOf('KMITL-TEP'))">${vIcon("book")} KMITL-TEP</button></div></section>
  <section class="trail-card trail-map" aria-label="เส้นทางบทเรียน"><div class="trail-title"><div><span class="trail-kicker">${vIcon("flag")} เส้นทางปัจจุบัน</span><h2 id="trailMapHeading" tabindex="-1">${track} · แผนที่บทเรียน</h2></div><span class="trail-pill">${vIcon("trophy")} ${passed} / ${total} ผ่าน</span></div>
  <progress class="trail-progress" aria-label="บทเรียนที่ผ่าน" value="${passed}" max="${total}"></progress><div id="trailPath"></div><div class="trail-controls"><button type="button" class="arrow-back" onclick="trailFlip(-1)" ${trailOffset<=0?'disabled':''}>${vIcon("arrow")} ช่วงก่อน</button><button type="button" onclick="openMapView()">${vIcon("search")} ค้นหาบท</button><button type="button" onclick="trailFlip(1)" ${trailOffset+trailSize>=total?'disabled':''}>ช่วงถัดไป ${vIcon("arrow")}</button></div></section>`;
  const area=el('trailPath');
@@ -70,7 +75,7 @@ function trailHome(move=false){
  const xs=[27,72,33,70,45];
  const y=j=>46+j*114;
  const x=j=>xs[j]*4;
- const h=y(rows-1)+68;
+ const h=y(rows-1)+132;
  area.style.height=h+'px';
  const curve=Array.from({length:rows},(_,j)=>j===0?'M'+x(j)+' '+y(j):' C'+x(j-1)+' '+(y(j)-56)+' '+x(j)+' '+(y(j-1)+56)+' '+x(j)+' '+y(j)).join('');
  area.innerHTML='<svg aria-hidden="true" viewBox="0 0 400 '+h+'" preserveAspectRatio="none"><path class="trail-track" d="'+curve+'" vector-effect="non-scaling-stroke"/><path class="trail-stitch" d="'+curve+'" vector-effect="non-scaling-stroke"/></svg>';
@@ -95,7 +100,7 @@ function trailLesson(index){
 function trailChoose(){el('trailChooseHeading').focus()}
 function trailCourse(track){
  if(!Object.hasOwn(sets,track))return;
- if(track!==exam.value){exam.value=track;unit=0;Object.assign(state,{subject:track,unit,card:0});save()}
+ if(track!==exam.value){exam.value=track;resumeTrack();save()}
  trailOffset=Math.floor(unit/trailSize)*trailSize;
  points();trailHome();
  el('trailMapHeading').focus();
@@ -149,3 +154,59 @@ function placementStart(){
  }
  showPlacement();
 }
+const examLabels={'พื้นฐาน':'ภาษาอังกฤษทั่วไป',TOEIC:'ภาษาในที่ทำงาน',IELTS:'อ่านจับใจความ',TOEFL:'ศัพท์เชิงวิชาการ','KMITL-TEP':'ฟัง · ไวยากรณ์ · อ่าน'}
+training['KMITL-TEP']=[
+['Where will the class meet?','Room 204|Room 402|The library|The cafeteria','ห้อง 402 ปิดซ่อม จึงย้ายไปห้อง 204','Room four oh two is closed for repairs. Today we will meet in room two oh four instead.'],
+['When must the form be submitted?','Thursday|Friday|Monday|Tuesday','เลื่อนกำหนดจากศุกร์มาเป็นพฤหัสบดี','The office will be closed on Friday, so please submit your form by Thursday.'],
+['What must visitors bring?','Photo identification|A printed ticket|Cash|A notebook','ขอให้แสดงบัตรที่มีรูป ไม่ต้องพิมพ์บัตรเข้าชม','You do not need to print your ticket. Just show a photo ID at the entrance.'],
+['Why was the field trip postponed?','Heavy rain|A broken bus|An exam|A public holiday','ฝนตกหนักทำให้เส้นทางไม่ปลอดภัย','Our bus is ready, but heavy rain has made the trail unsafe. We will travel next week.'],
+['What does the student want to do?','Renew a library book|Pay a fine|Buy a dictionary|Book a study room','ขอยืมหนังสือต่ออีกหนึ่งสัปดาห์','My book is due tomorrow. Could I keep it for another week?'],
+['Each of the samples ___ a unique code.','has|have|having|to have','ประธานหลัก Each เป็นเอกพจน์ จึงใช้ has'],
+['The device ___ in our lab last year.','was developed|develops|has developed|is developing','อุปกรณ์ถูกพัฒนาในอดีต ใช้ was + กริยาช่อง 3'],
+['Students must wear goggles ___ entering the laboratory.','before|because|despite of|until to','before ตามด้วยกริยาเติม ing หมายถึงก่อนเข้าห้องทดลอง'],
+['The researcher ___ paper won the award teaches here.','whose|who|which|whom','whose แสดงความเป็นเจ้าของผลงาน'],
+['If we had left earlier, we ___ the train.','would have caught|will catch|catch|are catching','เหตุการณ์สมมติในอดีต ใช้ would have ตามด้วยกริยาช่อง 3'],
+['Library notice: During exams, the library closes at midnight instead of 8 p.m. How much longer is it open each evening?','Four hours|Two hours|Six hours|Eight hours','จากสองทุ่มถึงเที่ยงคืนเพิ่มขึ้น 4 ชั่วโมง'],
+['An online workshop is free, but registration is mandatory. What must attendees do?','Sign up|Pay a fee|Visit campus|Buy equipment','mandatory หมายถึงจำเป็นต้องทำ ในที่นี้คือลงทะเบียน'],
+['Researchers tested two coatings. Only coating B prevented rust. Which conclusion is supported?','B protected the metal|A worked better|Both prevented rust|Neither coating worked','Only coating B ระบุว่ามีเพียงสารเคลือบ B ที่ป้องกันสนิมได้'],
+['The campus bus runs every 15 minutes from 8 a.m. The first bus leaves at 8. When does the third bus leave?','8:30 a.m.|8:15 a.m.|8:45 a.m.|9:00 a.m.','รถสามเที่ยวแรกออกเวลา 8.00, 8.15 และ 8.30 น.'],
+['The pilot study involved only ten people. The authors recommend a larger trial. What limitation did they identify?','Small sample size|High cost|Poor equipment|Long travel times','ผู้เข้าร่วมเพียงสิบคนจึงควรเพิ่มขนาดกลุ่มตัวอย่าง']
+]
+training.TOEIC.push(
+['The shipment was delayed ___ a storm.','because of|although|because|despite of','because of ตามด้วยกลุ่มคำนาม a storm'],
+['The invoice is due in 30 days. What is expected?','Payment|An interview|A delivery address|A job offer','invoice คือใบแจ้งหนี้ที่ต้องชำระตามกำหนด'],
+['Visitors should contact reception ___ arrival.','upon|between|throughout|during to','upon arrival หมายถึงเมื่อมาถึง'],
+['The new policy takes effect on Monday. When does it begin?','Monday|Tuesday|Saturday|Sunday','take effect หมายถึงเริ่มมีผลบังคับใช้'],
+['We look forward to ___ you.','meeting|meet|met|meets','to ในสำนวนนี้เป็นบุพบท จึงตามด้วยรูป ing'])
+training.IELTS.push(
+['A town reduced waste from 80 to 60 tonnes. What was the percentage decrease?','25%|20%|60%|75%','ลดลง 20 จากเดิม 80 จึงลดลง 25%'],
+['Few participants withdrew. Which statement matches?','Most stayed|All left|None joined|Half left','มีเพียงส่วนน้อยที่ถอนตัว'],
+['Only adults were interviewed. Statement: Children were interviewed.','False|True|Not Given','only adults ตัดกลุ่มเด็กออก'],
+['The survey was anonymous. Statement: It was conducted online.','Not Given|False|True','การไม่ระบุชื่อไม่ได้บอกช่องทางการสำรวจ'],
+['Demand rose whereas supply fell. What does whereas signal?','Contrast|Cause|Sequence|An example','whereas ใช้เปรียบเทียบสิ่งที่ต่างกัน'])
+training.TOEFL.push(
+['A course has a prerequisite. What must students do?','Meet a prior requirement|Change majors|Pay a fine|Skip the first class','prerequisite คือเงื่อนไขที่ต้องผ่านก่อน'],
+['The results were inconclusive. What does that mean?','No firm conclusion was possible|The theory was proven|The study was canceled|All results were identical','inconclusive คือยังสรุปชัดเจนไม่ได้'],
+['Freshwater is scarce in the region. What is scarce closest to?','In short supply|Polluted|Inexpensive|Frozen','scarce หมายถึงมีอยู่น้อย'],
+['The professor cited earlier research to support her claim. Why mention it?','To provide evidence|To announce grades|To reject her claim|To assign homework','to support her claim บอกจุดประสงค์ของการอ้างอิง'],
+['Some animals are nocturnal. They hunt after sunset. When are they active?','At night|Only at noon|Only at sunrise|Before lunch','nocturnal หมายถึงออกหากินกลางคืน'])
+function examPart(key,index){
+ if(key==='พื้นฐาน')return run(3,index)
+ const titles=key==='KMITL-TEP'?['การฟัง','ไวยากรณ์','การอ่าน']:['ชุดที่ 1','ชุดที่ 2']
+ lab.innerHTML='<div class=row><b>'+key+'</b><button onclick="activities()">ย้อนกลับ</button></div><p>แบบฝึกแต่งใหม่ · ชุดละ 5 ข้อ</p><small>ไม่ใช่ข้อสอบจริงหรือแบบจำลองอย่างเป็นทางการ</small><div class=stack></div><button onclick="lab.close()">ปิด</button>'
+ titles.forEach((t,n)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>run(3,index,n);lab.querySelector('.stack').append(b)})
+ lab.scrollTop=0
+}
+function audioTask(text){
+ const area=document.createElement('div')
+ area.innerHTML='<button type="button">'+vIcon('sound')+' ฟังโจทย์</button><details><summary>อ่านบทพูด</summary><p></p></details>'
+ area.querySelector('p').textContent=text
+ area.querySelector('button').onclick=()=>{
+ if(!window.speechSynthesis){area.querySelector('details').open=true;return}
+ const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))area.querySelector('details').open=true}
+ speechSynthesis.cancel();speechSynthesis.speak(u)
+ }
+ lab.querySelector('h3').after(area)
+}
+lab.addEventListener('close',()=>window.speechSynthesis?.cancel())

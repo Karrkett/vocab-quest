@@ -107,3 +107,16 @@ button.trail-jump{display:none}
  .trail-hero>div{padding-block:16px}
  button.trail-jump{display:inline-flex;gap:5px;align-items:center;margin-top:9px;min-height:36px;padding:4px 9px;font-size:.74rem;--button:#ffe9a3;--button-edge:#ebc882;--button-depth:#b7894a;color:#49351d}
 }
+
+.trail-actions{flex-wrap:wrap}
+.trail-actions button.tep{flex-basis:100%;--button:#ffe4bf;--button-depth:#c7884c;--button-edge:#e7b67e;color:#683315}
+#lab h3,#lab .stack button,#lab article{overflow-wrap:anywhere;line-height:1.52}
+#lab details{padding:8px;border-radius:12px;background:#fff}
+#lab .stack{gap:14px}
+#lab .row{flex-wrap:wrap}
+#lab .stack button{height:auto;white-space:normal}
+#lab progress{margin-top:12px}
+#lab summary{cursor:pointer;color:#26604c}
+.trail-node.is-current .trail-orb{outline:4px solid #ffdf844d;outline-offset:5px}
+#trailPath .trail-caption{white-space:normal;overflow-wrap:anywhere}
+#lab button:not(.plain):hover:enabled{transform:none}#lab{overflow-anchor:none}
