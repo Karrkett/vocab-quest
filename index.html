@@ -89,11 +89,11 @@ details{background:white!important}
 #game:has(.grid) .tag{font-size:11px;padding:2px}
 #game .grid button{font-size:16px}
 @media(max-width:480px){#game:has(.grid) h1{margin-top:0;max-width:100%}#game:has(.grid) .grid button{min-height:43px;padding:5px}#game:has(.grid) h3{margin:2px}#game:has(.grid) .row{height:30px}}
-</style>
-<dialog id=lab aria-label="เกมและข้อสอบ"></dialog><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
-<main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><nav id="modes" aria-label="เลือกโหมด">
+</style><link rel="stylesheet" href="./trail.css">
+<dialog id=placement aria-label="ประเมินระดับคำศัพท์"></dialog><dialog id=lab aria-label="เกมและข้อสอบ"></dialog><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
+<main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><section id="trail" hidden></section><nav id="modes" aria-label="เลือกโหมด">
 <button id="playMode" aria-label="เล่นเกม" onclick="if(!playing)start()"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6h10q3 0 4 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 4-6Z M6 11h4 M8 9v4 M15 12h.1 M18 10h.1"/></svg>เล่นเกม</span><small id="playLabel">สุ่มคำศัพท์ 10 ข้อ</small></button>
-<button id="studyMode" aria-label="เรียนศัพท์" onclick="if(playing)learn(state.card||0,true)"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>เรียนศัพท์</span><small id="studyLabel">บทละ 5 คำ</small></button></nav><button id=more onclick="activities()">เกมเพิ่มเติม · แนวข้อสอบ ›</button><div class=row><select id=exam aria-label="หมวดคำศัพท์" onchange="changeCategory()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
+<button id="studyMode" aria-label="เรียนศัพท์" onclick="if(playing)learn(state.card||0,true)"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>เรียนศัพท์</span><small id="studyLabel">บทละ 5 คำ</small></button></nav><section id="studyTools"><div class="study-nav"><button class="study-back" onclick="trailBack()">← แผนที่บทเรียน</button></div><button id=more onclick="activities()">เกมเพิ่มเติม · แนวข้อสอบ ›</button><div class=row><select id=exam aria-label="หมวดคำศัพท์" onchange="changeCategory()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div></section><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
  Copyright (c)  2003 National Electronics and Computer Technology Center (NECTEC).
 All rights reserved.
 LICENSE AGREEMENT
@@ -202,7 +202,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
 <div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v2.0.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v2.1.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -241,7 +241,7 @@ function theme(n){
 }
 const lab=document.getElementById('lab')
 function activities(){
- lab.innerHTML='<div class=row><strong>เลือกกิจกรรม</strong><button onclick="lab.close()">ปิด</button></div><p>เกมศัพท์ · '+exam.value+'</p><div class=stack><button onclick="run(1)">ไทย → อังกฤษ</button><button onclick="run(2)">สะกดคำอังกฤษ</button></div><p>แนวข้อสอบ · ชุดละ 5 ข้อ</p><small>โจทย์แต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง</small><div class=stack>'+Object.keys(training).map((k,j)=>'<button onclick="run(3,'+j+')">'+k+' · '+['ภาษาอังกฤษทั่วไป','ภาษาในที่ทำงาน','อ่านจับใจความ'][j]+'</button>').join('')+'</div><small>รอบเสริมแสดงคะแนนแยก ไม่เพิ่ม XP หรือเปลี่ยนผลท้ายบท</small>'
+ lab.innerHTML='<div class=row><strong>เลือกกิจกรรม</strong><button onclick="lab.close()">ปิด</button></div><p>เกมศัพท์ · '+exam.value+'</p><div class=stack><button onclick="run(1)">ไทย → อังกฤษ</button><button onclick="run(2)">สะกดคำอังกฤษ</button></div><p>แนวข้อสอบ · ชุดละ 5 ข้อ</p><small>โจทย์แต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง</small><div class=stack>'+Object.keys(training).map((k,j)=>'<button onclick="run(3,'+j+')">'+k+' · '+['ภาษาอังกฤษทั่วไป','ภาษาในที่ทำงาน','อ่านจับใจความ','ศัพท์เชิงวิชาการ'][j]+'</button>').join('')+'</div><small>รอบเสริมแสดงคะแนนแยก ไม่เพิ่ม XP หรือเปลี่ยนผลท้ายบท</small>'
  lab.showModal()
 }
 function run(type,j=0){
@@ -291,6 +291,7 @@ function start(review=false){lessonQuiz=false;deck=shuffle(review?missed():pool(
 function points(){xp.innerHTML='<span style="color:#ffbb16;-webkit-text-stroke:1px #643f14">★</span> '+state.xp+' XP'}
 let playing=false
 function showMode(isGame){
+ trailSetView("study");
  theme(isGame&&!lessonQuiz?exam.selectedIndex+1:unit)
  playing=isGame
  el('playMode').setAttribute('aria-pressed',String(isGame))
@@ -339,7 +340,7 @@ function cleanBest(raw){
  return scores
 }
 function lessonName(j){
- return (exam.value==='พื้นฐาน'&&['อาหาร','สิ่งที่ทำ','ของใช้'][j])||pool()[j*5][0]
+ return trailTitles[trailLevels.indexOf(exam.value)]?.[j] || (exam.value==='พื้นฐาน'&&['อาหาร','สิ่งที่ทำ','ของใช้'][j])||pool()[j*5][0]
 }
 const bestFor=j=>state.best[exam.value][j]
 const passedCount=()=>Object.values(state.best[exam.value]).filter(v=>v>=4).length
@@ -373,7 +374,7 @@ function renderMap(mode=filterMode){
   title.textContent='บท '+(j+1)+' · '+lessonName(j)
   description.textContent=words.map(w=>w[0]).join(' · ')
   title.append(description)
-  status.textContent=(passed?'ผ่านแล้ว':best!==undefined?'ลองอีกครั้ง':j===unit?'เรียนต่อ':'เริ่มเรียน')+(best!==undefined?' '+best+'/5':'')
+  status.textContent=(passed?'ผ่านแล้ว':state.skipped[exam.value].includes(j)?'ข้ามไว้':best!==undefined?'ลองอีกครั้ง':j===unit?'เรียนต่อ':'เริ่มเรียน')+(best!==undefined?' '+best+'/5':'')
   btn.append(num,title,status)
   btn.onclick=()=>{el('passport').close();if(j===unit)learn(state.card||0,true);else{unit=j;learn()}}
   list.append(btn)
@@ -387,7 +388,10 @@ function finishRound(){
   if(answers[n]===w)score++
   else state.miss.push(w[0])
  }
- if(lessonQuiz)state.best[exam.value][unit]=Math.max(bestFor(unit)??0,score)
+ if(lessonQuiz){
+  state.best[exam.value][unit]=Math.max(bestFor(unit)??0,score);
+  if(score>=4)state.skipped[exam.value]=state.skipped[exam.value].filter(j=>j!==unit);
+ }
  state.xp+=10*score
  points()
  save()
@@ -395,6 +399,7 @@ function finishRound(){
 function showResults(){
  if(lessonQuiz){
  const note=document.createElement('p')
+ if(score>=4)game.querySelector('footer').insertAdjacentHTML('beforebegin',trailBadge);
  note.textContent=(score>=4?'✓ ผ่านบทนี้แล้ว':'รอบนี้ยังไม่ถึง 4 ข้อ')+' · ดีที่สุด '+bestFor(unit)+'/5'
  game.querySelector('footer').before(note)
  game.querySelector('footer').insertAdjacentHTML('afterend','<p><button onclick="openMapView()">เช็กอินบทเรียน ›</button></p>')
@@ -434,16 +439,16 @@ game.innerHTML=`<div class=row><button id=openMap onclick="openMapView()"><span>
 <small>${w[3]?'อ่านใกล้เคียงว่า':'เสียงอ่าน'} ${sound}</small><p><button onclick="say()">🔊 ฟังคำอ่าน</button></p>
 <h2>${w[2]} <small>(${({noun:'คำนาม',verb:'คำกริยา',adjective:'คำคุณศัพท์',adverb:'คำกริยาวิเศษณ์'})[w[1]]})</small></h2>
 <div style="background:#e8f4ff;border-radius:14px;padding:15px;line-height:1.7">${w[3]?`${w[3].replace(w[0],'<b style="color:#50339e">'+w[0]+'</b>')}<br>${translation}<br><button class=plain onclick="say(true)">🔊 ฟังทั้งประโยค</button>`:`<button onclick="this.textContent='${w[0].split('').join(' · ')}'">ฝึกสะกดทีละตัว</button>`}</div>
-<footer><button ${i?'':'disabled'} onclick="learn(i-1)">← ย้อนกลับ</button><button class=gold onclick="${i===4?'practice()':'learn(i+1)'}">${i===4?'ลองตอบ 5 ข้อ':'คำถัดไป'} →</button></footer>`
+<footer><button ${i?'':'disabled'} onclick="learn(i-1)">← ย้อนกลับ</button><button class=gold onclick="${i===4?'practice()':'learn(i+1)'}">${i===4?'ลองตอบ 5 ข้อ':'คำถัดไป'} →</button></footer><button class=plain onclick="trailSkip()">ข้ามบทนี้</button>`
 }
 function practice(){lessonQuiz=true;deck=shuffle(group());i=score=0;question()}
 let s
 function refresh(){xp.textContent='';game.innerHTML=''}
 function restore(progress){
  state=progress
- state.best=cleanBest(state.best)
+ state.best=cleanBest(state.best);state.skipped=safeSkipped(state.skipped)
  exam.value=Object.hasOwn(sets,state.subject)?state.subject:'พื้นฐาน'
- unit=Math.max(0,Math.min(pool().length/5-1,Number(state.unit)||0))
+ unit=Math.max(0,Math.min(pool().length/5-1,Math.trunc(Number(state.unit)||0)));state.card=Math.max(0,Math.min(4,Math.trunc(Number(state.card)||0)))
 }
 const config={apiKey:"AIzaSyBj06B56E-aoqFPrkF-wIHfoxcLiXN2vN4",authDomain:"vocab-quest-a5581.firebaseapp.com",projectId:"vocab-quest-a5581",appId:"1:260144914553:web:26c4d263b6055bff6074a8"}
 const el=id=>document.getElementById(id)
@@ -465,14 +470,14 @@ function enter(person,state){
  epoch++;user=person;s=state;restore(state);failed=false
  el('who').textContent=person?(person.displayName||person.email||'ผู้เล่น'):local('questNick','ผู้เยี่ยมชม')
  el('gate').close();el('panel').hidden=false;el('profile').hidden=false;book.disabled=false
- statusText(person?'บัญชีออนไลน์':'ผู้เยี่ยมชม · บันทึกในเครื่อง');learn(s.card||0,true)
+ statusText(person?'บัญชีออนไลน์':'ผู้เยี่ยมชม · บันทึกในเครื่อง');points();trailBack(false)
 }
 function guest(){
  const nick=el('nick').value.trim()||'ผู้เยี่ยมชม'
  put('questNick',nick);put('questMode','guest')
  enter(null,local('quest',empty()))
 }
-function gateView(msg=''){el('passport').close()
+function gateView(msg=''){el('passport').close();trailDialog.close();lab.close();
  el('panel').hidden=true;el('profile').hidden=true;book.disabled=true
  el('nick').value=local('questNick','');el('info').textContent=msg
  if(!el('gate').open)el('gate').showModal()
@@ -485,7 +490,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.0.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.1.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
@@ -540,7 +545,7 @@ async function importSave(file){
   if(game!=='VocabQuest'||version!==1||!nat(xp)||!Array.isArray(miss)||miss.length>data.length||!miss.every(w=>words.has(w))||
    typeof subject!=='string'||!Object.hasOwn(sets,subject)||!nat(unit)||!nat(card)||card>=5||unit*5+card>=sets[subject].length)throw Error()
   if(!confirm('แทนที่ข้อมูลปัจจุบันด้วย '+xp+' XP · '+subject+' บทที่ '+(unit+1)+'?'))return
-  const next={xp,miss,subject,unit,card,best:cleanBest(progress.best)}
+  const next={xp,miss,subject,unit,card,best:cleanBest(progress.best),skipped:safeSkipped(progress.skipped)}
   if(user){pop.close();enter(user,next);save();return}
   if(!put('quest.previous',s)||!put('quest',next))return alert('พื้นที่ไม่พอ บันทึกไม่ได้')
   pop.close()
@@ -563,6 +568,7 @@ async function boot(){
  finally{busy(false)}
  if(local('questMode','')==='guest'&&!auth?.currentUser)guest()
 }
+</script><script src="./trail.js"></script><script>
 boot()
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn)
 </script></html>

@@ -1,0 +1,61 @@
+:root{--trail-ink:#342653;--trail-plum:#56348c;--trail-muted:#655578;--trail-line:#ded0ee}
+body{color:var(--trail-ink);background:radial-gradient(ellipse at 20% 0%,#efe2ff 0,transparent 46%),linear-gradient(165deg,#fbf8fd,#f1f7ff) fixed}
+body:has(#trail:not([hidden])) main{width:min(820px,94%)}
+header{padding-inline:max(3%,calc((100% - 960px)/2))}
+strong{letter-spacing:-.035em}
+button{transition:background-color .16s,transform .13s,box-shadow .13s}
+button:not(.plain):enabled:hover{transform:translateY(-1px)}
+button:not(.plain):enabled:active{transform:translateY(2px)}
+#trail{display:grid;gap:15px}
+.trail-hero{position:relative;isolation:isolate;min-height:184px;display:grid;align-items:end;border:1px solid #d4c6ed;border-radius:27px;overflow:hidden;background:#e5d8f3;box-shadow:0 8px 24px #37196316}
+.trail-hero img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.trail-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#2a173cec 0%,#321b44be 39%,#31206d00 86%)}
+.trail-hero>div{padding:clamp(15px,4vw,34px);color:white}
+.trail-hero span,.trail-kicker{font-size:.78rem;letter-spacing:.025em;font-weight:600}
+.trail-hero h1{font-size:clamp(26px,5.4vw,44px);line-height:1.22;margin:.16em 0}
+.trail-hero p{margin:0;font-size:.94rem}
+.trail-card{border:1px solid var(--trail-line);border-radius:24px;padding:clamp(12px,2.8vw,24px);background:#fffdfd;box-shadow:0 5px #e8dff3,0 12px 30px #5936890b}
+.trail-card h2,#placement h2{margin:0;font-size:clamp(19px,3vw,27px);line-height:1.35}
+.trail-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,auto);gap:14px}
+.trail-tools p{margin:2px 0 10px;font-size:.88rem;color:var(--trail-muted)}
+.trail-tabs,.trail-actions,.trail-controls{display:flex;gap:8px;flex-wrap:wrap}
+.trail-tabs button,.trail-actions button,.trail-controls button,.study-back{min-height:42px;border:2px solid #bfabdb;color:var(--trail-plum);background:#faf5ff;box-shadow:0 3px #e2d3f2;font-size:.87rem;padding:6px 11px;border-radius:13px}
+.trail-tabs button[aria-pressed=true],#trail .trail-tabs button[aria-pressed=true]{background:#6d44a6;border-color:#60398f;color:white;box-shadow:0 3px #452471}
+.trail-legacy{margin:10px 0 0;font-size:.85rem;color:var(--trail-muted)}
+.trail-legacy summary{cursor:pointer}
+.trail-legacy .trail-tabs{margin-top:8px}
+.trail-actions{align-content:center}
+.trail-tools .trail-actions{flex-direction:column;align-items:stretch}
+.trail-title{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.trail-kicker{color:#6d479c}
+.trail-pill{flex:none;white-space:nowrap;border-radius:99px;background:#e6f5e9;color:#245939;font-size:.8rem;padding:6px 10px}
+.trail-progress,#placement progress{display:block;width:100%;margin:12px 0 0;accent-color:#784bb6}
+.trail-progress::-webkit-progress-value,#placement progress::-webkit-progress-value{background:#784bb6}
+.trail-progress::-webkit-progress-bar,#placement progress::-webkit-progress-bar{background:#e8dff3}
+#trailPath{position:relative;margin-top:12px;isolation:isolate;border-radius:20px;background:radial-gradient(ellipse at 8% 22%,#f3e4ff 2%,transparent 47%),radial-gradient(ellipse at 94% 80%,#e4f4ed 6%,transparent 52%),#faf7ff}
+#trailPath>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#trailPath>svg path{stroke:#c7a8e8;stroke-width:9;stroke-dasharray:1 14;stroke-linecap:round;fill:none}
+#trailPath .trail-node{border:0;background:transparent!important;box-shadow:none;position:absolute;display:grid;justify-items:center;gap:6px;width:min(39%,175px);padding:3px;transform:translate(-50%,-32px);color:var(--trail-ink);text-align:center}
+.trail-orb{box-sizing:border-box;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid #a083ce;background:linear-gradient(#fff,#f1e4ff);color:#57318b;box-shadow:0 6px #c5a9ea,inset 0 2px #fff;font-size:20px;font-weight:600;transition:transform .13s}
+.trail-node:hover .trail-orb{transform:translateY(-3px)}
+.trail-node:active .trail-orb{transform:translateY(2px)}
+.trail-node.is-current .trail-orb{background:linear-gradient(#9068c4,#6c40a8);border-color:#623999;box-shadow:0 6px #462473,inset 0 2px #b79adb;color:white}
+.trail-node.is-passed .trail-orb{background:#d2f3d7;border-color:#489267;box-shadow:0 6px #6cac79;color:#185a37}
+.trail-node.is-skipped .trail-orb{border-style:dashed;color:#775019;background:#fff1cd;box-shadow:0 6px #ddbb70}
+.trail-caption{display:grid;line-height:1.2;padding:4px 6px;border-radius:9px;background:#fffdfd;max-width:100%;overflow-wrap:anywhere}
+.trail-caption b{font-size:.81rem}.trail-caption small{font-size:.69rem;color:#664c80}
+.trail-controls{margin-top:12px;justify-content:space-between}
+.trail-controls button:disabled{opacity:.5}
+.study-nav{display:flex;gap:8px;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
+#studyTools .study-back{flex:1}
+#placement{width:min(486px,94vw);padding:20px;background:#fffafd;color:var(--trail-ink);border:1px solid var(--trail-line);overflow:auto}
+#placement h2{margin-top:12px}
+#placement .row button{font-size:1rem;min-width:42px;padding:5px}
+#placement .trail-actions{margin:12px 0}
+.placement-count{font-size:.78rem;color:var(--trail-muted);margin-top:6px}
+.trail-badge{display:block;width:64px;height:64px;margin:10px auto;animation:badge-in .6s cubic-bezier(.15,.8,.25,1.2) both}
+@keyframes badge-in{from{opacity:0;transform:scale(.5) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+#game .grid button{box-shadow:0 3px color-mix(in srgb,var(--ink) 32%,white);margin-bottom:3px}
+#game .grid button.picked{box-shadow:none}
+@media(max-width:520px){.trail-tools{grid-template-columns:1fr}.trail-tools .trail-actions{flex-direction:row}.trail-actions button{flex:1}.trail-hero{min-height:159px}.trail-caption b{font-size:.76rem}.trail-controls{gap:4px}.trail-controls button{font-size:.78rem;padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
