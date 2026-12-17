@@ -1,6 +1,6 @@
-const nameVQ='vocab-quest-1.4.0'
-self.oninstall=e=>e.waitUntil(caches.open(nameVQ).then(c=>c.addAll(['./','./index.html','./words.js','./icon.png','./large.png','./manifest.webmanifest'].map(url=>new Request(url,{cache:'reload'})))))
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vocab-quest-')&&k!==nameVQ).map(k=>caches.delete(k)))))
+const nameVQ='vocab-quest-1.4.1'
+self.oninstall=e=>e.waitUntil(caches.open(nameVQ).then(c=>c.addAll(['./','./index.html','./Mitr-Regular.ttf','./Mitr-SemiBold.ttf','./words.js','./icon.png','./large.png','./manifest.webmanifest'].map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vocab-quest-')&&k!==nameVQ).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{
  if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))
  e.respondWith(caches.open(nameVQ).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))
