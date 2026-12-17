@@ -108,17 +108,13 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details></main><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v1.0.0</small><h2>เข้าเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v1.1.0</small><h2>เข้าเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
-<fieldset id=online hidden disabled><legend>เล่นต่อข้ามอุปกรณ์</legend>
+<fieldset id=online disabled><legend>เล่นต่อข้ามอุปกรณ์</legend>
 <button onclick="login('google')">เข้าสู่ระบบด้วย Google</button>
-<form onsubmit="event.preventDefault();login('email')">
-<input id=email type=email autocomplete=email placeholder="อีเมล" required>
-<input id=pwd type=password minlength=6 autocomplete=current-password placeholder="รหัสผ่านอย่างน้อย 6 ตัว" required>
-<nav><button class=gold>เข้าสู่ระบบ</button><button type=button onclick="login('create')">สมัครสมาชิก</button></nav>
-</form><button onclick="login('reset')">ลืมรหัสผ่าน</button></fieldset>
+<small>เก็บ XP บทเรียน และคำทบทวนในบัญชีผ่าน Firebase ใช้งานทีละเครื่องเพื่อเลี่ยงข้อมูลทับกัน</small></fieldset>
 <p id=info role=status></p>
 <button id=retry onclick="loadPlayer(auth.currentUser)" hidden>ลองใหม่</button>
 <button id=leave onclick="logout()" hidden>ออกจากระบบ</button>
@@ -191,7 +187,7 @@ function restore(progress){
  exam.value=Object.hasOwn(sets,state.subject)?state.subject:'พื้นฐาน'
  unit=Math.max(0,Math.min(pool().length/5-1,Number(state.unit)||0))
 }
-const config=null // Firebase Hosting supplies the public configuration automatically
+const config={apiKey:"AIzaSyBj06B56E-aoqFPrkF-wIHfoxcLiXN2vN4",authDomain:"vocab-quest-a5581.firebaseapp.com",projectId:"vocab-quest-a5581",appId:"1:260144914553:web:26c4d263b6055bff6074a8"}
 const el=id=>document.getElementById(id)
 let auth,db,A,F,user=null,ready=false,writes=Promise.resolve(),failed=false,epoch=0
 const empty=()=>({xp:0,miss:[]})
@@ -220,7 +216,7 @@ function guest(){
 }
 function gateView(msg=''){
  el('panel').hidden=true;el('profile').hidden=true;book.disabled=true
- el('nick').value=local('questNick','');el('pwd').value='';el('info').textContent=msg
+ el('nick').value=local('questNick','');el('info').textContent=msg
  if(!el('gate').open)el('gate').showModal()
 }
 async function logout(){
@@ -231,7 +227,8 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.0.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.1.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
  pop.showModal()
@@ -248,24 +245,23 @@ async function loadPlayer(p){
  const snap=await F.getDocFromServer(F.doc(db,'questPlayers',p.uid))
  if(auth.currentUser?.uid!==p.uid)return
  let data=snap.exists()?JSON.parse(snap.data().progress):empty()
+ if(!Number.isSafeInteger(data.xp)||data.xp<0||!Array.isArray(data.miss)||!data.miss.every(w=>typeof w==='string')||!Number.isInteger(data.card??0)||(data.card??0)<0||(data.card??0)>4)throw Error()
  if(!snap.exists()&&local('quest',null)&&confirm('นำความคืบหน้าผู้เยี่ยมชมในเครื่องนี้เข้าบัญชีใหม่ด้วยไหม'))data=local('quest',empty())
  put('questMode','cloud');enter(p,data);if(!snap.exists())save()
  }catch{gateView('โหลดข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ตและสิทธิ์ Firestore แล้วลองใหม่')}
  finally{busy(false)}
 }
-async function login(kind){
- const email=el('email').value.trim(),pass=el('pwd').value
- if(kind!=='google'&&!el('email').reportValidity())return
- if(!['google','reset'].includes(kind)&&!el('pwd').reportValidity())return
- busy(true);el('info').textContent='กำลังเชื่อมต่อ…'
+
+async function login(){
+ busy(true)
  try{
- if(kind==='reset'){await A.sendPasswordResetEmail(auth,email);el('info').textContent='หากอีเมลนี้มีบัญชี โปรดตรวจกล่องจดหมาย';return}
- const result=kind==='google'?await A.signInWithPopup(auth,new A.GoogleAuthProvider()):kind==='create'?await A.createUserWithEmailAndPassword(auth,email,pass):await A.signInWithEmailAndPassword(auth,email,pass)
- el('pwd').value='';await loadPlayer(result.user)
- }catch(e){el('info').textContent=({'auth/popup-closed-by-user':'ปิดหน้าต่าง Google แล้ว','auth/invalid-credential':'ตรวจสอบอีเมลและรหัสผ่าน','auth/email-already-in-use':'อีเมลนี้เคยสมัครแล้ว ลองเข้าสู่ระบบ'})[e.code]||'เชื่อมต่อไม่ได้ '+(e.code||'ตรวจสอบเครือข่าย')}
+ const provider=new A.GoogleAuthProvider()
+ provider.setCustomParameters({prompt:'select_account'})
+ const result=await A.signInWithPopup(auth,provider)
+ await loadPlayer(result.user)
+ }catch(e){el('info').textContent=e.code==='auth/popup-closed-by-user'?'ยกเลิกแล้ว':'เข้าสู่ระบบไม่ได้ โปรดอนุญาตป๊อปอัปและตรวจอินเทอร์เน็ต'}
  finally{busy(false)}
 }
-
 function downloadSave(){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify({game:'VocabQuest',version:1,progress:s})],{type:'application/json'}))
@@ -275,9 +271,11 @@ function downloadSave(){
 }
 async function importSave(file){
  if(!file)return
+ const session=epoch
  try{
   if(file.size>500000)throw Error()
   const {game,version,progress}=JSON.parse(await file.text())
+  if(epoch!==session)return
   const {xp,miss,subject,unit,card}=progress
   const nat=n=>Number.isSafeInteger(n)&&n>=0
   const words=new Set(data.map(w=>w[0]))
@@ -285,13 +283,28 @@ async function importSave(file){
    typeof subject!=='string'||!Object.hasOwn(sets,subject)||!nat(unit)||!nat(card)||card>=5||unit*5+card>=sets[subject].length)throw Error()
   if(!confirm('แทนที่ข้อมูลปัจจุบันด้วย '+xp+' XP · '+subject+' บทที่ '+(unit+1)+'?'))return
   const next={xp,miss,subject,unit,card}
+  if(user){pop.close();enter(user,next);save();return}
   if(!put('quest.previous',s)||!put('quest',next))return alert('พื้นที่ไม่พอ บันทึกไม่ได้')
   pop.close()
   enter(null,next)
  }catch{alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์สำรอง Vocab Quest รุ่นที่รองรับ')}
 }
-gateView('แตะชื่อผู้เล่นในเกมเพื่อสำรองหรือกู้คืนข้อมูล')
-busy(false)
-if(local('questMode','')==='guest')guest()
+async function boot(){
+ refresh();gateView('กำลังเชื่อมต่อ Google…');busy(true)
+ try{
+ let cfg=config
+ if(!navigator.onLine)throw Error()
+ if(!cfg?.apiKey)throw Error()
+ const sdk=n=>import('https://www.gstatic.com/firebasejs/11.10.0/firebase-'+n+'.js')
+ const [app,a,f]=await Promise.all([sdk('app'),sdk('auth'),sdk('firestore')])
+ A=a;F=f;const instance=app.initializeApp(cfg);auth=A.getAuth(instance);db=F.getFirestore(instance)
+ await auth.authStateReady();ready=true;el('info').textContent=''
+ A.onAuthStateChanged(auth,p=>{if(user&&p?.uid!==user.uid){epoch++;user=null;s=empty();pop.close();refresh();gateView('บัญชีเปลี่ยนแล้ว กรุณาเข้าใหม่');busy(false);if(p)loadPlayer(p)}})
+ if(auth.currentUser)return await loadPlayer(auth.currentUser)
+ }catch{el('info').textContent='ออฟไลน์ · เล่นแบบผู้เยี่ยมชมได้'}
+ finally{busy(false)}
+ if(local('questMode','')==='guest'&&!auth?.currentUser)guest()
+}
+boot()
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn)
 </script></html>
