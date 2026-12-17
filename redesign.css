@@ -1,0 +1,32 @@
+:root{--game-navy:#183248;--game-green:#17a877;--game-blue:#218bd4;--game-yellow:#ffc94f}
+body{background:linear-gradient(180deg,#e8f7fa 0%,#f4fbf5 54%,#eef8fa 100%);color:var(--game-navy)}
+header{background:#fff;border-bottom:2px solid #d8e9eb;box-shadow:none}
+header>strong{color:#153d51}
+#xp{background:#fff5cf;border-color:#f0d996;color:#745421}
+.trail-hero{background:linear-gradient(135deg,#116b84,#1b8f88 55%,#6bc79e);box-shadow:0 7px #0e5467,0 18px 30px #1a76632b}
+.trail-hero span{background:#0e586b99;border-color:#8ddbd5;color:#fff}
+.trail-hero p{color:#e9ffff}
+.trail-card{background:#fff;border-color:#cfe9e3;box-shadow:0 6px #c6e6df,0 16px 28px #286b6615}
+.trail-tools{background:#fff;box-shadow:0 6px #c6e6df;border-color:#cfe9e3}
+.trail-card h2,.trail-kicker{color:#176369}
+.trail-tools .trail-tabs button[aria-pressed=true],#trail .trail-tabs button[aria-pressed=true]{--button:#148a72;--button-edge:#0c6d5a;--button-depth:#095a4b;background:var(--button)!important;color:#fff}
+.trail-pill{background:#dcf8e8;border-color:#b9e7cf}
+#trailPath{background-color:#e3f8eb;border-color:#b5e7d4}
+.trail-orb{width:66px;height:66px;border-width:3px;border-color:#8bc5b1;background:linear-gradient(#fff,#e6f8ec);box-shadow:0 7px #5b9f87,inset 0 3px #fff;font-size:24px}
+.trail-node.is-current .trail-orb{background:linear-gradient(#ffdf81,#ffc34d);border-color:#cc8a30;box-shadow:0 7px #aa6e24,inset 0 3px #fff3c3;color:#583e11}
+.trail-caption{background:#fff;border:1px solid #cfe8dd;box-shadow:0 3px #9fcbba66}
+#game,dialog,#passport{background:#fff;border-color:#c9e6de;box-shadow:0 7px #bee2d4,0 20px 40px #255e5d22}
+#game:before,#gate:before,#lab:before,#pop:before,#passport .top:before{background-size:auto 142%,cover;background-position:center 43%,center}
+#game h1{color:#173c56;font-size:clamp(35px,7vw,52px);margin-top:10px}
+#game h3{font-size:clamp(19px,3vw,25px);color:#173c56}
+#game .grid{grid-template-columns:1fr;gap:12px;margin-top:18px}
+#game .grid button{min-height:60px;border-radius:19px;font-size:18px;text-align:center;justify-content:center;box-shadow:0 5px var(--button-depth)}
+#game .grid button.picked{background:#148a72!important;border-color:#0a6754;color:#fff;box-shadow:0 2px #075240}
+#game footer{border-top:1px solid #d9e9e4;padding-top:14px}
+#game:has(.grid) footer{justify-content:space-between}
+#lab .stack button,#placement .stack button{min-height:54px;border-radius:17px}
+#trail .trail-actions button,.trail-controls button,.study-back{min-height:48px}
+#trail .trail-actions .tep{background:#fff0ce;color:#704815;border-color:#ebc675;box-shadow:0 4px #d9a853}
+#trail .trail-actions .tep:hover{background:#ffe2a5}
+@media(max-width:690px){.trail-hero{min-height:194px}.trail-tools{grid-template-columns:1fr}.trail-hero h1{font-size:clamp(28px,8vw,38px)}#game .grid button{min-height:56px;font-size:17px}#game:before{height:140px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}}
