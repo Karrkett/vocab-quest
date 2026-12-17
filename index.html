@@ -13,6 +13,10 @@ h1,.grid button{overflow-wrap:anywhere}.grid button{min-width:0}.grid{grid-templ
 #modes button:focus-visible{outline:3px solid white;outline-offset:4px}
 #game select{max-width:100%;width:100%}
 @media(max-width:380px){#modes span{font-size:17px}#modes small{font-size:12px}#count{white-space:nowrap}#bar{min-width:0}header{flex-wrap:wrap;height:auto;min-height:65px;gap:4px}}
+#resultsList article{text-align:left;border:0;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+.correct{background:#e1f6e6}.correct b{color:#12623e}.wrong{background:#ffe7df}.wrong b{color:#a62e22}
+#game:has(#resultsList) footer{flex-wrap:wrap;justify-content:center}
+.grid button{touch-action:manipulation}
 </style>
 <canvas></canvas><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
 <main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><nav id="modes" aria-label="เลือกโหมด">
@@ -121,7 +125,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details></main><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v1.2.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v1.3.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -171,23 +175,52 @@ function changeCategory(){
  save()
  start()
 }
+let answers=[]
 function question(){
+if(i===0)answers=[]
 showMode(true)
 points();pick=-1;done=false;bar.max=deck.length;bar.value=i;count.textContent='ข้อ '+Math.min(i+1,deck.length)+' / '+deck.length
-if(i===deck.length){game.innerHTML=pet.innerHTML+'<h2>จบรอบแล้ว!</h2><h1>'+score+' / '+i+'</h1><p>ได้รับ '+score*10+' XP</p><footer>'+reviewButton()+'<button class=gold onclick="lessonQuiz?practice():start()">เล่นรอบใหม่ ↻</button></footer>';game.innerHTML+='<p><button onclick="learn()">เรียนซ้ำ</button> '+(lessonQuiz&&unit+1<pool().length/5?'<button onclick="unit++;learn()">เรียนบทต่อไป →</button>':'')+'</p>';return}
+if(i===deck.length){finishRound();game.innerHTML=pet.innerHTML+'<h2>จบรอบแล้ว!</h2><h1>'+score+' / '+i+'</h1><p>ได้รับ '+score*10+' XP</p><footer>'+reviewButton()+'<button class=gold onclick="lessonQuiz?practice():start()">เล่นรอบใหม่ ↻</button></footer>';game.innerHTML+='<p><button onclick="learn()">เรียนซ้ำ</button> '+(lessonQuiz&&unit+1<pool().length/5?'<button onclick="unit++;learn()">เรียนบทต่อไป →</button>':'')+'</p>';showResults();return}
 let w=deck[i];let seen=new Set([w[2]]);options=shuffle([w,...shuffle(lessonQuiz?group():pool()).filter(v=>!seen.has(v[2])&&seen.add(v[2])).slice(0,3)])
-game.innerHTML=`<div class=row><span class=tag>⚡ ${exam.value}</span><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1>${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+')"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">💡 ดูคำใบ้</button><button id=check class=gold disabled onclick="submitAnswer()">ตรวจคำตอบ →</button></footer>`
+game.innerHTML=`<div class=row><span class=tag>⚡ ${exam.value}</span><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1 aria-live="polite">${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+')"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">💡 ดูคำใบ้</button><small>แตะเพื่อตอบ · เฉลยท้ายรอบ</small></footer>`
 }
 function say(sentence=false){if(!window.speechSynthesis)return alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน');let u=new SpeechSynthesisUtterance(deck[i][sentence?3:0]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function example(){hint.hidden=false;hint.textContent=deck[i][3]||'คำแปลขึ้นต้นด้วย '+deck[i][2].slice(0,1)+'…'}
-function choose(j){if(done)return;pick=j;document.querySelectorAll('.grid button').forEach((b,k)=>b.className=k===j?'chosen':'');check.disabled=false}
-function submitAnswer(){
-if(done){i++;question();return}
-done=true;let w=deck[i],ok=options[pick]===w;bar.value=i+1
-document.querySelectorAll('.grid button').forEach((b,k)=>{b.disabled=true;b.className=options[k]===w?'yes':k===pick?'no':''})
-state.miss=state.miss.filter(v=>v!==w[0]);if(ok){score++;state.xp+=10}else state.miss.push(w[0])
-save()
-points();example();hint.innerHTML='<b>'+(ok?'ถูกต้อง! +10 XP':'เฉลย')+' · '+w[0]+' = '+w[2]+'</b><br>'+w[3];check.innerText=i===deck.length-1?'ดูผลคะแนน →':'ข้อต่อไป →';document.querySelector('footer .plain').style.visibility='hidden';check.scrollIntoView({block:'nearest'})
+function choose(j){
+ if(done||!playing||i>=deck.length||!options[j])return
+ done=true
+ answers.push(options[j])
+ i++
+ question()
+}
+function finishRound(){
+ for(const [n,w] of deck.entries()){
+  state.miss=state.miss.filter(v=>v!==w[0])
+  if(answers[n]===w)score++
+  else state.miss.push(w[0])
+ }
+ state.xp+=10*score
+ points()
+ save()
+}
+function showResults(){
+ const list=document.createElement('section')
+ list.id='resultsList'
+ list.innerHTML='<h2>เฉลยทุกข้อ</h2>'
+ deck.forEach((w,n)=>{
+  const ok=answers[n]===w
+  const item=document.createElement('article')
+  item.className=ok?'correct':'wrong'
+  const title=document.createElement('b')
+  title.textContent=(n+1)+'. '+w[0]+' · '+(ok?'✓ ถูก':'✕ ผิด')
+  item.append(title)
+  if(!ok)item.append(document.createElement('br'),'คุณตอบ '+answers[n][2])
+  item.append(document.createElement('br'),'คำตอบที่ถูก '+w[2])
+  if(w[3])item.append(document.createElement('br'),w[3])
+  list.append(item)
+ })
+ game.append(list)
+ game.scrollIntoView({block:'start'})
 }
 function reviewButton(){return missed().length?'<button onclick="pop.close();start(true)">ทบทวน '+missed().length+' คำ</button>':'<span></span>'}
 function library(){pop.innerHTML=`<div class=row>${exam.value} · ${pool().length} คำ<button onclick="pop.close()">×</button></div><p>${reviewButton()}</p><input style="width:100%;padding:12px;font-size:16px;margin-bottom:12px" placeholder="ค้นหาอังกฤษ ไทย หรือเลขบท" oninput="lookup(this.value)"><div id=results></div>`;pop.showModal();lookup('');pop.scrollTop=0}
@@ -256,7 +289,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.2.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.3.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
