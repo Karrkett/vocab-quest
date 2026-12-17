@@ -15,6 +15,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/'
+screens = os.environ.get('VQ_SCREENSHOTS')
+if screens:
+    Path(screens).mkdir(parents=True,exist_ok=True)
 def fits(page, label):
     dims = page.evaluate('''() => {
         const els = [...document.querySelectorAll('dialog[open], #panel:not([hidden]), header, .trail-card')];
@@ -22,6 +25,15 @@ def fits(page, label):
           els.filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.id||e.className)];
     }''')
     assert dims[0] <= dims[1]+1 and not dims[2], (label,dims)
+    assert page.evaluate("""() => {
+      const visible = [...document.querySelectorAll('dialog[open] button, #panel button')]
+        .filter(e => e.getClientRects().length && !e.disabled);
+      return visible.every(e => {
+        const r=e.getBoundingClientRect();return r.left>=-1 && r.right<=innerWidth+1;
+      });
+    }"""), (label,'horizontal button clipping')
+    if screens and label in ['welcome','map','study','quiz','review/reward','placement','activities','profile','dictionary','reverse','spelling']:
+        page.screenshot(path=Path(screens)/(str(page.viewport_size['width'])+'-'+label.replace('/','-')+'.png'))
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'), args=['--no-sandbox'])
@@ -36,9 +48,11 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url)
+        page.locator('#guest').wait_for()
+        fits(page,'welcome')
         page.locator('#guest').click()
         assert page.locator('#xp').inner_text().endswith('120 XP')
-        assert page.locator('.trail-pill').inner_text()=='1 / 200 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='1 / 200 ผ่าน'
         assert page.locator('.trail-node.is-passed').count()==1
         fits(page,'map')
         page.get_by_role('button',name='ช่วงถัดไป').click()
@@ -67,7 +81,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='ข้ามบทนี้').click()
         page.locator('.study-back').click()
         assert page.locator('.trail-node.is-skipped').count()==1
-        assert page.locator('.trail-pill').inner_text()=='0 / 4 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='0 / 4 ผ่าน'
         page.locator('.trail-node.is-skipped').click()
         for _ in range(4): page.get_by_role('button',name='คำถัดไป',exact=False).click()
         page.get_by_role('button',name='ลองตอบ 5 ข้อ',exact=False).click()
@@ -83,7 +97,7 @@ with sync_playwright() as p:
         fits(page,'review/reward')
         page.locator('.study-back').click()
         assert page.locator('.trail-node.is-skipped').count()==0
-        assert page.locator('.trail-pill').inner_text()=='1 / 4 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='1 / 4 ผ่าน'
         page.get_by_role('button',name='ลองวัดระดับคำศัพท์',exact=False).click()
         fits(page,'placement')
         visited=set()
@@ -106,13 +120,23 @@ with sync_playwright() as p:
             page.locator('#lab .stack button').first.click()
         assert page.locator('#lab h2').inner_text().startswith('คะแนน')
         fits(page,'TOEFL results')
+        page.get_by_role('button',name='เลือกกิจกรรมใหม่').click()
+        page.get_by_role('button',name='ไทย → อังกฤษ',exact=True).click()
+        fits(page,'reverse')
+        page.keyboard.press('Escape')
+        page.get_by_role('button',name='แนวข้อสอบ / เกมเสริม').click()
+        page.get_by_role('button',name='สะกดคำอังกฤษ',exact=True).click()
+        fits(page,'spelling')
+        page.get_by_role('textbox',name='สะกดคำ',exact=True).fill('word')
+        page.get_by_role('button',name='ส่งคำตอบ',exact=True).click()
+        assert '2/10' in page.locator('#lab .row b').inner_text()
         page.keyboard.press('Escape')
         page.reload()
         assert page.locator('#xp').inner_text().endswith('170 XP')
-        assert page.locator('.trail-pill').inner_text()=='1 / 4 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='1 / 4 ผ่าน'
         page.locator('.trail-legacy summary').click()
         page.locator('.trail-legacy').get_by_role('button',name='พื้นฐาน',exact=True).click()
-        assert page.locator('.trail-pill').inner_text()=='1 / 200 ผ่าน'
+        assert page.locator('.trail-pill').inner_text().strip()=='1 / 200 ผ่าน'
         assert not errors,errors
         print(f'PASS {width}px: map, legacy search, study/skip, library, profile, quiz/reward, placement, TOEFL, reload, legacy scores')
         ctx.close()

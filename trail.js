@@ -1,3 +1,15 @@
+// Original vector icon system: all glyph names are constants from this app.
+function vIcon(name){
+ return '<svg class="vq-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./art/icons.svg#'+name+'"></use></svg>';
+}
+function vReward(){
+ const colors=['#72bc9c','#e996a4','#e8af59','#9b83c9','#e8af59','#69b6ad','#e996a4','#9b83c9'];
+ const sparks=colors.map((color,n)=>{
+  const angle=Math.PI*n/4;
+  return '<i style="--spark:'+color+';--spark-x:'+Math.round(62*Math.cos(angle))+'px;--spark-y:'+Math.round(42*Math.sin(angle))+'px;--spark-r:'+(50+n*43)+'deg"></i>';
+ }).join('');
+ return '<div class="reward-wrap" aria-hidden="true">'+sparks+trailBadge+'</div>';
+}
 // Vocab Quest 2.1: starter tracks reference the original vocabulary records.
 // The legacy tracks keep their original order, names, and saved progress keys.
 const trailLevels = ['A1','A2','B1','B2','C1','C2'];
@@ -49,19 +61,19 @@ function trailHome(move=false){
  const track=exam.value,total=pool().length/5,passed=passedCount();
  const tab=trailLevels.map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');
  const legacy=['พื้นฐาน','TOEIC','IELTS'].map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');
- trail.innerHTML=`<section class="trail-hero" aria-labelledby="trailHeading"><img src="./meadow.png" alt="" fetchpriority="high"><div><span>VOCAB QUEST · เส้นทางคำศัพท์</span><h1 id="trailHeading">แผนที่นักสำรวจ</h1><p>เลือกทางของตัวเอง แล้วออกเก็บคำศัพท์กัน</p></div></section>
- <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2>เลือกจุดเริ่มต้น</h2><p>เริ่มได้ทุกระดับ ไม่ต้องปลดล็อกก่อน</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">🎯 ลองวัดระดับคำศัพท์</button><button type="button" onclick="activities()">แนวข้อสอบ / เกมเสริม</button></div></section>
- <section class="trail-card" aria-label="เส้นทางบทเรียน"><div class="trail-title"><div><span class="trail-kicker">เส้นทางปัจจุบัน</span><h2>${track} · แผนที่บทเรียน</h2></div><span class="trail-pill">${passed} / ${total} ผ่าน</span></div>
- <progress class="trail-progress" aria-label="บทเรียนที่ผ่าน" value="${passed}" max="${total}"></progress><div id="trailPath"></div><div class="trail-controls"><button type="button" onclick="trailFlip(-1)" ${trailOffset<=0?'disabled':''}>← ช่วงก่อน</button><button type="button" onclick="openMapView()">ค้นหาบท</button><button type="button" onclick="trailFlip(1)" ${trailOffset+trailSize>=total?'disabled':''}>ช่วงถัดไป →</button></div></section>`;
+ trail.innerHTML=`<section class="trail-hero" aria-labelledby="trailHeading"><img src="./art/frog.svg" alt="" fetchpriority="high" width="470" height="360"><div><span>${vIcon("compass")} VOCAB QUEST</span><h1 id="trailHeading">แผนที่นักสำรวจ</h1><p>ตามเจ้ากบหมวกแดงไปเก็บศัพท์ทีละด่าน</p><button class="trail-jump" type="button" onclick="trailChoose()">${vIcon("compass")} เลือกระดับ</button></div></section>
+ <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2 id="trailChooseHeading" tabindex="-1">เลือกจุดเริ่มต้น</h2><p>เริ่มได้ทุกระดับ ไม่ต้องปลดล็อกก่อน</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">${vIcon("compass")} ลองวัดระดับคำศัพท์</button><button type="button" onclick="activities()">${vIcon("game")} แนวข้อสอบ / เกมเสริม</button></div></section>
+ <section class="trail-card trail-map" aria-label="เส้นทางบทเรียน"><div class="trail-title"><div><span class="trail-kicker">${vIcon("flag")} เส้นทางปัจจุบัน</span><h2 id="trailMapHeading" tabindex="-1">${track} · แผนที่บทเรียน</h2></div><span class="trail-pill">${vIcon("trophy")} ${passed} / ${total} ผ่าน</span></div>
+ <progress class="trail-progress" aria-label="บทเรียนที่ผ่าน" value="${passed}" max="${total}"></progress><div id="trailPath"></div><div class="trail-controls"><button type="button" class="arrow-back" onclick="trailFlip(-1)" ${trailOffset<=0?'disabled':''}>${vIcon("arrow")} ช่วงก่อน</button><button type="button" onclick="openMapView()">${vIcon("search")} ค้นหาบท</button><button type="button" onclick="trailFlip(1)" ${trailOffset+trailSize>=total?'disabled':''}>ช่วงถัดไป ${vIcon("arrow")}</button></div></section>`;
  const area=el('trailPath');
  const rows=Math.min(trailSize,total-trailOffset);
  const xs=[27,72,33,70,45];
- const y=j=>44+j*112;
+ const y=j=>46+j*114;
  const x=j=>xs[j]*4;
- const h=y(rows-1)+55;
+ const h=y(rows-1)+68;
  area.style.height=h+'px';
  const curve=Array.from({length:rows},(_,j)=>j===0?'M'+x(j)+' '+y(j):' C'+x(j-1)+' '+(y(j)-56)+' '+x(j)+' '+(y(j-1)+56)+' '+x(j)+' '+y(j)).join('');
- area.innerHTML='<svg aria-hidden="true" viewBox="0 0 400 '+h+'" preserveAspectRatio="none"><path d="'+curve+'" vector-effect="non-scaling-stroke"/></svg>';
+ area.innerHTML='<svg aria-hidden="true" viewBox="0 0 400 '+h+'" preserveAspectRatio="none"><path class="trail-track" d="'+curve+'" vector-effect="non-scaling-stroke"/><path class="trail-stitch" d="'+curve+'" vector-effect="non-scaling-stroke"/></svg>';
  for(let j=0;j<rows;j++){
   const index=j+trailOffset,best=bestFor(index),pass=best>=4,skip=state.skipped[track].includes(index),current=index===unit;
   const node=document.createElement('button');
@@ -70,7 +82,7 @@ function trailHome(move=false){
   const label=pass?'ผ่านแล้ว':skip?'ข้ามไว้':current?'เรียนต่อ':best!==undefined?'ลองอีกครั้ง':'เริ่มเรียน';
   node.setAttribute('aria-label','บท '+(index+1)+' '+lessonName(index)+' '+label);
   if(current)node.setAttribute('aria-current','step');
-  node.innerHTML='<span class="trail-orb">'+(pass?'✓':index+1)+'</span><span class="trail-caption"><b></b><small></small></span>';
+  node.innerHTML='<span class="trail-orb">'+(pass?vIcon('check'):index+1)+'</span><span class="trail-caption"><b></b><small></small></span>';
   node.querySelector('b').textContent=lessonName(index);node.querySelector('small').textContent=label;
   node.onclick=()=>trailLesson(index);area.append(node);
  }
@@ -80,12 +92,13 @@ function trailLesson(index){
  if(index===unit){learn(state.card||0,true);return}
  unit=index;learn();
 }
+function trailChoose(){el('trailChooseHeading').focus()}
 function trailCourse(track){
  if(!Object.hasOwn(sets,track))return;
  if(track!==exam.value){exam.value=track;unit=0;Object.assign(state,{subject:track,unit,card:0});save()}
  trailOffset=Math.floor(unit/trailSize)*trailSize;
  points();trailHome();
- trail.querySelector('.trail-tabs [aria-pressed=true]')?.focus({preventScroll:true});
+ el('trailMapHeading').focus();
 }
 function trailBack(move=true){
  trailOffset=Math.floor(unit/trailSize)*trailSize;
@@ -111,7 +124,7 @@ function placementStart(){
    const attempts=answersByLevel.map(a=>a.length),strong=answersByLevel.map(a=>a.length>=2&&a.filter(Boolean).length/a.length>=.7);
    const recommendation=Math.max(0,strong.lastIndexOf(true));
    const hits=answersByLevel.flat().filter(Boolean).length;
-   trailDialog.innerHTML=`<div class="row"><span class="trail-kicker">ผลวัดระดับคำศัพท์</span><button type="button" aria-label="ปิด" onclick="placement.close()">×</button></div>${trailBadge}<h2>แนะนำให้เริ่มที่ ${trailLevels[recommendation]}</h2><p>ตอบถูก ${hits}/20 ข้อ · แนะนำจากคำศัพท์ในชุดนี้เท่านั้น ไม่ใช่การรับรอง CEFR</p><div class="placement-count">${trailLevels.map((l,n)=>l+' '+attempts[n]).join(' · ')} ข้อที่พบตามระดับ</div><div class="trail-actions"><button class="gold" type="button" id="placementGo">เปิดแผนที่ ${trailLevels[recommendation]}</button><button type="button" onclick="placement.close()">เลือกเอง</button></div>`;
+   trailDialog.innerHTML=`<div class="row"><span class="trail-kicker">ผลวัดระดับคำศัพท์</span><button type="button" aria-label="ปิด" onclick="placement.close()">×</button></div>${vReward()}<h2>แนะนำให้เริ่มที่ ${trailLevels[recommendation]}</h2><p>ตอบถูก ${hits}/20 ข้อ · แนะนำจากคำศัพท์ในชุดนี้เท่านั้น ไม่ใช่การรับรอง CEFR</p><div class="placement-count">${trailLevels.map((l,n)=>l+' '+attempts[n]).join(' · ')} ข้อที่พบตามระดับ</div><div class="trail-actions"><button class="gold" type="button" id="placementGo">เปิดแผนที่ ${trailLevels[recommendation]}</button><button type="button" onclick="placement.close()">เลือกเอง</button></div>`;
    el('placementGo').onclick=()=>{trailDialog.close();trailCourse(trailLevels[recommendation])};el('placementGo').focus();return;
   }
   if(questionCount%2===0){
