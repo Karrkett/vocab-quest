@@ -2,9 +2,22 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#222945;background:#a4defb;font:16px Arial,Tahoma,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}header,nav,.row,footer{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding:0 6%;height:76px;background:#fffbee;border-bottom:3px solid}strong{font:bold 27px monospace;letter-spacing:-1px;display:flex;align-items:center;gap:10px}button,select,.box,dialog{border:3px solid #232942;border-radius:13px;background:#fffdf4;color:inherit;font: bold 16px Arial,Tahoma,sans-serif;padding:10px 16px;box-shadow:0 4px #232942}button,select{cursor:pointer}button:hover:enabled{background:#fff1b5;transform:translateY(-2px)}button:active:enabled{transform:translateY(3px);box-shadow:none}main{width:min(620px,93%);margin:clamp(24px,6vh,75px) auto 50px}.row,footer{justify-content:space-between}progress{flex:1;min-width:30px;height:20px;appearance:none;border:3px solid;border-radius:12px;overflow:hidden;background:white}progress::-webkit-progress-bar{background:white}progress::-webkit-progress-value{background:#61d898}select,.gold{background:#ffda5c}.box{margin-top:22px;padding:26px 30px;background:#fffbec;border-radius:22px;box-shadow:0 7px #232942,inset 0 -6px #eee6cb;text-align:center}.tag{background:#e5e0ff;padding:5px 12px;border-radius:8px;color:#53419b;font:bold 14px monospace}h1{font:900 clamp(30px,6vw,50px) Arial;letter-spacing:-1px;margin:16px 0 6px}small{color:#626681;font-size:16px}h3{margin:24px 0 13px;font-size:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid button{text-align:left;background:white;padding:12px;display:flex;align-items:center;gap:12px;min-height:66px}.grid b{background:#edefff;border-radius:7px;padding:7px 10px;font: bold 17px monospace}.grid .chosen{background:#dfdeff}.grid .yes{background:#abf0bb}.grid .no{background:#ffbdb2}footer{margin:24px 0 6px}footer button{min-width:42%}.plain{background:none;border:none;box-shadow:none;padding:6px;color:#555275}p{line-height:1.6;margin:14px 0 0}dialog{width:min(480px,92%);max-height:80vh;padding:24px}dialog::backdrop{background:#16204177}svg{vertical-align:middle}#xp{font:bold 19px monospace}article{border-top:1px solid #ccc;padding:12px 0;line-height:1.6}button:disabled{cursor:default}.gold:disabled{background:#e4e2dc;color:#757484}
 @media(max-width:570px){header{height:65px;padding:0 3%}strong{font-size:17px;gap:4px}nav{gap:6px}nav button{padding:6px;font-size:13px}#xp{font-size:14px}.box{padding:18px 13px}.grid{gap:10px}.grid button{padding:8px;gap:5px;font-size:14px}.grid b{padding:5px}select{padding:8px}.row{gap:7px}footer button{padding:10px}.grid{row-gap:14px}}
-h1,.grid button{overflow-wrap:anywhere}.grid button{min-width:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.box select{max-width:60%}[hidden]{display:none!important}#profile{margin-bottom:20px}#profile button{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}#gate{text-align:center;width:min(430px,94%);max-height:94svh;padding:22px}#gate input,#gate button{width:100%;margin:6px 0}#gate input{font:16px Arial;padding:12px;border:2px solid #373758;border-radius:12px}fieldset{border:none;border-top:1px solid #aaa;margin:17px 0 0;padding:10px 0 0}fieldset:disabled{opacity:.55}#gate nav{gap:8px}#info,#gate small{font-size:14px;color:#51468a}#gate h2{margin:8px}#pop{overflow-wrap:anywhere}button:disabled{cursor:default}</style>
+h1,.grid button{overflow-wrap:anywhere}.grid button{min-width:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.box select{max-width:60%}[hidden]{display:none!important}#profile{margin-bottom:20px}#profile button{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}#gate{text-align:center;width:min(430px,94%);max-height:94svh;padding:22px}#gate input,#gate button{width:100%;margin:6px 0}#gate input{font:16px Arial;padding:12px;border:2px solid #373758;border-radius:12px}fieldset{border:none;border-top:1px solid #aaa;margin:17px 0 0;padding:10px 0 0}fieldset:disabled{opacity:.55}#gate nav{gap:8px}#info,#gate small{font-size:14px;color:#51468a}#gate h2{margin:8px}#pop{overflow-wrap:anywhere}button:disabled{cursor:default}main{margin-top:16px}
+#profile{margin-bottom:14px}
+#modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+#modes button{display:grid;justify-items:center;gap:3px;padding:10px 2px;min-height:72px;touch-action:manipulation}
+#modes span{display:flex;align-items:center;gap:7px;font-size:19px}
+#modes small{font:normal 13px Arial,Tahoma,sans-serif;color:inherit}
+#modes button[aria-pressed=true]{background:#5432ac;color:white;box-shadow:0 4px #242042}
+#modes button[aria-pressed=false]{background:#ffda65}
+#modes button:focus-visible{outline:3px solid white;outline-offset:4px}
+#game select{max-width:100%;width:100%}
+@media(max-width:380px){#modes span{font-size:17px}#modes small{font-size:12px}#count{white-space:nowrap}#bar{min-width:0}header{flex-wrap:wrap;height:auto;min-height:65px;gap:4px}}
+</style>
 <canvas></canvas><header><strong><span id=pet></span>Vocab Quest</strong><nav><span id=xp></span><button id=book disabled onclick="library()">▤ คลังศัพท์</button></nav></header>
-<main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><div class=row><select id=exam onchange="unit=0;learn()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
+<main id=panel hidden><div class=row id=profile hidden><button id=who onclick="openProfile()"></button><button id=sync class=plain onclick="if(failed)save()"></button></div><nav id="modes" aria-label="เลือกโหมด">
+<button id="playMode" aria-label="เล่นเกม" onclick="if(!playing)start()"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6h10q3 0 4 6l1 5q-1 5-6-1H8q-5 6-6 1l1-5q1-6 4-6Z M6 11h4 M8 9v4 M15 12h.1 M18 10h.1"/></svg>เล่นเกม</span><small id="playLabel">สุ่มคำศัพท์ 10 ข้อ</small></button>
+<button id="studyMode" aria-label="เรียนศัพท์" onclick="if(playing)learn(state.card||0,true)"><span><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>เรียนศัพท์</span><small id="studyLabel">บทละ 5 คำ</small></button></nav><div class=row><select id=exam aria-label="หมวดคำศัพท์" onchange="changeCategory()"><option selected>พื้นฐาน</option><option>IELTS</option><option>TOEIC</option></select><progress id=bar></progress><b id=count></b></div><section class=box id=game></section><details style="margin-top:22px;background:#fffbed;padding:10px;border-radius:10px"><summary>5,000 คำ · 1,000 บท · ที่มาคำศัพท์</summary>พื้นฐาน 1,000 คำ • TOEIC และ IELTS หมวดละ 2,000 คำ รวมคำทั่วไปสำหรับฝึกภาษา จัดกลุ่มโดยประมาณ คำแปลเลือกเพียงหนึ่งความหมาย สัทอักษรอเมริกันแบบย่อจาก CMUdict คัดระดับด้วยข้อมูลจาก chunzhng/Oxford-3000-5000 และ wordfreq<pre style="white-space:pre-wrap;font-size:12px">This product is created by the adaptation of LEXiTRON developed by NECTEC (http://www.nectec.or.th/).
  Copyright (c)  2003 National Electronics and Computer Technology Center (NECTEC).
 All rights reserved.
 LICENSE AGREEMENT
@@ -108,7 +121,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details></main><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v1.1.0</small><h2>เข้าเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v1.2.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -143,11 +156,27 @@ const pool=()=>sets[exam.value],missed=()=>pool().filter(w=>state.miss.includes(
 function shuffle(a){a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function start(review=false){lessonQuiz=false;deck=shuffle(review?missed():pool()).slice(0,10);i=score=0;question()}
 function points(){xp.innerHTML='<span style="color:#ffbb16;-webkit-text-stroke:1px #643f14">★</span> '+state.xp+' XP'}
+let playing=false
+function showMode(isGame){
+ playing=isGame
+ el('playMode').setAttribute('aria-pressed',String(isGame))
+ el('studyMode').setAttribute('aria-pressed',String(!isGame))
+ el('playLabel').textContent=isGame?(i===deck.length?'จบรอบแล้ว':'ข้อ '+(i+1)+' จาก '+deck.length):'สุ่มคำศัพท์ 10 ข้อ'
+ el('studyLabel').textContent=(isGame?'เรียนต่อ · ':'')+'บท '+(unit+1)+(isGame?'':' · 5 คำ')
+}
+function changeCategory(){
+ unit=0
+ if(!playing)return learn()
+ Object.assign(state,{subject:exam.value,unit,card:0})
+ save()
+ start()
+}
 function question(){
+showMode(true)
 points();pick=-1;done=false;bar.max=deck.length;bar.value=i;count.textContent='ข้อ '+Math.min(i+1,deck.length)+' / '+deck.length
 if(i===deck.length){game.innerHTML=pet.innerHTML+'<h2>จบรอบแล้ว!</h2><h1>'+score+' / '+i+'</h1><p>ได้รับ '+score*10+' XP</p><footer>'+reviewButton()+'<button class=gold onclick="lessonQuiz?practice():start()">เล่นรอบใหม่ ↻</button></footer>';game.innerHTML+='<p><button onclick="learn()">เรียนซ้ำ</button> '+(lessonQuiz&&unit+1<pool().length/5?'<button onclick="unit++;learn()">เรียนบทต่อไป →</button>':'')+'</p>';return}
 let w=deck[i];let seen=new Set([w[2]]);options=shuffle([w,...shuffle(lessonQuiz?group():pool()).filter(v=>!seen.has(v[2])&&seen.add(v[2])).slice(0,3)])
-game.innerHTML=`<div class=row><span class=tag>⚡ ${exam.value}</span><button class=plain onclick="learn()">กลับไปเรียน</button><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1>${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+')"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">💡 ดูคำใบ้</button><button id=check class=gold disabled onclick="submitAnswer()">ตรวจคำตอบ →</button></footer>`
+game.innerHTML=`<div class=row><span class=tag>⚡ ${exam.value}</span><button class=plain onclick="say()" aria-label="ฟังคำอ่าน"><svg width=26 height=26 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg></button></div><h1>${w[0]}</h1><small>${w[1]}</small><h3>คำนี้แปลว่าอะไร?</h3><div class=grid>${options.map((v,j)=>'<button onclick="choose('+j+')"><b>'+'ABCD'[j]+'</b>'+v[2]+'</button>').join('')}</div><p id=hint hidden></p><footer><button class=plain onclick="example()">💡 ดูคำใบ้</button><button id=check class=gold disabled onclick="submitAnswer()">ตรวจคำตอบ →</button></footer>`
 }
 function say(sentence=false){if(!window.speechSynthesis)return alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน');let u=new SpeechSynthesisUtterance(deck[i][sentence?3:0]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function example(){hint.hidden=false;hint.textContent=deck[i][3]||'คำแปลขึ้นต้นด้วย '+deck[i][2].slice(0,1)+'…'}
@@ -170,9 +199,9 @@ function learn(n=0,resuming=false){
  Object.assign(state,{subject:exam.value,unit,card:n})
  if(!resuming)save()
 
-lessonQuiz=false;points();deck=group();i=n;bar.max=5;bar.value=i+1;count.textContent='คำที่ '+(i+1)+' / 5'
+showMode(false);lessonQuiz=false;points();deck=group();i=n;bar.max=5;bar.value=i+1;count.textContent='คำที่ '+(i+1)+' / 5'
 let w=deck[i], [sound,translation]=meta(w)
-game.innerHTML=`<div class=row><select aria-label="เลือกบทเรียน" onchange="unit=+this.value;learn()">${Array.from({length:pool().length/5},(_,j)=>'<option value="'+j+'" '+(j===unit?'selected':'')+'>บท '+(j+1)+' · '+(exam.value==='พื้นฐาน'&&j<3?['อาหาร','สิ่งที่ทำ','ของใช้'][j]:pool()[5*j][0])+'</option>').join('')}</select><button class=plain onclick="start()">เล่นเกมรวม</button></div>
+game.innerHTML=`<div class=row><select aria-label="เลือกบทเรียน" onchange="unit=+this.value;learn()">${Array.from({length:pool().length/5},(_,j)=>'<option value="'+j+'" '+(j===unit?'selected':'')+'>บท '+(j+1)+' · '+(exam.value==='พื้นฐาน'&&j<3?['อาหาร','สิ่งที่ทำ','ของใช้'][j]:pool()[5*j][0])+'</option>').join('')}</select></div>
 <p>ฟังแล้วลองพูดตามทีละคำ</p><h1>${w[0]}</h1>
 <small>${w[3]?'อ่านใกล้เคียงว่า':'เสียงอ่าน'} ${sound}</small><p><button onclick="say()">🔊 ฟังคำอ่าน</button></p>
 <h2>${w[2]} <small>(${({noun:'คำนาม',verb:'คำกริยา',adjective:'คำคุณศัพท์',adverb:'คำกริยาวิเศษณ์'})[w[1]]})</small></h2>
@@ -227,7 +256,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.1.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v1.2.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
