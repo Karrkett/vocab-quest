@@ -108,3 +108,8 @@ body:is([data-scene=food],[data-scene=home],[data-scene=travel]) #trailPath{
 #lab input[aria-invalid=true]{border:2px solid #ad272c;background:#fff0ef}
 .word-photo{display:block;width:min(62%,220px);aspect-ratio:1;object-fit:cover;border-radius:14px;margin:8px auto}
 #game .picture-grid .word-photo{width:min(100%,105px);margin:3px auto}
+
+/* Use the original red-beret frog when a lesson has no dedicated scene. */
+.quest-banner img{height:74px;object-fit:cover;border-radius:50%;border:3px solid #fff}
+body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) :is(.quest-banner,#game)::before{background-image:url("./meadow.png");background-size:cover;background-position:center}
+body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) .quest-banner,body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) #lab.scene-game::before{background-image:url("./meadow.png");background-size:cover;background-position:center}

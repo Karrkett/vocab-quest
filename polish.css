@@ -62,7 +62,7 @@ body:has(#trail:not([hidden])) main{width:min(1060px,94%)}
 #game,dialog,#passport{border:1px solid #d6e5d8;border-radius:25px;background:#fffdf5;box-shadow:0 7px #d2e4d4,0 20px 42px #2d59452b}
 dialog::backdrop{background:#2437478c;backdrop-filter:blur(5px)}
 #game{padding:0 clamp(14px,3vw,25px) 23px;text-align:center}
-#game:before,#gate:before,#lab:before,#pop:before,#passport .top:before{background-image:url("./art/frog.svg"),url("./art/pond.svg");background-repeat:no-repeat;background-size:auto 123%,cover;background-position:center 42%,center;display:block;border-radius:19px}
+#game:before,#gate:before,#lab:before,#pop:before,#passport .top:before{background-image:url("./meadow.png");background-repeat:no-repeat;background-size:auto 123%,cover;background-position:center 42%,center;display:block;border-radius:19px}
 #game:before{margin:0 calc(-1 * clamp(14px,3vw,25px)) 12px;height:clamp(105px,17vw,146px);border-radius:24px 24px 20px 20px}
 #gate:before{height:126px}
 #pop:before,#lab:before{height:82px;background-size:auto 129%,cover}

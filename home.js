@@ -12,7 +12,8 @@ const wordPictures = {
  bag:'👜', book:'📕', door:'🚪', phone:'📱', cat:'🐈', dog:'🐕',
  sun:'☀️', moon:'🌙', fish:'🐟', bird:'🐦', car:'🚗', bus:'🚌'
 }
-const recordedWords = new Set(['apple','bread','cheese','egg','pear'])
+const illustratedWords = new Set(['apple','bread','cheese','egg','pear'])
+const recordedWords = new Set([...illustratedWords,'eat'])
 let lessonAudio
 function stopLessonAudio(){
  const previous=lessonAudio
@@ -36,9 +37,9 @@ function playWord(word,kind,rate,onUnavailable){
  audio.addEventListener('error',fallback,{once:true})
  audio.play().catch(fallback)
 }
-function hasPicture(w){return recordedWords.has(w[0])||Object.hasOwn(wordPictures,w[0])}
+function hasPicture(w){return illustratedWords.has(w[0])||Object.hasOwn(wordPictures,w[0])}
 function picture(w){
- if(recordedWords.has(w[0]))return '<img class="word-photo" src="./media/food/'+w[0]+'.jpg" alt="">'
+ if(illustratedWords.has(w[0]))return '<img class="word-photo" src="./media/food/'+w[0]+'.jpg" alt="">'
 
  return wordPictures[w[0]] ? '<span class="word-picture" aria-hidden="true">'+wordPictures[w[0]]+'</span>' : ''
 }
@@ -55,7 +56,7 @@ function showHomePage(view='home'){
  trailSetView(view)
  const page=el('homePage')
  const tile=(icon,label,action)=>'<button onclick="'+action+'">'+vIcon(icon)+'<span>'+label+'</span></button>'
- const banner=(title)=>'<div class="quest-banner"><img src="./art/frog.svg" alt=""><h1>'+title+'</h1></div>'
+ const banner=(title)=>'<div class="quest-banner"><img src="./meadow.png" alt=""><h1>'+title+'</h1></div>'
  if(view==='home'){
   const card=state.card||0
   page.innerHTML=banner('Vocab Quest')+homeLevels()+
