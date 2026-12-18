@@ -49,7 +49,9 @@ training.TOEFL=[
  ['The speaker questions the sample size. What is the concern?','Too few observations|The topic is irrelevant|The lecture is too long|Too many definitions','sample size คือจำนวนหน่วยที่ใช้ศึกษา']
 ];
 let trailOffset=0;
-const trailSize=5;
+function trailPageSize(){
+ return trailLevels.includes(exam.value)?pool().length/5:5
+}
 const trail=document.getElementById('trail');
 const trailDialog=document.getElementById('placement');
 const trailBadge='<svg aria-hidden="true" viewBox="0 0 64 64" class="trail-badge"><path fill="#8160ca" d="m20 35-7 24 15-6 8 6 2-24z"/><path fill="#b08be5" d="m42 35 10 24-15-6-8 6-2-24z"/><circle cx="32" cy="25" r="21" fill="#ffd772" stroke="#86501f" stroke-width="3"/><path fill="#9b5920" d="m32 12 4 8 9 2-7 6 1 10-7-5-8 5 1-10-6-6 9-2z"/></svg>';
@@ -77,14 +79,15 @@ function trailHome(move=false){
  trail.innerHTML=`<section class="trail-hero" aria-labelledby="trailHeading"><img src="./art/frog.svg" alt="" fetchpriority="high" width="470" height="360"><div><span>${vIcon("compass")} VOCAB QUEST</span><h1 id="trailHeading">แผนที่นักสำรวจ</h1><p>ตามเจ้ากบหมวกแดงไปเก็บศัพท์ทีละด่าน</p><button class="trail-jump" type="button" onclick="trailChoose()">${vIcon("compass")} เลือกระดับ</button></div></section>
  <section class="trail-card trail-tools" aria-label="เลือกระดับและหลักสูตร"><div><h2 id="trailChooseHeading" tabindex="-1">เลือกจุดเริ่มต้น</h2><p>ฝึกระดับละ 30 คำ · เลือกได้ทุกระดับ</p><div class="trail-tabs">${tab}</div><details class="trail-legacy" ${trailLevels.includes(track)?'':'open'}><summary>คลังบทเรียนเดิม</summary><div class="trail-tabs">${legacy}</div></details></div><div class="trail-actions"><button type="button" onclick="placementStart()">${vIcon("compass")} ลองวัดระดับคำศัพท์</button></div></section>
  <section class="trail-card trail-map" aria-label="เส้นทางบทเรียน"><div class="trail-title"><div><span class="trail-kicker">${vIcon("flag")} เส้นทางปัจจุบัน</span><h2 id="trailMapHeading" tabindex="-1">${track} · แผนที่บทเรียน</h2></div><span class="trail-pill">${vIcon("trophy")} ${passed} / ${total} ผ่าน</span></div>
- <progress class="trail-progress" aria-label="บทเรียนที่ผ่าน" value="${passed}" max="${total}"></progress><div id="trailPath"></div><div class="trail-controls"><button type="button" class="arrow-back" onclick="trailFlip(-1)" ${trailOffset<=0?'disabled':''}>${vIcon("arrow")} ช่วงก่อน</button><button type="button" onclick="openMapView()">${vIcon("search")} ค้นหาบท</button><button type="button" onclick="trailFlip(1)" ${trailOffset+trailSize>=total?'disabled':''}>ช่วงถัดไป ${vIcon("arrow")}</button></div></section>`;
+ <progress class="trail-progress" aria-label="บทเรียนที่ผ่าน" value="${passed}" max="${total}"></progress><div id="trailPath"></div><div class="trail-controls"><button type="button" class="arrow-back" ${total<=trailPageSize()?'hidden':''} onclick="trailFlip(-1)" ${trailOffset<=0?'disabled':''}>${vIcon("arrow")} ช่วงก่อน</button><button type="button" onclick="openMapView()">${vIcon("search")} ค้นหาบท</button><button type="button" ${total<=trailPageSize()?'hidden':''} onclick="trailFlip(1)" ${trailOffset+trailPageSize()>=total?'disabled':''}>ช่วงถัดไป ${vIcon("arrow")}</button></div></section>`;
  const area=el('trailPath');
- const rows=Math.min(trailSize,total-trailOffset);
- const xs=[27,72,33,70,45];
+ const rows=Math.min(trailPageSize(),total-trailOffset);
+ const xs=[27,72,33,70,45,66];
  const y=j=>46+j*114;
  const x=j=>xs[j]*4;
  const h=y(rows-1)+132;
  area.style.height=h+'px';
+ area.style.setProperty('--path-height',h+'px');
  const curve=Array.from({length:rows},(_,j)=>j===0?'M'+x(j)+' '+y(j):' C'+x(j-1)+' '+(y(j)-56)+' '+x(j)+' '+(y(j-1)+56)+' '+x(j)+' '+y(j)).join('');
  area.innerHTML='<svg aria-hidden="true" viewBox="0 0 400 '+h+'" preserveAspectRatio="none"><path class="trail-track" d="'+curve+'" vector-effect="non-scaling-stroke"/><path class="trail-stitch" d="'+curve+'" vector-effect="non-scaling-stroke"/></svg>';
  for(let j=0;j<rows;j++){
@@ -109,16 +112,16 @@ function trailChoose(){el('trailChooseHeading').focus()}
 function trailCourse(track){
  if(!Object.hasOwn(sets,track))return;
  if(track!==exam.value){exam.value=track;resumeTrack();save()}
- trailOffset=Math.floor(unit/trailSize)*trailSize;
+ trailOffset=Math.floor(unit/trailPageSize())*trailPageSize();
  points();trailHome();
  el('trailMapHeading').focus();
 }
 function trailBack(move=true){
- trailOffset=Math.floor(unit/trailSize)*trailSize;
+ trailOffset=Math.floor(unit/trailPageSize())*trailPageSize();
  trailHome(move);
 }
 function trailFlip(dir){
- trailOffset=Math.max(0,Math.min(Math.floor((pool().length/5-1)/trailSize)*trailSize,trailOffset+dir*trailSize));
+ trailOffset=Math.max(0,Math.min(Math.floor((pool().length/5-1)/trailPageSize())*trailPageSize(),trailOffset+dir*trailPageSize()));
  trailHome();
  (dir>0?trail.querySelector('.trail-controls button:last-child:enabled'):trail.querySelector('.trail-controls button:first-child:enabled'))?.focus({preventScroll:true});
 }
@@ -210,10 +213,8 @@ function audioTask(text){
  area.innerHTML='<button type="button">'+vIcon('sound')+' ฟังโจทย์</button><details><summary>อ่านบทพูด</summary><p></p></details>'
  area.querySelector('p').textContent=text
  area.querySelector('button').onclick=()=>{
- if(!window.speechSynthesis){area.querySelector('details').open=true;return}
- const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.9
- u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))area.querySelector('details').open=true}
- speechSynthesis.cancel();speechSynthesis.speak(u)
+ speakEnglish(text,.9,()=>{area.querySelector('details').open=true})
+
  }
  lab.querySelector('h3').after(area)
 }

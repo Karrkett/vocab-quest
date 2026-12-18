@@ -23,7 +23,7 @@ with sync_playwright() as a:
   p.evaluate("trailCourse('A2')")
   assert p.evaluate('[state.subject,state.unit,state.card]')==['A2',2,3]
   assert p.evaluate('new Set(trailLevels.flatMap(k=>sets[k])).size')==180
-  assert p.evaluate("""trailLevels.every(k=>[0,5].every(offset=>{
+  assert p.evaluate("""trailLevels.every(k=>[0].every(offset=>{
     trailCourse(k);trailOffset=offset;trailHome()
     const a=document.querySelector('#trailPath').getBoundingClientRect()
     return [...document.querySelectorAll('.trail-caption')].every(c=>{

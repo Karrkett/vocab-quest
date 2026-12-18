@@ -97,3 +97,11 @@ body button.quest-resume,body .gold:enabled{
 #lab.scene-game .match-columns button.try-again{background:#ad272c!important;color:#fff}
 #lab.scene-game .order-picked.try-again button{background:#ad272c!important;color:#fff}
 #miniStatus:not(:empty){font-weight:600;line-height:1.6}
+
+
+/* The atlas contains three square scenes. Scale one scene to cover the map,
+   including tall paths, while keeping the same third centered. */
+body:is([data-scene=food],[data-scene=home],[data-scene=travel]) #trailPath{
+ background-size:max(300%,calc(3 * var(--path-height))) auto;
+ background-position:var(--scene-x) center;
+}

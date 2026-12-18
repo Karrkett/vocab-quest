@@ -80,7 +80,7 @@ with sync_playwright() as p:
         page.keyboard.press('Escape')
         page.get_by_role('button',name='แผนที่บทเรียน',exact=False).first.click()
         page.get_by_role('button',name='C2',exact=True).click()
-        assert page.locator('.trail-node').count()==5
+        assert page.locator('.trail-node').count()==6
         page.locator('.trail-node').first.click()
         page.get_by_role('button',name='ข้ามบทนี้').click()
         page.locator('.study-back').click()
