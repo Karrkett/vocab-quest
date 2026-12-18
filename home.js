@@ -144,9 +144,26 @@ function miniGame(kind){
   const cells=[[0,0],[0,1],[0,2],[1,0],[2,0]].map(([row,col])=>{
    const input=document.createElement('input')
    input.setAttribute('aria-label','แถว '+(row+1)+' ช่อง '+(col+1))
-   input.oninput=()=>input.classList.remove('try-again')
    input.maxLength=1;input.lang='en';input.autocomplete='off';input.style.gridRow=row+1;input.style.gridColumn=col+1
    body.querySelector('.cross-grid').append(input);return input
+  })
+  // Type across first, then continue down from the shared first letter.
+  cells.forEach((cell,index)=>{
+   cell.spellcheck=false
+   cell.autocapitalize='characters'
+   cell.onfocus=()=>cell.select()
+   cell.oninput=event=>{
+    if(event.isComposing)return
+    cell.classList.remove('try-again')
+    cell.value=cell.value.replace(/[^a-z]/gi,'').toUpperCase()
+    if(cell.value)cells[index+1]?.focus()
+   }
+   cell.onkeydown=event=>{
+    if(event.key==='Backspace'&&!cell.value&&index>0){
+     event.preventDefault()
+     cells[index-1].focus()
+    }
+   }
   })
   el('crossHint').onclick=()=>{cells[0].value=q.across[0];cells[1].focus()}
   el('crossCheck').onclick=()=>{
