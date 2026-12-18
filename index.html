@@ -202,7 +202,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
 <div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v2.5.2</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v2.6.0</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -241,6 +241,7 @@ function theme(n){
 }
 const lab=document.getElementById('lab')
 function activities(){
+ lab.classList.remove('scene-game')
  lab.innerHTML='<div class=row><strong>เลือกกิจกรรม</strong><button onclick="lab.close()">ปิด</button></div><p>เกมศัพท์ · '+exam.value+'</p><div class=stack><button onclick="run(1)">ไทย → อังกฤษ</button><button onclick="run(2)">สะกดคำอังกฤษ</button></div><p>แนวข้อสอบ · ชุดละ 5 ข้อ</p><small>โจทย์แต่งเพื่อฝึก ไม่ใช่ข้อสอบจริง</small><div class=stack>'+Object.keys(training).map((k,j)=>'<button onclick="examPart(' + JSON.stringify(k).replaceAll('"','&quot;') + ','+j+')">'+k+' · '+examLabels[k]+'</button>').join('')+'</div><small>รอบเสริมแสดงคะแนนแยก ไม่เพิ่ม XP หรือเปลี่ยนผลท้ายบท</small>'
  if(!lab.open)lab.showModal();lab.scrollTop=0
 }
@@ -292,6 +293,7 @@ function start(review=false){lessonQuiz=false;deck=shuffle(review?missed():pool(
 function points(){xp.innerHTML=vIcon('star')+' '+state.xp+' XP'}
 let playing=false
 function showMode(isGame){
+ setLessonScene()
  trailSetView("study");
  theme(isGame&&!lessonQuiz?exam.selectedIndex+1:unit)
  playing=isGame
@@ -512,7 +514,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.5.2 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.6.0 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'

@@ -69,6 +69,7 @@ function trailSetView(view){
  }
 }
 function trailHome(move=false){
+ setLessonScene()
  trailSetView('trail');
  const track=exam.value,total=pool().length/5,passed=passedCount();
  const tab=trailLevels.map(l=>'<button type="button" aria-pressed="'+(l===track)+'" onclick="trailCourse(\''+l+'\')">'+l+'</button>').join('');

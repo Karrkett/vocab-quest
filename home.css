@@ -53,3 +53,47 @@ button.quest-resume:hover:enabled,button.quest-resume:active:enabled{--button:#0
  #trail .trail-tools{grid-row:1}
  #trail .trail-map{grid-row:2}
 }
+
+/* Illustrated lesson locations and solid, tactile controls. */
+body{--scene-image:url("./art/pond.svg");--scene-size:cover;--scene-x:center;background:#fff3e3;color:#252338}
+body[data-scene=food],body[data-scene=home],body[data-scene=travel]{--scene-image:url("./art/lesson-scenes.webp");--scene-size:300% auto;--scene-x:0%}
+body[data-scene=home]{--scene-x:50%}
+body[data-scene=travel]{--scene-x:100%}
+.quest-banner,#trailPath,#game::before,#lab.scene-game::before{
+ background-image:var(--scene-image);
+ background-size:var(--scene-size);
+ background-position:var(--scene-x) center;
+ background-repeat:no-repeat;
+ background-color:#dfab7b;
+}
+.quest-banner{min-height:205px;align-items:flex-end;padding:16px;border-radius:22px;overflow:hidden}
+.quest-banner img{width:74px}
+.quest-banner h1{background:#382241;color:#fff;padding:8px 12px;border-radius:12px}
+#game:has(.lesson-title)::before{height:clamp(150px,42vw,245px)}
+#game::before{height:135px}
+#lab.scene-game::before{height:105px}
+#game,dialog,#passport,.trail-card{background:#fffdf8;border-color:#e5d5c3;box-shadow:0 6px #ead6c3,0 16px 30px #47305321}
+body button.quest-resume,body .gold:enabled{
+ --button:#b8480b!important;--button-edge:#923603!important;--button-depth:#78300a!important;
+ background:#b8480b!important;color:#fff!important;
+}
+#trailPath>svg .trail-track{stroke:#fff1c3;opacity:.8}
+.trail-node.is-current .trail-orb{background:#e87a27;color:#201229;box-shadow:0 7px #984312;border-color:#ffdfb1}
+#lab.scene-game .match-columns button[aria-pressed=true]{
+ background:#1464bd!important;color:#fff;border-color:#082e68;box-shadow:0 4px #082e68
+}
+#lab.scene-game .match-columns button.matched{
+ background:#206e45!important;color:#fff;opacity:1;border-color:#174d32
+}
+#lab.scene-game .match-columns button.matched::after{content:" ✓"}
+#lab.scene-game .try-again{
+ background:#ad272c!important;color:#fff;border-color:#782027
+}
+#lab.scene-game .answer-correct{padding:10px;border-radius:12px;background:#daf1de;color:#164f30}
+#trailPath{background-position:var(--scene-x) top;background-color:#f0cba1}
+#trail .trail-map{background:#fff7eb}
+#bottomNav{border-color:#ead6c3}
+#bottomNav button[aria-current=page]{background:#ffe3c5;color:#70390f}
+#lab.scene-game .match-columns button.try-again{background:#ad272c!important;color:#fff}
+#lab.scene-game .order-picked.try-again button{background:#ad272c!important;color:#fff}
+#miniStatus:not(:empty){font-weight:600;line-height:1.6}
