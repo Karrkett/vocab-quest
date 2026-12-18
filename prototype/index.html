@@ -310,7 +310,7 @@ function renderLesson(){
   box.dataset.done = ""
   const head = `<p class="kicker">กิจกรรม ${state.index + 1} / ${state.steps.length} · ${sceneOf(main.scene).name}</p>`
   if(step.kind === "listen"){
-    box.innerHTML = head + `<div class="photo">${main.photo}</div><h1>${main.en}</h1><p class="sound">${main.th}</p><p class="note">${main.sentence}</p><div class="row"><button class="ghost" id="pause" type="button">พักก่อน</button><button class="lip" id="advance" type="button">ใช้คำนี้</button></div>`
+    box.innerHTML = head + `<div class="photo">${main.photo}</div><h1>${main.en}</h1><p class="sound">${main.th}</p><p class="note">${main.sentence}</p><div class="row"><button class="ghost" id="pause" type="button">พักก่อน</button><button class="lip" id="advance" type="button">ถัดไป</button></div>`
   }else if(step.kind === "use"){
     const other = words.find(item => item.id !== main.id)
     const choices = [main, other].sort(() => Math.random() - .5)

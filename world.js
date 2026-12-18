@@ -114,7 +114,7 @@ function worldShowStep(){
  const sentence = main[3] ? '<p class="world-note">' + main[3] + '</p>' : ''
  if(step.kind === 'listen'){
   game.innerHTML = head + '<h1>' + main[0] + '</h1><p>' + main[2] + '</p>' + sentence +
-   '<div class="world-row"><button type="button" class="world-ghost" id="worldPause">พักก่อน</button><button type="button" class="world-go" id="worldNext">ใช้คำนี้</button></div>'
+   '<div class="world-row"><button type="button" class="world-ghost" id="worldPause">พักก่อน</button><button type="button" class="world-go" id="worldNext">ถัดไป</button></div>'
   el('worldPause').onclick = () => { save(); showHomePage() }
   el('worldNext').onclick = () => worldAdvance()
   return
