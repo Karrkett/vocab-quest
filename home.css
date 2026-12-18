@@ -105,3 +105,4 @@ body:is([data-scene=food],[data-scene=home],[data-scene=travel]) #trailPath{
  background-size:max(300%,calc(3 * var(--path-height))) auto;
  background-position:var(--scene-x) center;
 }
+#lab input[aria-invalid=true]{border:2px solid #ad272c;background:#fff0ef}

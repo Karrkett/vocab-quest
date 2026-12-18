@@ -178,3 +178,37 @@ function miniGame(kind){
  }
 }
 let orderIndex=0,crossIndex=0
+
+function spellCurrentWord(){
+ const [word,,meaning]=deck[i]
+ lab.classList.remove('scene-game')
+ lab.innerHTML='<div class="row"><h2>ฟังแล้วพิมพ์</h2><button type="button">ปิด</button></div><p class="spell-meaning"></p><button class="spell-audio" type="button">'+vIcon('sound')+' ฟังแล้วลองพูดตาม</button><button class="spell-letters" type="button">ฟังวิธีสะกด</button><form class="stack"><input aria-label="คำตอบภาษาอังกฤษ" lang="en" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="gold">ตรวจคำตอบ</button></form><p class="spell-feedback" role="status"></p><button class="spell-hint" type="button">ใบ้ตัวแรก</button> <button class="spell-reveal" type="button">ดูเฉลย</button>'
+ const input=lab.querySelector('input')
+ const feedback=lab.querySelector('.spell-feedback')
+ lab.querySelector('.spell-meaning').textContent=meaning
+ lab.querySelector('.row button').onclick=()=>lab.close()
+ lab.querySelector('.spell-audio').onclick=()=>speakEnglish(word,.8,()=>{
+  feedback.textContent='เล่นเสียงไม่ได้ตอนนี้ ลองสะกดจากความหมายหรือเปิดคำใบ้'
+ })
+ lab.querySelector('.spell-letters').onclick=()=>{
+  const letters=[...word.toUpperCase()].filter(letter=>/[A-Z]/.test(letter)).join(', ')
+  speakEnglish(letters,.65,()=>{
+   feedback.textContent='เล่นเสียงสะกดไม่ได้ตอนนี้ ลองเปิดคำใบ้หรือดูเฉลย'
+  })
+ }
+ lab.querySelector('.spell-hint').onclick=()=>{
+  feedback.textContent='ขึ้นต้นด้วย '+word[0]
+  input.focus()
+ }
+ lab.querySelector('.spell-reveal').onclick=()=>{feedback.textContent='เฉลย · '+word}
+ input.oninput=()=>input.removeAttribute('aria-invalid')
+ lab.querySelector('form').onsubmit=event=>{
+  event.preventDefault()
+  const correct=input.value.trim().toLowerCase()===word.toLowerCase()
+  input.setAttribute('aria-invalid',String(!correct))
+  feedback.textContent=correct?'✓ ถูกต้อง · '+word:'✕ ยังไม่ตรง ลองพิมพ์ใหม่ได้เลย'
+  if(!correct){input.focus();input.select()}
+ }
+ lab.showModal()
+ lab.scrollTop=0
+}

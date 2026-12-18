@@ -202,7 +202,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <div class="tools"><input type="search" id="findLesson" placeholder="ค้นหาเลขบท คำศัพท์ หรือคำแปล" aria-label="ค้นหาบทเรียน" oninput="renderMap()"><div id="filters"></div></div>
 <div id="lessons"></div></dialog><dialog id=pop></dialog>
 <dialog id=gate oncancel="event.preventDefault()">
-<small>★ VOCAB QUEST · 5,000 คำ · v2.6.2</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
+<small>★ VOCAB QUEST · 5,000 คำ · v2.6.3</small><h2>เล่นเกมหรือเรียนศัพท์</h2>
 <input id=nick placeholder="ชื่อเล่นของผู้เยี่ยมชม" maxlength=24 aria-label="ชื่อเล่น">
 <button class=gold id=guest onclick="guest()">เล่นแบบผู้เยี่ยมชม</button>
 <small>ใช้ช่องบันทึกร่วมกัน 1 ช่องในเครื่องนี้</small>
@@ -481,7 +481,7 @@ game.innerHTML=`<h2 class="lesson-title">บทที่ ${unit+1} · ${lessonNa
 ${picture(w)}<h1>${w[0]}</h1>
 <small>${w[3]?'อ่านใกล้เคียงว่า':'เสียงอ่าน'} ${sound}</small><p><button onclick="say()">${vIcon('sound')} ฟังคำอ่าน</button></p>
 <h2>${w[2]} <small>(${({noun:'คำนาม',verb:'คำกริยา',adjective:'คำคุณศัพท์',adverb:'คำกริยาวิเศษณ์'})[w[1]]})</small></h2>
-<div style="background:#e8f4ff;border-radius:14px;padding:15px;line-height:1.7">${w[3]?`${w[3].replace(w[0],'<b style="color:#50339e">'+w[0]+'</b>')}<br>${translation}<br><button class=plain onclick="say(true)">${vIcon('sound')} ฟังทั้งประโยค</button>`:`<button onclick="this.textContent='${w[0].split('').join(' · ')}'">ฝึกสะกดทีละตัว</button>`}</div>
+<div style="background:#e8f4ff;border-radius:14px;padding:15px;line-height:1.7">${w[3]?`${w[3].replace(w[0],'<b style="color:#50339e">'+w[0]+'</b>')}<br>${translation}<br><button class=plain onclick="say(true)">${vIcon('sound')} ฟังทั้งประโยค</button>`:`<button onclick="spellCurrentWord()">ฟังแล้วพิมพ์</button>`}</div>
 <footer><button ${i?'':'disabled'} onclick="learn(i-1)">← ย้อนกลับ</button><button class=gold onclick="${i===4?'practice()':'learn(i+1)'}">${i===4?'ลองตอบ 5 ข้อ':'คำถัดไป'} →</button></footer><button class=plain onclick="trailSkip()">ข้ามบทนี้</button>`
 }
 function practice(){lessonQuiz=true;deck=shuffle(group());i=score=0;question()}
@@ -542,7 +542,7 @@ async function logout(){
 }
 function openProfile(){
  pop.innerHTML='<h2 id="person"></h2><p>'+s.xp+' XP · รอทบทวน '+s.miss.length+' คำ</p><p id="method"></p><button onclick="pop.close()">เล่นต่อ</button> <button onclick="logout()">ออกจากระบบ</button>'
- pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.6.2 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
+ pop.insertAdjacentHTML('beforeend','<hr><small>Vocab Quest v2.6.3 · ข้อมูลในเครื่อง</small><p><button onclick="downloadSave()">สำรองข้อมูล</button> <button onclick="document.getElementById(&quot;loadFile&quot;).click()">กู้คืนข้อมูล</button><input hidden type=file id=loadFile accept=".json" onchange="importSave(this.files[0]);this.value=&quot;&quot;"></p>')
  if(!user)pop.insertAdjacentHTML('beforeend','<p><button onclick="logout()">ไปหน้าเข้าสู่ระบบ Google</button></p>')
  el('person').textContent=el('who').textContent
  el('method').textContent=user?user.email:'โปรไฟล์ผู้เยี่ยมชมหนึ่งชุดในเบราว์เซอร์นี้'
