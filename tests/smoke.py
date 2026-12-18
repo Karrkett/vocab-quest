@@ -52,9 +52,14 @@ with sync_playwright() as p:
         fits(page,'welcome')
         page.locator('#guest').click()
         fits(page,'home')
-        page.locator('.quest-resume').click()
-        assert page.locator('#count').inner_text()=='คำที่ 3 / 5'
-        page.locator('.study-back').click()
+        assert 'บ้าน' in page.locator('.world-unit').first.inner_text()
+        assert page.get_by_role('button', name='practice', exact=True).count()==3
+        page.get_by_role('button', name='ครอบครัว', exact=True).click()
+        page.get_by_role('button', name='เริ่มบทนี้', exact=True).click()
+        assert page.locator('#game h1').inner_text()=='mother'
+        page.get_by_role('button', name='พักก่อน', exact=True).click()
+        assert page.get_by_role('button', name='กลับไปคำเดิม', exact=True).is_visible()
+        page.get_by_role('button', name='คลังบทเรียนเดิม', exact=True).click()
         assert page.locator('#xp').inner_text().endswith('120 XP')
         assert page.locator('.trail-pill').inner_text().strip()=='1 / 200 ผ่าน'
         assert page.locator('.trail-node.is-passed').count()==1

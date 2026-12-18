@@ -287,7 +287,7 @@ function renderHome(){
     <div class="card"><p class="kicker">รอบนี้เล่นกี่คำ</p><div class="lengths">${[10,20,30].map(size => `<button type="button" data-size="${size}" aria-pressed="${state.roundSize === size}">${size}<small>${size === 10 ? "พอดี" : size === 20 ? "ยาว" : "ทั้งชุดตัวอย่าง"}</small></button>`).join("")}</div>
     <div class="modes" style="margin-top:8px"><button type="button" data-full="0" aria-pressed="${!state.full}">สลับกิจกรรม<small>ไม่ครบ 5 อย่างทุกคำ</small></button><button type="button" data-full="1" aria-pressed="${state.full}">ฝึกครบทุกทักษะ<small>เลือกเมื่ออยากฝึกแน่น</small></button></div></div>
     <button class="lip play" id="go" type="button"><b>${inRound() ? "กลับไปคำเดิม" : "เล่นรอบนี้"}</b><small>${state.roundSize} คำ · ${state.full ? "ครบทุกทักษะ" : "ฟัง ใช้ และสลับสะกดกับบทสนทนา"}</small></button>
-    <div class="card"><p class="kicker">กบยังงง ${review.length} คำ</p><b>${review.length ? review.map(item => item.en).join(" · ") : "ยังไม่มี"}</b><p class="note">คำที่พลาดจะชวนทวนใหม่ ไม่ได้แปลว่าสอบตก</p>${review.length ? '<button class="ghost" id="review" type="button" style="width:100%;margin-top:8px">ทวนกับกบ</button>' : ""}</div>`
+    <div class="card"><p class="kicker">กบยังงง ${review.length} คำ</p><b>${review.length ? review.map(item => item.en).join(" · ") : "ยังไม่มี"}</b><p class="note">คำที่พลาดจะชวนทวนใหม่ ไม่ได้แปลว่าสอบตก</p>${review.length ? '<button class="ghost" id="review" type="button" style="width:100%;margin-top:8px">practice</button>' : ""}</div>`
   document.getElementById("home").onclick = event => {
     const size = event.target.closest("[data-size]")
     const mode = event.target.closest("[data-full]")
@@ -334,7 +334,7 @@ function renderLesson(){
     box.innerHTML = head + `<h1>${main.en}</h1><p class="note">พูดตามได้เลย ไม่มีคะแนน</p><button class="lip" id="speak" type="button">พูดตาม</button><p class="ok" id="heard"></p><div class="row"><button class="ghost" id="pause" type="button">พักก่อน</button><button class="lip" id="advance" type="button" disabled>ต่อไป</button></div>`
     document.getElementById("speak").onclick = () => { document.getElementById("heard").textContent = "กบได้ยินแล้ว"; document.getElementById("advance").disabled = false; playCorrect() }
   }else if(step.kind === "spell"){
-    box.innerHTML = head + `<p class="note">เรียงตัวอักษรของ ${main.th} ถ้ายังไม่ชิน กบจะชวนทวนทีหลัง</p><div class="picked" id="spellOut"></div><div class="bank" id="spellBank"></div><p class="ok" id="spellStatus"></p><button class="ghost" id="soft" type="button">ยังไม่ถูก เก็บให้กบทวน</button>`
+    box.innerHTML = head + `<p class="note">เรียงตัวอักษรของ ${main.th} ถ้ายังไม่ชิน จะได้ practice ทีหลัง</p><div class="picked" id="spellOut"></div><div class="bank" id="spellBank"></div><p class="ok" id="spellStatus"></p><button class="ghost" id="soft" type="button">ยังไม่ถูก เก็บไว้ practice</button>`
     const bank = document.getElementById("spellBank")
     main.en.toUpperCase().split("").concat("X").sort(() => Math.random() - .5).forEach(letter => {
       const button = document.createElement("button")
@@ -453,7 +453,7 @@ function renderMap(){
         const sceneLessons = lessons.filter(item => item.kind === "lesson" && item.scene === scene.id)
         const passed = sceneLessons.filter(isLessonDone).length
         const review = state.missed.map(wordBy).filter(word => word && word.scene === scene.id)
-        return `<div class="unit" style="top:${row.y}px"><b>${scene.name}</b><small>ผ่านแล้ว ${passed} จาก ${sceneLessons.length} บท · มี ${all.length} คำ · เจอ ${seen.length}</small>${review.length ? `<small>กบทวน ${review.map(word => word.en).join(", ")}</small>` : ""}</div>`
+        return `<div class="unit" style="top:${row.y}px"><b>${scene.name}</b><small>ผ่านแล้ว ${passed} จาก ${sceneLessons.length} บท · มี ${all.length} คำ · เจอ ${seen.length}</small>${review.length ? `<small>practice ${review.map(word => word.en).join(", ")}</small>` : ""}</div>`
       }
       const lesson = row.lesson
       const open = isOpen(lesson)
@@ -489,7 +489,7 @@ function openLesson(lesson){
   }
   if(lesson.kind === "chest"){
     const missed = state.missed.map(wordBy).filter(word => word && word.scene === lesson.scene)
-    openSheet(`<p class="kicker">${scene.name}</p><h2>practice</h2><p class="note">${missed.length ? "กบชวนทวน " + missed.map(word => word.en).join(", ") : "ฉากนี้ยังไม่มีคำที่กบงง"}</p>${missed.length ? '<button class="lip" id="startLesson" type="button">ทวนกับกบ</button>' : ""}<button class="ghost" id="closeSheet" type="button" style="width:100%;margin-top:8px">ปิด</button>`)
+    openSheet(`<p class="kicker">${scene.name}</p><h2>practice</h2><p class="note">${missed.length ? "practice " + missed.map(word => word.en).join(", ") : "ฉากนี้ยังไม่มีคำสำหรับ practice"}</p>${missed.length ? '<button class="lip" id="startLesson" type="button">practice</button>' : ""}<button class="ghost" id="closeSheet" type="button" style="width:100%;margin-top:8px">ปิด</button>`)
     const start = document.getElementById("startLesson")
     if(start) start.onclick = () => { document.getElementById("sheet").hidden = true; startRound(missed, true, lesson) }
     document.getElementById("closeSheet").onclick = () => { document.getElementById("sheet").hidden = true }
@@ -498,7 +498,7 @@ function openLesson(lesson){
   const resume = inRound() && state.lessonId === lesson.id
   const review = lesson.ids.filter(id => state.missed.includes(id)).map(wordBy)
   const seen = lesson.ids.filter(id => state.met.includes(id)).length
-  openSheet(`<p class="kicker">บทที่ ${lessonNumber(lesson)} · ${scene.name}</p><h2>${lesson.name}</h2><p>เจอแล้ว ${seen} จาก ${lesson.ids.length} คำ</p><p class="note">${lesson.ids.map(wordBy).map(word => word.en).join(" · ")}</p>${review.length ? `<p class="note">กบทวน ${review.map(word => word.en).join(", ")}</p>` : ""}<button class="lip" id="startLesson" type="button">${resume ? "กลับไปคำเดิม" : "เริ่มบทนี้"}</button>`)
+  openSheet(`<p class="kicker">บทที่ ${lessonNumber(lesson)} · ${scene.name}</p><h2>${lesson.name}</h2><p>เจอแล้ว ${seen} จาก ${lesson.ids.length} คำ</p><p class="note">${lesson.ids.map(wordBy).map(word => word.en).join(" · ")}</p>${review.length ? `<p class="note">practice ${review.map(word => word.en).join(", ")}</p>` : ""}<button class="lip" id="startLesson" type="button">${resume ? "กลับไปคำเดิม" : "เริ่มบทนี้"}</button>`)
   document.getElementById("startLesson").onclick = () => {
     document.getElementById("sheet").hidden = true
     if(resume) show("lesson")
@@ -512,13 +512,13 @@ function renderResult(){
   const missed = queue.filter(word => state.missed.includes(word.id))
   const metCount = queue.filter(word => state.met.includes(word.id)).length
   document.getElementById("result").innerHTML = `
-    <div class="card lesson"><div class="photo">🐸</div><h1>${missed.length ? "กบยังงง" : "เก่งมาก!"}</h1><p class="kicker">${result.title}</p><p>${metCount}/${queue.length} คำที่เดินผ่าน</p>${missed.length ? `<p class="note">คำที่ชวนทวน ไม่ได้แปลว่าสอบตก</p><b>${missed.map(word => word.en + " · " + word.th).join("<br>")}</b><button class="ghost" id="reviewResult" type="button" style="width:100%;margin-top:12px">ทวนกับกบ</button>` : `<p class="note">รอบนี้กบจำได้</p>`}<button class="lip" id="backPath" type="button" style="margin-top:12px">กลับแผนที่</button></div>`
+    <div class="card lesson"><div class="photo">🐸</div><h1>${missed.length ? "กบยังงง" : "เก่งมาก!"}</h1><p class="kicker">${result.title}</p><p>${metCount}/${queue.length} คำที่เดินผ่าน</p>${missed.length ? `<p class="note">คำที่ชวนทวน ไม่ได้แปลว่าสอบตก</p><b>${missed.map(word => word.en + " · " + word.th).join("<br>")}</b><button class="ghost" id="reviewResult" type="button" style="width:100%;margin-top:12px">practice</button>` : `<p class="note">รอบนี้กบจำได้</p>`}<button class="lip" id="backPath" type="button" style="margin-top:12px">กลับแผนที่</button></div>`
   document.getElementById("backPath").onclick = () => show("map")
   const review = document.getElementById("reviewResult")
   if(review) review.onclick = () => startRound(missed, true)
 }
 function renderPractice(){
-  document.getElementById("practice").innerHTML = `<div class="card"><p class="kicker">โหมดฝึก เลือกเอง</p><div class="lengths"><button type="button" data-drill="เรียงประโยค">เรียงประโยค</button><button type="button" data-drill="ฝึกสะกดคำ">ฝึกสะกดคำ</button><button type="button" data-drill="ทบทวน">ทวนคำที่กบยังงง</button></div><p class="note">รอบเรียนสลับกิจกรรมให้ไม่ซ้ำ ใครอยากฝึกครบเลือกโหมดนี้หรือปุ่มฝึกครบทุกทักษะที่บ้าน</p></div>`
+  document.getElementById("practice").innerHTML = `<div class="card"><p class="kicker">โหมดฝึก เลือกเอง</p><div class="lengths"><button type="button" data-drill="เรียงประโยค">เรียงประโยค</button><button type="button" data-drill="ฝึกสะกดคำ">ฝึกสะกดคำ</button><button type="button" data-drill="ทบทวน">practice</button></div><p class="note">รอบเรียนสลับกิจกรรมให้ไม่ซ้ำ ใครอยากฝึกครบเลือกโหมดนี้หรือปุ่มฝึกครบทุกทักษะที่บ้าน</p></div>`
   document.getElementById("practice").onclick = event => {
     const drill = event.target.closest("[data-drill]")
     if(!drill) return
