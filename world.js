@@ -316,8 +316,7 @@ function worldRenderHome(){
   '<section class="world-card"><p class="world-kicker">โลกถัดไป</p><div class="world-pins">' + worldGates.map(([level, name, gate]) => '<button type="button" class="world-pin" data-gate="' + level + '">' + level + ' ' + name + ' · ' + gate + '</button>').join('') + '</div><p class="world-note">ข้อความสั้นจากคำที่เคยเรียนโผล่ในฉากก่อน บทอ่านยาวเก็บบริบูรณ์ที่ C2</p></section>' +
   (worldInRound() ? '<button type="button" class="world-go" id="worldResume">กลับไปคำเดิม</button>' : '') +
   '<button type="button" class="plain quest-link" id="legacyMap">คลังบทเรียนเดิม</button>' +
-  '<div class="quest-tiles"><button type="button" onclick="showHomePage(\'games\')">เกมฝึกศัพท์</button><button type="button" onclick="showHomePage(\'exams\')">ฝึกข้อสอบ</button></div>' +
-  '<section class="world-sheet" id="worldSheet" hidden></section>'
+  '<div class="quest-tiles"><button type="button" onclick="showHomePage(\'games\')">เกมฝึกศัพท์</button><button type="button" onclick="showHomePage(\'exams\')">ฝึกข้อสอบ</button></div>'
  const homeWords = worldScenes[0].lessons.flatMap(lesson => worldIds(lesson.index)).filter(id => pack.met.includes(id)).map(worldById)
  el('worldReading').innerHTML = homeWords.length >= 2
   ? '<p class="world-kicker">ข้อความสั้นจากคำที่เจอที่บ้าน</p><div class="world-reading">' + homeWords.slice(0, 3).map(word => word[3] || word[0]).join(' ') + '<br>' + homeWords.slice(0, 3).map(word => word[2]).join(' · ') + '</div>'
@@ -335,43 +334,43 @@ function worldRenderHome(){
 function worldOpen(key){
  const [kind, sceneId, indexText] = key.split(':')
  const scene = worldScenes.find(item => item.id === sceneId)
- const sheet = el('worldSheet')
- sheet.hidden = false
- const close = '<button type="button" class="world-ghost" id="worldClose">ปิด</button>'
+ showMode(false)
+ worldArmBack(true)
+ game.onclick = null
+ const back = '<button type="button" class="world-ghost" id="worldClose">กลับแผนที่</button>'
  if(kind === 'trophy'){
   const done = worldSceneDone(scene)
-  sheet.innerHTML = '<p class="world-kicker">' + scene.name + '</p><h2>' + (done ? 'เยี่ยมเลย' : 'ยังไม่ถึง') + '</h2><p class="world-note">' + (done ? 'คุณเดินผ่าน' + scene.name + 'ได้แล้ว คลังคำยังเดินต่อได้' : 'เรียนบทในฉากนี้ให้ครบก่อน') + '</p>' + close
+  game.innerHTML = '<p class="world-kicker">' + scene.name + '</p><h2>' + (done ? 'เยี่ยมเลย' : 'ยังไม่ถึง') + '</h2><p class="world-note">' + (done ? 'คุณเดินผ่าน' + scene.name + 'ได้แล้ว คลังคำยังเดินต่อได้' : 'เรียนบทในฉากนี้ให้ครบก่อน') + '</p>' + back
  }else if(kind === 'chest'){
   const ids = scene.lessons.flatMap(lesson => worldIds(lesson.index))
   const missed = ids.filter(id => worldPack().missed.includes(id)).map(worldById)
   const open = worldLessonDone(scene.lessons[0].index)
-  sheet.innerHTML = '<p class="world-kicker">' + scene.name + '</p><h2>practice</h2><p class="world-note">' + (!open ? 'เรียนบทแรกของฉากนี้ก่อน' : missed.length ? 'practice ' + missed.map(word => word[0]).join(', ') : 'ฉากนี้ยังไม่มีคำสำหรับ practice') + '</p>' +
-   (open && missed.length ? '<button type="button" class="world-go" id="worldPractice">practice</button>' : '') + close
+  game.innerHTML = '<p class="world-kicker">' + scene.name + '</p><h2>practice</h2><p class="world-note">' + (!open ? 'เรียนบทแรกของฉากนี้ก่อน' : missed.length ? 'practice ' + missed.map(word => word[0]).join(', ') : 'ฉากนี้ยังไม่มีคำสำหรับ practice') + '</p>' +
+   (open && missed.length ? '<button type="button" class="world-go" id="worldPractice">practice</button>' : '') + back
   const practice = el('worldPractice')
-  if(practice) practice.onclick = () => { sheet.hidden = true; worldStart(missed, {reviewing:true, key:'chest:' + scene.id, title:'practice'}) }
+  if(practice) practice.onclick = () => worldStart(missed, {reviewing:true, key:'chest:' + scene.id, title:'practice'})
  }else{
   const index = Number(indexText)
   const lesson = scene.lessons.find(item => item.index === index)
   const open = worldEarlierDone(index) || (worldInRound() && worldPack().lessonKey === 'lesson:' + index)
   if(!open){
-   sheet.innerHTML = '<p class="world-kicker">' + scene.name + '</p><h2>' + lesson.name + '</h2><p class="world-note">ปุ่มนี้ยังล็อก เดินบทก่อนหน้าให้ครบก่อน</p>' + close
+   game.innerHTML = '<p class="world-kicker">' + scene.name + '</p><h2>' + lesson.name + '</h2><p class="world-note">ปุ่มนี้ยังล็อก เดินบทก่อนหน้าให้ครบก่อน</p>' + back
   }else{
    const resume = worldInRound() && worldPack().lessonKey === 'lesson:' + index
    const seen = worldIds(index).filter(id => worldPack().met.includes(id)).length
    const review = worldIds(index).filter(id => worldPack().missed.includes(id))
-   sheet.innerHTML = '<p class="world-kicker">บทที่ ' + (worldOrder.findIndex(item => item.index === index) + 1) + ' · ' + scene.name + '</p><h2>' + lesson.name + '</h2><p>เจอแล้ว ' + seen + ' จาก 5 คำ</p><p class="world-note">' + worldIds(index).join(' · ') + '</p>' +
+   game.innerHTML = '<p class="world-kicker">บทที่ ' + (worldOrder.findIndex(item => item.index === index) + 1) + ' · ' + scene.name + '</p><h2>' + lesson.name + '</h2><p>เจอแล้ว ' + seen + ' จาก 5 คำ</p><p class="world-note">' + worldIds(index).join(' · ') + '</p>' +
     (review.length ? '<p class="world-note">practice ' + review.join(', ') + '</p>' : '') +
-    '<button type="button" class="world-go" id="worldBegin">' + (resume ? 'กลับไปคำเดิม' : 'เริ่มบทนี้') + '</button>' + close
+    '<button type="button" class="world-go" id="worldBegin">' + (resume ? 'กลับไปคำเดิม' : 'เริ่มบทนี้') + '</button>' + back
    el('worldBegin').onclick = () => {
-    sheet.hidden = true
     if(resume) worldShowStep()
     else worldStart(worldLessonWords(index), {key:'lesson:' + index, title:lesson.name})
    }
   }
  }
  const closer = el('worldClose')
- if(closer) closer.onclick = () => { sheet.hidden = true }
- sheet.scrollIntoView({block:'nearest'})
+ if(closer) closer.onclick = () => showHomePage()
+ window.scrollTo(0, 0)
 }
 const showHomePageCore = showHomePage
 showHomePage = function(view='home'){

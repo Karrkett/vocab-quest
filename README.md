@@ -24,6 +24,9 @@ This product is created by the adaptation of LEXiTRON developed by NECTEC (http:
 
 ตรวจตำแหน่งหลังโหลดใหม่ ขอบป้ายแผนที่ และชุดฝึกใหม่ด้วย `python tests/tep.py` เพิ่มจาก smoke.py
 
+## รุ่น 2.12.4
+แตะบทบนทางเดินแล้วเปิดหน้าบท แทนการ์ดที่เด้งต่อท้ายแผนที่
+
 ## รุ่น 2.12.3
 ปุ่มหลังการ์ดคำเขียนว่า ถัดไป
 
