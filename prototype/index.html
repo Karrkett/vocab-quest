@@ -51,15 +51,25 @@ header .spacer{flex:1}
 .chip{border-radius:14px;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;min-height:40px;padding:6px 10px;font-weight:800}
 .meter{height:12px;border-radius:999px;background:#e7f6ee;overflow:hidden}
 .meter span{display:block;height:100%;background:#1b7a4e}
-.path{position:relative;height:330px;margin-top:8px}
-.path svg{position:absolute;inset:0;width:100%;height:100%}
-.stop{position:absolute;width:168px;border:0;border-radius:18px;background:#fffdf8;box-shadow:0 6px 0 #e7f3ea;padding:10px;text-align:left;font-weight:800}
-.stop small{display:block;color:#4d6b78;font-weight:700}
-.stop.here{background:#1b7a4e;color:#fff;box-shadow:0 6px 0 #0e5534}
-.stop.here small{color:#e7f8ef}
-.stop:nth-of-type(1){left:8px;top:8px}
-.stop:nth-of-type(2){right:8px;top:118px}
-.stop:nth-of-type(3){left:8px;top:228px}
+.trail{position:relative;margin:0 0 12px}
+.trail svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.unit,.node{position:absolute;z-index:1}
+.unit{left:12px;right:12px;background:#fffdf8;border-radius:18px;padding:10px 14px;box-shadow:0 6px 0 #e7f3ea}
+.unit b,.unit small,.node small{display:block}
+.unit small{color:#4d6b78;font-weight:700}
+.node{width:108px;text-align:center}
+.node.left{left:4%}
+.node.right{right:4%}
+.node.mid{left:50%;margin-left:-54px}
+.node small{margin-top:4px;font-weight:800;color:#16324a;background:#fffdf8ee;border-radius:999px;padding:2px 6px}
+.orb{position:relative;display:inline-grid;place-items:center;width:76px;height:76px;border:0;border-radius:50%;font-weight:800;font-size:22px;background:#fff;color:#1b7a4e;box-shadow:0 6px 0 #d7e4dc}
+.orb:active{transform:translateY(6px);box-shadow:none}
+.orb.done{background:#ffe56a;color:#6a4510;box-shadow:0 6px 0 #e2b63a}
+.orb.now{width:88px;height:88px;background:#f08c22;color:#fff;box-shadow:0 6px 0 #c56a12;font-size:26px}
+.orb.lock{background:#e8e8e8;color:#99a;box-shadow:0 6px 0 #cfcfcf}
+.frog{position:absolute;top:-16px;right:-12px;font-size:28px}
+.sheet{position:fixed;inset:0;z-index:30;background:#16324a66;display:flex;align-items:flex-end;justify-content:center}
+.sheet-card{width:min(420px,100%);background:#fffdf8;border-radius:24px 24px 0 0;padding:18px 16px 24px;box-shadow:0 -8px 0 #e7f3ea}
 .pins{display:flex;gap:6px;flex-wrap:wrap}
 .pin{border-radius:999px;border:2px solid #e5e5e5;background:#fff;padding:6px 10px;font-weight:800;color:#4d6b78}
 .reading{background:#fff2d8;border-radius:16px;padding:12px;line-height:1.5}
@@ -85,7 +95,9 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
   <section id="practice" hidden></section>
   <section id="order" class="card" hidden></section>
   <section id="exam" hidden></section>
+  <section id="result" hidden></section>
 </div>
+<div id="sheet" class="sheet" hidden></div>
 <nav>
   <button type="button" data-tab="home" aria-current="page">บ้าน</button>
   <button type="button" data-tab="map">แผนที่</button>
@@ -95,9 +107,23 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
 <script>
 const LIBRARY = 5000
 const scenes = [
-  {id:"home", name:"บ้าน", x:70, y:70},
-  {id:"shop", name:"ร้านค้า", x:250, y:210},
-  {id:"work", name:"ที่ทำงาน", x:90, y:350}
+  {id:"home", name:"บ้าน"},
+  {id:"shop", name:"ร้านค้า"},
+  {id:"work", name:"ที่ทำงาน"}
+]
+const lessons = [
+  {id:"family", scene:"home", name:"ครอบครัว", kind:"lesson", ids:["mother","father","baby","sister","brother"]},
+  {id:"pets", scene:"home", name:"สัตว์ในบ้าน", kind:"lesson", ids:["cat","dog","horse","chair"]},
+  {id:"home-chest", scene:"home", name:"หีบทวน", kind:"chest"},
+  {id:"home-cup", scene:"home", name:"จบบ้าน", kind:"trophy"},
+  {id:"food", scene:"shop", name:"ของกิน", kind:"lesson", ids:["water","milk","rice","egg","bread"]},
+  {id:"goods", scene:"shop", name:"ของซื้อ", kind:"lesson", ids:["fish","buy","like","want","bag","bird"]},
+  {id:"shop-chest", scene:"shop", name:"หีบทวน", kind:"chest"},
+  {id:"shop-cup", scene:"shop", name:"จบร้านค้า", kind:"trophy"},
+  {id:"desk", scene:"work", name:"โต๊ะทำงาน", kind:"lesson", ids:["book","pen","desk","eat"]},
+  {id:"time", scene:"work", name:"เวลา", kind:"lesson", ids:["morning","day","week","night","year","drink"]},
+  {id:"work-chest", scene:"work", name:"หีบทวน", kind:"chest"},
+  {id:"work-cup", scene:"work", name:"จบที่ทำงาน", kind:"trophy"}
 ]
 const words = [
   ["mother","แม่","บ้าน","This is my mother."],
@@ -153,7 +179,7 @@ function load(){
   catch { return fresh() }
 }
 function fresh(){
-  return {roundSize:10, full:false, reviewing:false, steps:null, index:0, met:[], missed:[], xp:0}
+  return {roundSize:10, full:false, reviewing:false, steps:null, index:0, met:[], missed:[], xp:0, lessonId:"", lessonTitle:"", queue:[], lastResult:null}
 }
 function save(){ localStorage.setItem(saveKey, JSON.stringify(state)) }
 function persist(){ save(); render() }
@@ -177,12 +203,34 @@ function buildSteps(queue, full){
   })
   return steps
 }
-function startRound(queue, reviewing){
+function startRound(queue, reviewing, lesson){
   state.reviewing = !!reviewing
+  state.lessonId = lesson ? lesson.id : ""
+  state.lessonTitle = lesson ? lesson.name : `รอบ ${queue.length} คำ`
+  state.queue = queue.map(word => word.id)
   state.steps = buildSteps(queue, state.full)
   state.index = 0
+  state.lastResult = null
   save()
   show("lesson")
+}
+function isLessonDone(lesson){ return lesson.kind === "lesson" && lesson.ids.every(id => state.met.includes(id)) }
+function earlierLessonsDone(lesson){
+  const list = lessons.filter(item => item.kind === "lesson")
+  const index = list.findIndex(item => item.id === lesson.id)
+  return list.slice(0, index).every(isLessonDone)
+}
+function sceneLessonsDone(sceneId){
+  return lessons.filter(item => item.kind === "lesson" && item.scene === sceneId).every(isLessonDone)
+}
+function isOpen(lesson){
+  if(lesson.kind === "lesson") return earlierLessonsDone(lesson)
+  if(lesson.kind === "chest") return lessons.some(item => item.kind === "lesson" && item.scene === lesson.scene && isLessonDone(item))
+  return sceneLessonsDone(lesson.scene)
+}
+function currentLesson(){
+  if(inRound() && state.lessonId) return lessons.find(item => item.id === state.lessonId) || null
+  return lessons.find(item => item.kind === "lesson" && isOpen(item) && !isLessonDone(item)) || null
 }
 function playCorrect(){
   correctSounds += 1
@@ -213,13 +261,15 @@ function meet(id, clearMiss){
   state.xp += 1
 }
 function show(id){
-  for(const name of ["home","lesson","map","practice","order","exam"]) document.getElementById(name).hidden = name !== id
-  const tab = id === "lesson" || id === "order" ? (id === "order" ? "practice" : "home") : id
+  document.getElementById("sheet").hidden = true
+  for(const name of ["home","lesson","map","practice","order","exam","result"]) document.getElementById(name).hidden = name !== id
+  const tab = id === "order" ? "practice" : id === "lesson" ? "home" : id === "result" ? "map" : id
   for(const button of document.querySelectorAll("nav button")){
     if(button.dataset.tab === tab) button.setAttribute("aria-current","page")
     else button.removeAttribute("aria-current")
   }
   if(id === "lesson") renderLesson()
+  else if(id === "result") renderResult()
   else render()
   window.scrollTo(0,0)
 }
@@ -340,20 +390,79 @@ function renderLesson(){
 }
 function nextStep(){
   state.index += 1
-  if(!inRound()){ state.steps = null; state.index = 0; state.reviewing = false; save(); show("map"); return }
+  if(!inRound()){
+    state.lastResult = {title: state.lessonTitle || "รอบนี้", ids: state.queue || []}
+    state.steps = null
+    state.index = 0
+    state.reviewing = false
+    save()
+    show("result")
+    return
+  }
   save(); renderLesson()
+}
+function lessonNumber(lesson){
+  return lessons.filter(item => item.kind === "lesson").findIndex(item => item.id === lesson.id) + 1
+}
+function trailLayout(){
+  const rows = []
+  let y = 4
+  scenes.forEach(scene => {
+    rows.push({type:"banner", scene, y})
+    y += 124
+    lessons.filter(item => item.scene === scene.id).forEach((lesson, index) => {
+      rows.push({type:"node", lesson, y, side:["left","right","mid"][index % 3]})
+      y += 112
+    })
+  })
+  return {rows, height:y}
+}
+function openSheet(html){
+  const sheet = document.getElementById("sheet")
+  sheet.hidden = false
+  sheet.innerHTML = `<div class="sheet-card">${html}</div>`
+  sheet.onclick = event => { if(event.target === sheet) sheet.hidden = true }
 }
 function renderMap(){
   const met = state.met.length
   const width = Math.max(4, Math.round(met / LIBRARY * 100))
+  const layout = trailLayout()
+  const nodes = layout.rows.filter(row => row.type === "node")
+  const spot = side => side === "left" ? 22 : side === "right" ? 78 : 50
+  let road = ""
+  nodes.forEach((row, index) => {
+    const x = spot(row.side)
+    const y = row.y + 38
+    if(!index) road = `M${x} ${y}`
+    else {
+      const prev = nodes[index - 1]
+      const px = spot(prev.side)
+      const py = prev.y + 38
+      const mid = (py + y) / 2
+      road += ` C ${px} ${mid}, ${x} ${mid}, ${x} ${y}`
+    }
+  })
+  const active = currentLesson()
   document.getElementById("map").innerHTML = `
-    <div class="card"><p class="kicker">เดินในคลัง ${LIBRARY.toLocaleString()} คำ</p><b>เจอแล้ว ${met} คำ</b><div class="meter" style="margin-top:8px"><span style="width:${width}%"></span></div><p class="note">โลก A1 เป็นทางเข้าจากคลังพื้นฐาน 1,000 คำ สามฉากนี้คือชุดที่เล่นได้ในแบบจำลอง โลกไม่ได้จบที่ 30 คำ</p></div>
-    <div class="card"><p class="kicker">โลก A1 · เส้นทางฉาก</p><div class="path"><svg viewBox="0 0 320 330" aria-hidden="true"><path d="M78 42 C 78 100, 230 78, 236 150 S 86 210, 92 262" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M78 42 C 78 100, 230 78, 236 150 S 86 210, 92 262" fill="none" stroke="#1b7a4e" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/></svg>${scenes.map(scene => {
-      const all = words.filter(word => word.scene === scene.id)
-      const seen = metWords(scene.id)
-      const review = state.missed.map(wordBy).filter(word => word && word.scene === scene.id)
-      return `<button class="stop ${seen.length ? "here" : ""}" type="button" data-scene="${scene.id}">${scene.name}<small>มี ${all.length} คำ · เจอ ${seen.length}${review.length ? "<br>ทวน " + review.map(word => word.en).join(", ") : ""}</small></button>`
-    }).join("")}</div></div>
+    <div class="card"><p class="kicker">เดินในคลัง ${LIBRARY.toLocaleString()} คำ</p><b>เจอแล้ว ${met} คำ</b><div class="meter" style="margin-top:8px"><span style="width:${width}%"></span></div><p class="note">ปุ่มบนทางคือบทในโลก A1 สามฉากนี้คือชุดตัวอย่างจากคลังพื้นฐาน 1,000 คำ โลกไม่ได้จบที่ 30 คำ</p></div>
+    <div class="trail" style="height:${layout.height}px"><svg viewBox="0 0 100 ${layout.height}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#e7c99a" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${layout.rows.map(row => {
+      if(row.type === "banner"){
+        const scene = row.scene
+        const all = words.filter(word => word.scene === scene.id)
+        const seen = metWords(scene.id)
+        const sceneLessons = lessons.filter(item => item.kind === "lesson" && item.scene === scene.id)
+        const passed = sceneLessons.filter(isLessonDone).length
+        const review = state.missed.map(wordBy).filter(word => word && word.scene === scene.id)
+        return `<div class="unit" style="top:${row.y}px"><b>${scene.name}</b><small>ผ่านแล้ว ${passed} จาก ${sceneLessons.length} บท · มี ${all.length} คำ · เจอ ${seen.length}</small>${review.length ? `<small>กบทวน ${review.map(word => word.en).join(", ")}</small>` : ""}</div>`
+      }
+      const lesson = row.lesson
+      const open = isOpen(lesson)
+      const done = lesson.kind === "trophy" ? sceneLessonsDone(lesson.scene) : isLessonDone(lesson)
+      const now = active && active.id === lesson.id
+      const cls = done ? "done" : now ? "now" : open ? "open" : "lock"
+      const icon = lesson.kind === "chest" ? "🎁" : lesson.kind === "trophy" ? "🏆" : done ? "★" : open ? lessonNumber(lesson) : "🔒"
+      return `<div class="node ${row.side}" style="top:${row.y}px"><button class="orb ${cls}" type="button" data-lesson="${lesson.id}" aria-label="${lesson.name}">${now ? '<span class="frog">🐸</span>' : ""}${icon}</button><small>${lesson.name}</small></div>`
+    }).join("")}</div>
     <div class="card" id="readingCard"></div>
     <div class="card"><p class="kicker">โลกถัดไป</p><div class="pins">${later.map(([level, name, gate]) => `<span class="pin">${level} ${name} · ${gate}</span>`).join("")}</div><p class="note">ข้อความสั้นจากคำที่เคยเรียนโผล่ในฉากก่อน บทอ่านยาวเก็บบริบูรณ์ที่ C2</p></div>`
   const seen = metWords("home")
@@ -361,10 +470,52 @@ function renderMap(){
     ? `<p class="kicker">ข้อความสั้นจากคำที่เจอที่บ้าน</p><div class="reading">${seen.slice(0,3).map(word => word.sentence).join(" ")}<br>${seen.slice(0,3).map(word => word.th).join(" · ")}</div>`
     : `<p class="kicker">ข้อความสั้น</p><p class="note">เล่นอย่างน้อย 2 คำที่บ้าน แล้วข้อความสั้นจากคำเหล่านั้นจะอยู่ตรงนี้</p>`
   document.getElementById("map").onclick = event => {
-    const stop = event.target.closest("[data-scene]")
-    if(!stop) return
-    startRound(words.filter(word => word.scene === stop.dataset.scene))
+    const button = event.target.closest("[data-lesson]")
+    if(button) openLesson(lessons.find(item => item.id === button.dataset.lesson))
   }
+}
+function openLesson(lesson){
+  if(!lesson) return
+  const scene = sceneOf(lesson.scene)
+  if(!isOpen(lesson) && !(inRound() && state.lessonId === lesson.id)){
+    openSheet(`<p class="kicker">${scene.name}</p><h2>${lesson.name}</h2><p class="note">ปุ่มนี้ยังล็อก เดินบทก่อนหน้าให้ครบก่อน</p><button class="ghost" id="closeSheet" type="button" style="width:100%">ปิด</button>`)
+    document.getElementById("closeSheet").onclick = () => { document.getElementById("sheet").hidden = true }
+    return
+  }
+  if(lesson.kind === "trophy"){
+    openSheet(`<p class="kicker">${scene.name}</p><h2>เยี่ยมเลย</h2><p class="note">คุณเดินผ่าน${scene.name}ได้แล้ว ฉากนี้ยังเป็นแค่ทางเข้าของคลัง ไม่ได้แปลว่าคำในโลกนี้หมด</p><button class="lip" id="closeSheet" type="button">กลับไปเดินต่อ</button>`)
+    document.getElementById("closeSheet").onclick = () => { document.getElementById("sheet").hidden = true }
+    return
+  }
+  if(lesson.kind === "chest"){
+    const missed = state.missed.map(wordBy).filter(word => word && word.scene === lesson.scene)
+    openSheet(`<p class="kicker">${scene.name}</p><h2>หีบทวน</h2><p class="note">${missed.length ? "กบชวนทวน " + missed.map(word => word.en).join(", ") : "ฉากนี้ยังไม่มีคำที่กบงง"}</p>${missed.length ? '<button class="lip" id="startLesson" type="button">ทวนกับกบ</button>' : ""}<button class="ghost" id="closeSheet" type="button" style="width:100%;margin-top:8px">ปิด</button>`)
+    const start = document.getElementById("startLesson")
+    if(start) start.onclick = () => { document.getElementById("sheet").hidden = true; startRound(missed, true, lesson) }
+    document.getElementById("closeSheet").onclick = () => { document.getElementById("sheet").hidden = true }
+    return
+  }
+  const resume = inRound() && state.lessonId === lesson.id
+  const review = lesson.ids.filter(id => state.missed.includes(id)).map(wordBy)
+  const seen = lesson.ids.filter(id => state.met.includes(id)).length
+  openSheet(`<p class="kicker">บทที่ ${lessonNumber(lesson)} · ${scene.name}</p><h2>${lesson.name}</h2><p>เจอแล้ว ${seen} จาก ${lesson.ids.length} คำ</p><p class="note">${lesson.ids.map(wordBy).map(word => word.en).join(" · ")}</p>${review.length ? `<p class="note">กบทวน ${review.map(word => word.en).join(", ")}</p>` : ""}<button class="lip" id="startLesson" type="button">${resume ? "กลับไปคำเดิม" : "เริ่มบทนี้"}</button>`)
+  document.getElementById("startLesson").onclick = () => {
+    document.getElementById("sheet").hidden = true
+    if(resume) show("lesson")
+    else startRound(lesson.ids.map(wordBy), false, lesson)
+  }
+}
+function renderResult(){
+  const result = state.lastResult
+  if(!result){ show("map"); return }
+  const queue = result.ids.map(wordBy).filter(Boolean)
+  const missed = queue.filter(word => state.missed.includes(word.id))
+  const metCount = queue.filter(word => state.met.includes(word.id)).length
+  document.getElementById("result").innerHTML = `
+    <div class="card lesson"><div class="photo">🐸</div><h1>${missed.length ? "กบยังงง" : "เก่งมาก!"}</h1><p class="kicker">${result.title}</p><p>${metCount}/${queue.length} คำที่เดินผ่าน</p>${missed.length ? `<p class="note">คำที่ชวนทวน ไม่ได้แปลว่าสอบตก</p><b>${missed.map(word => word.en + " · " + word.th).join("<br>")}</b><button class="ghost" id="reviewResult" type="button" style="width:100%;margin-top:12px">ทวนกับกบ</button>` : `<p class="note">รอบนี้กบจำได้</p>`}<button class="lip" id="backPath" type="button" style="margin-top:12px">กลับแผนที่</button></div>`
+  document.getElementById("backPath").onclick = () => show("map")
+  const review = document.getElementById("reviewResult")
+  if(review) review.onclick = () => startRound(missed, true)
 }
 function renderPractice(){
   document.getElementById("practice").innerHTML = `<div class="card"><p class="kicker">โหมดฝึก เลือกเอง</p><div class="lengths"><button type="button" data-drill="เรียงประโยค">เรียงประโยค</button><button type="button" data-drill="ฝึกสะกดคำ">ฝึกสะกดคำ</button><button type="button" data-drill="ทบทวน">ทวนคำที่กบยังงง</button></div><p class="note">รอบเรียนสลับกิจกรรมให้ไม่ซ้ำ ใครอยากฝึกครบเลือกโหมดนี้หรือปุ่มฝึกครบทุกทักษะที่บ้าน</p></div>`
