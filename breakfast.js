@@ -11,7 +11,7 @@ function renderBreakfastWord(word,index){
   ${picture(word)}
   <div class="breakfast-word"><h1 lang="en">${word[0]}</h1><button onclick="say()">${vIcon('sound')} ฟังคำอ่าน</button></div>
   <p class="breakfast-meaning">${word[2]}</p>
-  <div class="breakfast-example"><b lang="en">${word[0][0].toUpperCase()+word[0].slice(1)}, please.</b><span>ขอ${word[2]}ด้วยครับ / ค่ะ</span></div>
+  <div class="breakfast-example"><b lang="en">${word[0][0].toUpperCase()+word[0].slice(1)}, please.</b><span>ขอ${word[2]}ด้วยครับ / ค่ะ</span><button type="button" class="sentence-audio" onclick="playSentence('${word[0]}')">${vIcon('sound')} ฟังประโยค</button></div>
   <footer><button ${index?'':'disabled'} onclick="learn(${index-1})">← ย้อนกลับ</button><button class="gold" onclick="${index===4?'practice()':'learn('+ (index+1) +')'}">${index===4?'เล่นเกมท้ายบท':'คำถัดไป'} →</button></footer>
   <button class="plain" onclick="spellCurrentWord()">ฟังแล้วพิมพ์</button>
   <button class="plain" onclick="trailSkip()">ข้ามบทนี้</button>

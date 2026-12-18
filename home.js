@@ -25,7 +25,7 @@ function playWord(word,kind,rate,onUnavailable){
  if(!recordedWords.has(word)){speakEnglish(text,rate,onUnavailable);return}
  stopLessonAudio()
  window.speechSynthesis?.cancel()
- const audio=new Audio('./media/food/'+word+'-'+kind+'.mp3')
+ const audio=new Audio('./media/food/'+word+'-'+kind+'.mp3?v=2.8.0')
  lessonAudio=audio
  let failed=false
  const fallback=()=>{
@@ -33,6 +33,20 @@ function playWord(word,kind,rate,onUnavailable){
   failed=true
   stopLessonAudio()
   speakEnglish(text,rate,onUnavailable)
+ }
+ audio.addEventListener('error',fallback,{once:true})
+ audio.play().catch(fallback)
+}
+function playSentence(word){
+ stopLessonAudio()
+ window.speechSynthesis?.cancel()
+ const sentence=word[0].toUpperCase()+word.slice(1)+', please.'
+ const audio=new Audio('./media/food/'+word+'-sentence.mp3?v=2.8.0')
+ lessonAudio=audio
+ const fallback=()=>{
+  if(lessonAudio!==audio)return
+  stopLessonAudio()
+  speakEnglish(sentence,.85,()=>{})
  }
  audio.addEventListener('error',fallback,{once:true})
  audio.play().catch(fallback)

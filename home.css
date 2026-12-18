@@ -116,7 +116,7 @@ body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) .que
 .breakfast-home{min-height:190px;border-radius:22px;padding:65px 16px 14px;background:linear-gradient(0deg,#211627de,transparent),url("./media/food/bread.jpg") center 52%/cover;color:#fff}
 .breakfast-home h1,.breakfast-home p{margin:0;color:#fff}
 .breakfast-home h1{font-size:clamp(26px,6vw,42px)}
-#game:has(.breakfast-card)::before{display:none}
+#game:has(.breakfast-card)::before{display:block;height:clamp(145px,38vw,220px);background-image:url("./art/lesson-scenes.webp");background-size:300% auto;background-position:0% center;margin:0 calc(-1 * clamp(14px,3vw,25px)) 8px;border-radius:23px 23px 18px 18px}
 .breakfast-card{padding:14px 0}
 .breakfast-card .lesson-title{margin-top:0}
 .breakfast-card .word-photo{width:min(60%,170px);margin:10px auto}
@@ -132,3 +132,36 @@ body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) .que
 .breakfast-options .right-choice{background:#cef0dc;border-color:#197043;opacity:1}
 .breakfast-feedback{min-height:3em}
 .breakfast-result footer{flex-wrap:wrap}
+
+/* A brighter, more game-like home and lesson surface. */
+#homePage{gap:18px}
+.breakfast-home{min-height:220px;padding:80px 18px 18px;background-image:linear-gradient(0deg,#193b2ee8 0%,#193b2e18 76%),url("./art/lesson-scenes.webp");background-size:cover,300% auto;background-position:center,0% center;border:3px solid #fff;border-radius:26px;box-shadow:0 7px #c2dfca,0 16px 30px #29463818}
+.breakfast-home>span{display:inline-block;margin-bottom:5px;padding:4px 10px;border-radius:999px;background:#fff5d9;color:#66421b;font-weight:700}
+.breakfast-home h1{font-size:clamp(28px,7vw,42px);line-height:1.15;text-shadow:0 2px #193b2e80}
+.breakfast-home p{margin-top:5px;font-weight:600}
+button.quest-resume{position:relative;isolation:isolate;min-height:92px;padding:15px 18px 15px 82px;border-radius:22px;border:2px solid #17775d;background:linear-gradient(115deg,#168a69,#0b6656)!important;box-shadow:0 6px #064a3d,0 10px 18px #236b4a25!important}
+button.quest-resume:before{content:"▶";position:absolute;left:18px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffca54;color:#57350d;font-size:23px;box-shadow:0 4px #d89026}
+.quest-resume strong{font-size:25px;line-height:1.15}
+.home-levels{padding:16px;background:#fffdf7;border:2px solid #e2ead7;border-radius:22px;box-shadow:0 5px #e1eadb}
+.home-levels h2{font-size:1.15rem;margin-bottom:12px}
+.home-level-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.home-level-grid button{min-height:48px;border-radius:16px;font-weight:700;background:#fff9e9;border-color:#e7cb91;box-shadow:0 4px #e6d2a9;color:#4d3e2c}
+.home-level-grid button[aria-pressed=true]{--button:#16775d;--button-edge:#0d5e49;--button-depth:#0c503c;background:#16775d!important;border-color:#0d5e49;color:#fff;box-shadow:0 4px #0c503c}
+.breakfast-home h1:focus{outline:3px solid #ffca54;outline-offset:5px;border-radius:5px}
+#game:has(.breakfast-card){border:2px solid #e7e4d1;background:linear-gradient(180deg,#fffef9,#fff9e9);box-shadow:0 7px #d9e6d6,0 18px 36px #38533b18}
+.breakfast-card{padding:clamp(15px,3vw,25px) 0 5px}
+.breakfast-card .lesson-title{color:#284b40;font-size:clamp(18px,4.4vw,24px);margin-bottom:15px}
+.breakfast-card .word-photo{width:min(55%,210px);border-radius:22px;border:5px solid #fff;box-shadow:0 6px 0 #f0dba9,0 12px 20px #463b2615}
+.breakfast-word h1{color:#173b56;font-size:clamp(34px,9vw,48px);letter-spacing:-.035em}
+.breakfast-example{display:grid;justify-items:center;gap:5px;margin:12px 0 16px;padding:13px;border:1px solid #f1d6a8;border-radius:18px;background:#fff2d8;color:#2b3148}
+.breakfast-example b{font-size:1.08rem}
+.breakfast-example .sentence-audio{min-height:38px;margin-top:4px;padding:4px 12px;border-radius:14px;font-size:.87rem}
+#game .breakfast-card .breakfast-word button{min-height:44px}
+#game .breakfast-card .gold{--button:#ed751b!important;--button-edge:#be5010!important;--button-depth:#8c3a0a!important;background:#ed751b!important;color:white!important}
+.breakfast-options button{background:#fff;border-width:2px;border-color:#d7e7d4;border-radius:20px;box-shadow:0 5px #bed7c0,0 9px 18px #2b4a3210;overflow:hidden}
+.breakfast-options button:active:enabled{transform:translateY(3px);box-shadow:0 1px #bed7c0}
+.breakfast-options .word-photo{border:0;border-radius:15px;box-shadow:none}
+.breakfast-options .wrong-choice{background:#ffe4e2!important;border-color:#cf4540!important;box-shadow:0 4px #a83332!important}
+.breakfast-options .right-choice{background:#d4f4e1!important;border-color:#2b9560!important;box-shadow:0 4px #247249!important}
+.breakfast-feedback{font-size:1rem;font-weight:700}
+@media(max-width:430px){.breakfast-home{min-height:190px;padding:62px 14px 15px}.home-level-grid{gap:7px}.home-level-grid button{font-size:.81rem}.breakfast-options{gap:9px}.breakfast-options .word-photo{aspect-ratio:1}}
