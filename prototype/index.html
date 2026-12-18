@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แบบจำลอง Vocab Quest</title>
+<style>
+@font-face{font-family:Mitr;src:url("../Mitr-Regular.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:Mitr,sans-serif;color:#16324a;
+  background:#7ec8ea url("../meadow.png") center 40%/cover no-repeat fixed
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{width:min(420px,100%);margin:0 auto;min-height:100vh;padding:12px 16px 108px}
+header{display:flex;align-items:center;gap:8px;height:52px}
+header img{width:36px;height:36px;border-radius:50%}
+header strong{font-size:18px;letter-spacing:-.03em}
+header .spacer{flex:1}
+.xp,.book{
+  border:0;border-radius:999px;background:#ffe56a;color:#6a4510;
+  box-shadow:0 3px 0 #e2b63a;padding:6px 12px;font-weight:800
+}
+.book{background:#fff;color:#16324a;box-shadow:0 3px 0 #e5e5e5}
+.model{margin:0 0 10px;color:#fff;font-weight:800;text-shadow:0 1px 0 #16324a55}
+.card{
+  background:#fffdf8;border-radius:24px;padding:16px;
+  box-shadow:0 8px 0 #e7f3ea;margin:0 0 12px
+}
+.banner{
+  min-height:132px;border-radius:24px;border:3px solid #fff;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;margin:0 0 12px;
+  background:
+    linear-gradient(180deg,#0000 20%,#16324acc 100%),
+    url("../art/lesson-scenes.webp") 0% center/300% auto no-repeat;
+  color:#fff
+}
+.banner span{align-self:flex-start;background:#fff5d9;color:#66421b;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.banner h1{margin:6px 0 0;font-size:28px;line-height:1.15}
+.banner p{margin:4px 0 0;font-weight:700}
+.lip{
+  width:100%;border-radius:18px;border:0;min-height:56px;font-weight:800;color:#fff;
+  box-shadow:0 4px 0 #c56a12;background:#f08c22
+}
+.lip:active{transform:translateY(4px);box-shadow:none}
+.lip.green{background:#1b7a4e;box-shadow:0 4px 0 #0e5534}
+.play{
+  position:relative;text-align:left;padding:12px 16px 12px 68px;min-height:76px
+}
+.play:before{
+  content:"▶";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border-radius:50%;background:#ffe08a;color:#6a3a08;
+  display:grid;place-items:center
+}
+.play small,.play b{display:block}
+.play small{font-weight:700}
+.progress{height:10px;border-radius:999px;background:#e7f6ee;overflow:hidden;margin:8px 0 0}
+.progress span{display:block;height:100%;width:18%;background:#1b7a4e}
+.kicker{margin:0 0 8px;color:#0f6a58;font-weight:800}
+.lesson{text-align:center}
+.scene{
+  height:84px;margin:-16px -16px 12px;border-radius:24px 24px 14px 14px;
+  background:url("../art/lesson-scenes.webp") 18% center/300% auto no-repeat
+}
+.photo{
+  width:108px;height:108px;margin:0 auto;border-radius:18px;border:3px solid #fff;
+  box-shadow:0 6px 0 #f0dba9;background:#fff8e8;display:grid;place-items:center;font-size:54px
+}
+.lesson h1{margin:8px 0 0;font-size:44px;letter-spacing:-.04em}
+.sound{margin:4px 0 8px;color:#4d6b78}
+.listen,.ghost{
+  border-radius:16px;border:2px solid #e5e5e5;background:#fff;color:#4b4b4b;
+  box-shadow:0 4px 0 #e5e5e5;min-height:44px;font-weight:800;padding:8px 14px
+}
+.listen:active,.ghost:active{transform:translateY(4px);box-shadow:none}
+.meaning{margin:8px 0;font-size:22px}
+.example{background:#fff2d8;border-radius:16px;padding:14px;line-height:1.55}
+.example b{font-size:18px}
+.row{display:flex;gap:10px;margin-top:12px}
+.row button{flex:1}
+.ghost:disabled{background:#e5e5e5;color:#afafaf;box-shadow:none}
+.nodes{display:grid;gap:10px}
+.node{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:#fff;border:2px solid #e5e5e5;border-radius:16px;box-shadow:0 4px 0 #e5e5e5;
+  min-height:64px;padding:8px 12px;font-weight:800;color:#16324a
+}
+.node i{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e7f6ee;color:#0f6a58
+}
+.node.now{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
+.node.now i{background:#fff;color:#1b7a4e}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles button{
+  min-height:92px;border-radius:18px;border:2px solid #e5e5e5;background:#fff;color:#16324a;
+  box-shadow:0 4px 0 #e5e5e5;font-weight:800
+}
+.tiles button:active{transform:translateY(4px);box-shadow:none}
+.order p{margin:0 0 8px;font-weight:800}
+.bank,.picked{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.picked{border-bottom:2px solid #d7eadf;margin-bottom:10px}
+.chip{
+  border-radius:14px;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;
+  min-height:40px;padding:6px 10px;font-weight:800
+}
+.ok{color:#1b7a4e;font-weight:800;min-height:1.4em}
+nav{
+  position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
+  width:min(400px,calc(100% - 16px));display:grid;grid-template-columns:repeat(4,1fr);
+  gap:4px;padding:6px;background:#fff;border-radius:22px;box-shadow:0 8px 24px #145a4a33
+}
+nav button{border:0;background:transparent;border-radius:14px;min-height:48px;font-weight:800;color:#8aa}
+nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <p class="model">แบบจำลอง · ยังไม่ใช่แอปจริง</p>
+  <header>
+    <img src="../icon.png" alt="">
+    <strong>Vocab Quest</strong>
+    <span class="spacer"></span>
+    <span class="xp">0 XP</span>
+    <button class="book" type="button">คลังศัพท์</button>
+  </header>
+
+  <section id="home">
+    <div class="banner">
+      <span>บทที่ 4 · พื้นฐาน</span>
+      <h1>สัตว์เลี้ยง</h1>
+      <p>คำที่ 2 / 5 · dog</p>
+    </div>
+    <button class="lip play" id="resume" type="button"><b>เรียนต่อ</b><small>บทที่ 4 · สัตว์เลี้ยง</small></button>
+    <div class="card">
+      <p class="kicker">เส้นนี้ผ่านแล้ว</p>
+      <b>3 / 30 บท</b>
+      <div class="progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <section id="lesson" class="card lesson" hidden>
+    <div class="scene"></div>
+    <p class="kicker" id="lessonKicker">บทที่ 4 · สัตว์เลี้ยง</p>
+    <div id="photo" class="photo" aria-hidden="true"></div>
+    <h1 id="word">dog</h1>
+    <p class="sound" id="phonetic">เสียงอ่าน /dɔg/</p>
+    <button class="listen" type="button">ฟังคำอ่าน</button>
+    <p class="meaning" id="meaning">สุนัข <small>(คำนาม)</small></p>
+    <div class="example">
+      <b id="sentence">This is a dog.</b>
+      <div id="gloss">นี่คือสุนัข</div>
+      <button class="listen" type="button" style="margin-top:8px">ฟังประโยค</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="back" type="button" disabled>← ย้อนกลับ</button>
+      <button class="lip" id="nextWord" type="button">คำถัดไป →</button>
+    </div>
+  </section>
+
+  <section id="map" hidden>
+    <div class="card">
+      <p class="kicker">หลักสูตรที่เรียนอยู่</p>
+      <h2 style="margin:0 0 12px">พื้นฐาน</h2>
+      <div class="nodes" id="nodes"></div>
+    </div>
+  </section>
+
+  <section id="practice" hidden>
+    <div class="card">
+      <p class="kicker">ฝึกหลังเรียน</p>
+      <div class="tiles" id="practiceTiles"></div>
+    </div>
+  </section>
+
+  <section id="order" class="card order" hidden>
+    <p class="kicker">เรียงประโยค</p>
+    <p id="prompt"></p>
+    <div class="picked" id="picked" aria-label="ประโยคที่เรียง"></div>
+    <div class="bank" id="bank"></div>
+    <p class="ok" id="orderStatus"></p>
+    <div class="row">
+      <button class="ghost" id="check" type="button">ตรวจคำตอบ</button>
+      <button class="lip" id="orderNext" type="button" hidden>ถัดไป →</button>
+    </div>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="card">
+      <p class="kicker">ซ้อมข้อสอบ · คนละคะแนนกับบทเรียน</p>
+      <div class="tiles" id="exams"></div>
+    </div>
+  </section>
+</div>
+<nav>
+  <button type="button" data-tab="home" aria-current="page">บ้าน</button>
+  <button type="button" data-tab="map">แผนที่</button>
+  <button type="button" data-tab="practice">ฝึก</button>
+  <button type="button" data-tab="exam">สอบ</button>
+</nav>
+<script>
+const words = [
+  {en:"cat", th:"แมว", ipa:"/kæt/", sentence:"This is a cat.", gloss:"นี่คือแมว", photo:"🐈"},
+  {en:"dog", th:"สุนัข", ipa:"/dɔg/", sentence:"This is a dog.", gloss:"นี่คือสุนัข", photo:"🐕"},
+  {en:"bird", th:"นก", ipa:"/bɝd/", sentence:"This is a bird.", gloss:"นี่คือนก", photo:"🐦"}
+]
+const lessons = ["มื้อเช้า","สิ่งที่ทำ","ของใช้","สัตว์เลี้ยง","สี"]
+const drills = ["จับคู่","เรียงประโยค","ฝึกสะกดคำ","ทบทวนคำที่พลาด","ฟังแล้วเลือก","Crossword"]
+const exams = ["TOEIC","IELTS","TOEFL","KMITL-TEP"]
+const sentences = [
+  ["รถไฟออกตอนเก้าโมง", ["The","train","leaves","at","nine."]],
+  ["ฉันดื่มน้ำทุกวัน", ["I","drink","water","every","day."]]
+]
+let card = 1
+let sentence = 0
+const screens = ["home","lesson","map","practice","order","exam"]
+function show(id){
+  for(const name of screens) document.getElementById(name).hidden = name !== id
+  const tab = id === "lesson" ? "home" : id === "order" ? "practice" : id
+  for(const button of document.querySelectorAll("nav button")){
+    if(button.dataset.tab === tab) button.setAttribute("aria-current","page")
+    else button.removeAttribute("aria-current")
+  }
+  window.scrollTo(0,0)
+}
+function renderWord(){
+  const word = words[card]
+  document.getElementById("word").textContent = word.en
+  document.getElementById("phonetic").textContent = "เสียงอ่าน " + word.ipa
+  document.getElementById("meaning").innerHTML = word.th + " <small>(คำนาม)</small>"
+  document.getElementById("sentence").textContent = word.sentence
+  document.getElementById("gloss").textContent = word.gloss
+  document.getElementById("photo").textContent = word.photo
+  document.getElementById("back").disabled = card === 0
+  document.getElementById("nextWord").textContent = card === words.length - 1 ? "เล่นเกมท้ายบท" : "คำถัดไป →"
+}
+function renderNodes(){
+  document.getElementById("nodes").innerHTML = lessons.map((name, index) => {
+    const state = index < 3 ? "done" : index === 3 ? "now" : ""
+    const mark = index < 3 ? "✓" : index + 1
+    return `<button class="node ${state}" type="button" data-node="${index}"><i>${mark}</i><span>บทที่ ${index + 1} · ${name}</span></button>`
+  }).join("")
+}
+function renderPractice(){
+  document.getElementById("practiceTiles").innerHTML = drills.map(name => `<button type="button" data-drill="${name}">${name}</button>`).join("")
+}
+function renderExams(){
+  document.getElementById("exams").innerHTML = exams.map(name => `<button type="button">${name}<br><small>5 ข้อ</small></button>`).join("")
+}
+function renderOrder(){
+  const [thai, parts] = sentences[sentence % sentences.length]
+  document.getElementById("prompt").textContent = thai
+  document.getElementById("picked").replaceChildren()
+  document.getElementById("orderStatus").textContent = ""
+  document.getElementById("orderNext").hidden = true
+  document.getElementById("check").hidden = false
+  document.getElementById("bank").hidden = false
+  const bank = document.getElementById("bank")
+  bank.replaceChildren()
+  parts.slice().sort(() => Math.random() - .5).forEach(part => {
+    const button = document.createElement("button")
+    button.className = "chip"
+    button.type = "button"
+    button.textContent = part
+    button.onclick = () => {
+      if(document.getElementById("orderNext").hidden === false) return
+      button.disabled = true
+      const chosen = document.createElement("button")
+      chosen.className = "chip"
+      chosen.type = "button"
+      chosen.textContent = part
+      chosen.onclick = () => { chosen.remove(); button.disabled = false }
+      document.getElementById("picked").append(chosen)
+    }
+    bank.append(button)
+  })
+}
+document.getElementById("resume").onclick = () => { card = 1; renderWord(); show("lesson") }
+document.getElementById("nextWord").onclick = () => {
+  if(card < words.length - 1){ card += 1; renderWord() }
+  else show("map")
+}
+document.getElementById("back").onclick = () => { if(card > 0){ card -= 1; renderWord() } }
+document.getElementById("nodes").onclick = event => {
+  const node = event.target.closest("[data-node]")
+  if(!node || node.dataset.node !== "3") return
+  card = 1
+  renderWord()
+  show("lesson")
+}
+document.getElementById("practiceTiles").onclick = event => {
+  const drill = event.target.closest("[data-drill]")
+  if(!drill || drill.dataset.drill !== "เรียงประโยค") return
+  sentence = 0
+  renderOrder()
+  show("order")
+}
+document.getElementById("check").onclick = () => {
+  const built = [...document.getElementById("picked").children].map(item => item.textContent).join(" ")
+  const answer = sentences[sentence % sentences.length][1].join(" ")
+  const status = document.getElementById("orderStatus")
+  if(built === answer){
+    status.textContent = "ถูกต้อง · " + answer
+    document.getElementById("orderNext").hidden = false
+    document.getElementById("check").hidden = true
+    document.getElementById("bank").hidden = true
+  }else status.textContent = "ยังไม่ใช่ประโยคนี้ แตะคำด้านบนเพื่อเอาออก"
+}
+document.getElementById("orderNext").onclick = () => { sentence += 1; renderOrder() }
+for(const button of document.querySelectorAll("nav button")){
+  button.onclick = () => show(button.dataset.tab)
+}
+renderNodes()
+renderPractice()
+renderExams()
+renderWord()
+</script>
+</body>
+</html>
