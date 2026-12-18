@@ -218,4 +218,4 @@ function audioTask(text){
  }
  lab.querySelector('h3').after(area)
 }
-lab.addEventListener('close',()=>window.speechSynthesis?.cancel())
+lab.addEventListener('close',()=>{stopLessonAudio();window.speechSynthesis?.cancel()})

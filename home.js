@@ -12,7 +12,34 @@ const wordPictures = {
  bag:'👜', book:'📕', door:'🚪', phone:'📱', cat:'🐈', dog:'🐕',
  sun:'☀️', moon:'🌙', fish:'🐟', bird:'🐦', car:'🚗', bus:'🚌'
 }
+const recordedWords = new Set(['apple','bread','cheese','egg','pear'])
+let lessonAudio
+function stopLessonAudio(){
+ const previous=lessonAudio
+ lessonAudio=null
+ previous?.pause()
+}
+function playWord(word,kind,rate,onUnavailable){
+ const text=kind==='spell'?[...word.toUpperCase()].filter(letter=>/[A-Z]/.test(letter)).join(', '):word
+ if(!recordedWords.has(word)){speakEnglish(text,rate,onUnavailable);return}
+ stopLessonAudio()
+ window.speechSynthesis?.cancel()
+ const audio=new Audio('./media/food/'+word+'-'+kind+'.mp3')
+ lessonAudio=audio
+ let failed=false
+ const fallback=()=>{
+  if(failed||lessonAudio!==audio)return
+  failed=true
+  stopLessonAudio()
+  speakEnglish(text,rate,onUnavailable)
+ }
+ audio.addEventListener('error',fallback,{once:true})
+ audio.play().catch(fallback)
+}
+function hasPicture(w){return recordedWords.has(w[0])||Object.hasOwn(wordPictures,w[0])}
 function picture(w){
+ if(recordedWords.has(w[0]))return '<img class="word-photo" src="./media/food/'+w[0]+'.jpg" alt="">'
+
  return wordPictures[w[0]] ? '<span class="word-picture" aria-hidden="true">'+wordPictures[w[0]]+'</span>' : ''
 }
 function homeLevels(){
@@ -187,12 +214,11 @@ function spellCurrentWord(){
  const feedback=lab.querySelector('.spell-feedback')
  lab.querySelector('.spell-meaning').textContent=meaning
  lab.querySelector('.row button').onclick=()=>lab.close()
- lab.querySelector('.spell-audio').onclick=()=>speakEnglish(word,.8,()=>{
+ lab.querySelector('.spell-audio').onclick=()=>playWord(word,'word',.8,()=>{
   feedback.textContent='เล่นเสียงไม่ได้ตอนนี้ ลองสะกดจากความหมายหรือเปิดคำใบ้'
  })
  lab.querySelector('.spell-letters').onclick=()=>{
-  const letters=[...word.toUpperCase()].filter(letter=>/[A-Z]/.test(letter)).join(', ')
-  speakEnglish(letters,.65,()=>{
+  playWord(word,'spell',.65,()=>{
    feedback.textContent='เล่นเสียงสะกดไม่ได้ตอนนี้ ลองเปิดคำใบ้หรือดูเฉลย'
   })
  }
