@@ -263,7 +263,7 @@ function worldLayout(){
   ]
   nodes.forEach((node, index) => {
    rows.push({...node, scene, y, side:['left','right','mid'][index % 3]})
-   y += 112
+   y += 150
   })
  })
  return {rows, height:y}
@@ -289,7 +289,7 @@ function worldRenderHome(){
  const met = pack.met.length
  const library = data.length
  page.innerHTML = '<section class="world-card"><p class="world-kicker">เดินในคลัง ' + library.toLocaleString() + ' คำ</p><b>เจอแล้ว ' + met + ' คำบนทาง A1</b><div class="world-meter"><span style="width:' + Math.max(4, Math.round(met / library * 100)) + '%"></span></div><p class="world-note">ทางนี้คือโลก A1 จากคลังจริง สามฉากไม่ได้ทำให้คลัง 5,000 คำจบ</p></section>' +
-  '<div class="world-trail" style="height:' + layout.height + 'px"><svg viewBox="0 0 100 ' + layout.height + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + road + '" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#e7c99a" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
+  '<div class="world-trail" style="height:' + layout.height + 'px"><svg viewBox="0 0 100 ' + layout.height + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + road + '" transform="translate(1.4,18)" fill="none" stroke="#5c3318" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#fff8ea" stroke-width="28" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#e7b15a" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" transform="translate(0,-3)" fill="none" stroke="#fff8" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
   layout.rows.map(row => {
    if(row.type === 'banner'){
     const all = row.scene.lessons.flatMap(lesson => worldIds(lesson.index))
