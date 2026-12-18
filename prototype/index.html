@@ -114,15 +114,15 @@ const scenes = [
 const lessons = [
   {id:"family", scene:"home", name:"ครอบครัว", kind:"lesson", ids:["mother","father","baby","sister","brother"]},
   {id:"pets", scene:"home", name:"สัตว์ในบ้าน", kind:"lesson", ids:["cat","dog","horse","chair"]},
-  {id:"home-chest", scene:"home", name:"หีบทวน", kind:"chest"},
+  {id:"home-chest", scene:"home", name:"practice", kind:"chest"},
   {id:"home-cup", scene:"home", name:"จบบ้าน", kind:"trophy"},
   {id:"food", scene:"shop", name:"ของกิน", kind:"lesson", ids:["water","milk","rice","egg","bread"]},
   {id:"goods", scene:"shop", name:"ของซื้อ", kind:"lesson", ids:["fish","buy","like","want","bag","bird"]},
-  {id:"shop-chest", scene:"shop", name:"หีบทวน", kind:"chest"},
+  {id:"shop-chest", scene:"shop", name:"practice", kind:"chest"},
   {id:"shop-cup", scene:"shop", name:"จบร้านค้า", kind:"trophy"},
   {id:"desk", scene:"work", name:"โต๊ะทำงาน", kind:"lesson", ids:["book","pen","desk","eat"]},
   {id:"time", scene:"work", name:"เวลา", kind:"lesson", ids:["morning","day","week","night","year","drink"]},
-  {id:"work-chest", scene:"work", name:"หีบทวน", kind:"chest"},
+  {id:"work-chest", scene:"work", name:"practice", kind:"chest"},
   {id:"work-cup", scene:"work", name:"จบที่ทำงาน", kind:"trophy"}
 ]
 const words = [
@@ -489,7 +489,7 @@ function openLesson(lesson){
   }
   if(lesson.kind === "chest"){
     const missed = state.missed.map(wordBy).filter(word => word && word.scene === lesson.scene)
-    openSheet(`<p class="kicker">${scene.name}</p><h2>หีบทวน</h2><p class="note">${missed.length ? "กบชวนทวน " + missed.map(word => word.en).join(", ") : "ฉากนี้ยังไม่มีคำที่กบงง"}</p>${missed.length ? '<button class="lip" id="startLesson" type="button">ทวนกับกบ</button>' : ""}<button class="ghost" id="closeSheet" type="button" style="width:100%;margin-top:8px">ปิด</button>`)
+    openSheet(`<p class="kicker">${scene.name}</p><h2>practice</h2><p class="note">${missed.length ? "กบชวนทวน " + missed.map(word => word.en).join(", ") : "ฉากนี้ยังไม่มีคำที่กบงง"}</p>${missed.length ? '<button class="lip" id="startLesson" type="button">ทวนกับกบ</button>' : ""}<button class="ghost" id="closeSheet" type="button" style="width:100%;margin-top:8px">ปิด</button>`)
     const start = document.getElementById("startLesson")
     if(start) start.onclick = () => { document.getElementById("sheet").hidden = true; startRound(missed, true, lesson) }
     document.getElementById("closeSheet").onclick = () => { document.getElementById("sheet").hidden = true }
