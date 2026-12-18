@@ -251,46 +251,47 @@ function worldShowResult(){
  if(review) review.onclick = () => worldStart(missed, {reviewing:true, key:'review', title:'practice'})
 }
 function worldLayout(){
- const rows = []
- let y = 4
- worldScenes.forEach(scene => {
-  rows.push({type:'banner', scene, y})
-  y += 118
-  const nodes = [
-   ...scene.lessons.map(lesson => ({type:'lesson', lesson})),
-   {type:'chest'},
-   {type:'trophy'}
-  ]
-  nodes.forEach((node, index) => {
-   rows.push({...node, scene, y, side:['left','right','mid'][index % 3]})
-   y += 150
+ return {
+  scenes: worldScenes.map(scene => {
+   const rows = [{type:'banner', scene, y:12}]
+   let y = 88
+   const nodes = [
+    ...scene.lessons.map(lesson => ({type:'lesson', lesson})),
+    {type:'chest'},
+    {type:'trophy'}
+   ]
+   nodes.forEach((node, index) => {
+    rows.push({...node, scene, y, side:['left','right','mid'][index % 3]})
+    y += 88
+   })
+   return {scene, rows, height:y + 28}
   })
- })
- return {rows, height:y}
+ }
 }
 function worldRenderHome(){
  const page = el('homePage')
  const pack = worldPack()
  const layout = worldLayout()
- const nodes = layout.rows.filter(row => row.type !== 'banner')
+ const art = {home:'8% 68%', shop:'90% 58%', work:'100% 36%'}
  const spot = side => side === 'left' ? 22 : side === 'right' ? 78 : 50
- let road = ''
- nodes.forEach((row, index) => {
-  const x = spot(row.side)
-  const y = row.y + 38
-  if(!index) road = 'M' + x + ' ' + y
-  else {
-   const prev = nodes[index - 1]
-   const mid = (prev.y + 38 + y) / 2
-   road += ' C ' + spot(prev.side) + ' ' + mid + ', ' + x + ' ' + mid + ', ' + x + ' ' + y
-  }
- })
  const activeKey = worldInRound() ? pack.lessonKey : (worldOrder.find(lesson => worldEarlierDone(lesson.index) && !worldLessonDone(lesson.index)) || {}).index
  const met = pack.met.length
  const library = data.length
- page.innerHTML = '<section class="world-card"><p class="world-kicker">เดินในคลัง ' + library.toLocaleString() + ' คำ</p><b>เจอแล้ว ' + met + ' คำบนทาง A1</b><div class="world-meter"><span style="width:' + Math.max(4, Math.round(met / library * 100)) + '%"></span></div><p class="world-note">ทางนี้คือโลก A1 จากคลังจริง สามฉากไม่ได้ทำให้คลัง 5,000 คำจบ</p></section>' +
-  '<div class="world-trail" style="height:' + layout.height + 'px"><svg viewBox="0 0 100 ' + layout.height + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + road + '" transform="translate(1.4,18)" fill="none" stroke="#5c3318" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#fff8ea" stroke-width="28" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#e7b15a" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" transform="translate(0,-3)" fill="none" stroke="#fff8" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
-  layout.rows.map(row => {
+ const trails = layout.scenes.map(panel => {
+  const nodes = panel.rows.filter(row => row.type !== 'banner')
+  let road = ''
+  nodes.forEach((row, index) => {
+   const x = spot(row.side)
+   const y = row.y + 32
+   if(!index) road = 'M' + x + ' ' + y
+   else {
+    const prev = nodes[index - 1]
+    const mid = (prev.y + 32 + y) / 2
+    road += ' C ' + spot(prev.side) + ' ' + mid + ', ' + x + ' ' + mid + ', ' + x + ' ' + y
+   }
+  })
+  return '<div class="world-trail" style="height:' + panel.height + 'px;--art:' + art[panel.scene.id] + '"><svg viewBox="0 0 100 ' + panel.height + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + road + '" transform="translate(0,4)" fill="none" stroke="#c4a574cc" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#fffaf0ee" stroke-width="12" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="' + road + '" fill="none" stroke="#f0d7a2" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
+  panel.rows.map(row => {
    if(row.type === 'banner'){
     const all = row.scene.lessons.flatMap(lesson => worldIds(lesson.index))
     const seen = all.filter(id => pack.met.includes(id)).length
@@ -307,7 +308,10 @@ function worldRenderHome(){
    const icon = row.type === 'chest' ? '🎁' : row.type === 'trophy' ? '🏆' : done ? '★' : open ? (worldOrder.findIndex(lesson => lesson.index === row.lesson.index) + 1) : '🔒'
    const key = row.type + ':' + row.scene.id + (row.lesson ? ':' + row.lesson.index : '')
    return '<div class="world-node ' + row.side + '" style="top:' + row.y + 'px"><button type="button" class="world-orb ' + cls + '" data-world="' + key + '" aria-label="' + (row.type === 'trophy' ? 'จบ' + row.scene.name : label) + '">' + (now ? '<span class="world-frog">🐸</span>' : '') + icon + '</button><small>' + (row.type === 'trophy' ? 'จบ' + row.scene.name : label) + '</small></div>'
-  }).join('') + '</div>' +
+  }).join('') + '</div>'
+ }).join('')
+ page.innerHTML = '<section class="world-card"><p class="world-kicker">เดินในคลัง ' + library.toLocaleString() + ' คำ</p><b>เจอแล้ว ' + met + ' คำบนทาง A1</b><div class="world-meter"><span style="width:' + Math.max(4, Math.round(met / library * 100)) + '%"></span></div><p class="world-note">ทางนี้คือโลก A1 จากคลังจริง สามฉากไม่ได้ทำให้คลัง 5,000 คำจบ</p></section>' +
+  trails +
   '<section class="world-card" id="worldReading"></section>' +
   '<section class="world-card"><p class="world-kicker">โลกถัดไป</p><div class="world-pins">' + worldGates.map(([level, name, gate]) => '<button type="button" class="world-pin" data-gate="' + level + '">' + level + ' ' + name + ' · ' + gate + '</button>').join('') + '</div><p class="world-note">ข้อความสั้นจากคำที่เคยเรียนโผล่ในฉากก่อน บทอ่านยาวเก็บบริบูรณ์ที่ C2</p></section>' +
   (worldInRound() ? '<button type="button" class="world-go" id="worldResume">กลับไปคำเดิม</button>' : '') +
