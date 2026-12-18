@@ -113,3 +113,22 @@ body:is([data-scene=food],[data-scene=home],[data-scene=travel]) #trailPath{
 .quest-banner img{height:74px;object-fit:cover;border-radius:50%;border:3px solid #fff}
 body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) :is(.quest-banner,#game)::before{background-image:url("./meadow.png");background-size:cover;background-position:center}
 body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) .quest-banner,body:not([data-scene=food]):not([data-scene=home]):not([data-scene=travel]) #lab.scene-game::before{background-image:url("./meadow.png");background-size:cover;background-position:center}
+.breakfast-home{min-height:190px;border-radius:22px;padding:65px 16px 14px;background:linear-gradient(0deg,#211627de,transparent),url("./media/food/bread.jpg") center 52%/cover;color:#fff}
+.breakfast-home h1,.breakfast-home p{margin:0;color:#fff}
+.breakfast-home h1{font-size:clamp(26px,6vw,42px)}
+#game:has(.breakfast-card)::before{display:none}
+.breakfast-card{padding:14px 0}
+.breakfast-card .lesson-title{margin-top:0}
+.breakfast-card .word-photo{width:min(60%,170px);margin:10px auto}
+.breakfast-word{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.breakfast-word h1{margin:0}
+.breakfast-meaning{font-size:1.35rem}
+.breakfast-example{background:#fff0df;padding:10px;border-radius:15px}
+.breakfast-example span,.breakfast-review details{display:block;margin-top:4px}
+.breakfast-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.breakfast-options button{padding:5px}
+.breakfast-options .word-photo{width:100%;margin:0}
+.breakfast-options .wrong-choice{background:#ffe1df;border-color:#bb3636;box-shadow:0 4px #bf5959}
+.breakfast-options .right-choice{background:#cef0dc;border-color:#197043;opacity:1}
+.breakfast-feedback{min-height:3em}
+.breakfast-result footer{flex-wrap:wrap}

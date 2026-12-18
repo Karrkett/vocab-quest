@@ -12,7 +12,7 @@ const wordPictures = {
  bag:'👜', book:'📕', door:'🚪', phone:'📱', cat:'🐈', dog:'🐕',
  sun:'☀️', moon:'🌙', fish:'🐟', bird:'🐦', car:'🚗', bus:'🚌'
 }
-const illustratedWords = new Set(['apple','bread','cheese','egg','pear'])
+const illustratedWords = new Set(['apple','bread','cheese','egg','pear','water','rice','milk'])
 const recordedWords = new Set([...illustratedWords,'eat'])
 let lessonAudio
 function stopLessonAudio(){
@@ -59,8 +59,9 @@ function showHomePage(view='home'){
  const banner=(title)=>'<div class="quest-banner"><img src="./meadow.png" alt=""><h1>'+title+'</h1></div>'
  if(view==='home'){
   const card=state.card||0
-  page.innerHTML=banner('Vocab Quest')+homeLevels()+
-   '<button class="quest-resume" onclick="learn(state.card||0)"><strong>'+ (Object.keys(state.positions).length>1||state.xp||unit||card?'เรียนต่อ':'เริ่มเรียน')+'</strong><span>บทที่ '+(unit+1)+' · '+lessonName(unit)+'</span><small>คำที่ '+(card+1)+ ' / 5 · '+exam.value+'</small></button>'+
+  const featured=isBreakfastLesson()
+  page.innerHTML=(featured?'<div class="breakfast-home"><span>บทที่ 1 · '+exam.value+'</span><h1>มื้อเช้าที่คาเฟ่</h1><p>ฝึกฟังและเลือกอาหารหรือเครื่องดื่ม 5 คำ</p></div>':banner('Vocab Quest'))+
+   '<button class="quest-resume" onclick="learn(state.card||0)"><strong>'+ (Object.keys(state.positions).length>1||state.xp||unit||card?'เรียนต่อ':'เริ่มเรียน')+'</strong><span>บทที่ '+(unit+1)+' · '+lessonName(unit)+'</span><small>คำที่ '+(card+1)+ ' / 5 · '+exam.value+'</small></button>'+homeLevels()+
    '<button class="plain quest-link" onclick="trailBack(false)">ดูบทเรียนทั้งหมด ›</button>'+
    '<div class="quest-tiles">'+tile('game','เกมฝึกศัพท์',"showHomePage('games')")+tile('book','ฝึกข้อสอบ',"showHomePage('exams')")+'</div>'
  }else if(view==='games'){
