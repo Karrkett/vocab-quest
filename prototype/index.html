@@ -8,127 +8,62 @@
 @font-face{font-family:Mitr;src:url("../Mitr-Regular.ttf") format("truetype");font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{
-  font-family:Mitr,sans-serif;color:#16324a;
-  background:#7ec8ea url("../meadow.png") center 40%/cover no-repeat fixed
-}
-button,input{font:inherit}
-button{cursor:pointer}
+body{font-family:Mitr,sans-serif;color:#16324a;background:#7ec8ea url("../meadow.png") center 40%/cover no-repeat fixed}
+button{font:inherit;cursor:pointer}
 .app{width:min(420px,100%);margin:0 auto;min-height:100vh;padding:12px 16px 108px}
 header{display:flex;align-items:center;gap:8px;height:52px}
 header img{width:36px;height:36px;border-radius:50%}
-header strong{font-size:18px;letter-spacing:-.03em}
+header strong{font-size:18px}
 header .spacer{flex:1}
-.xp,.book{
-  border:0;border-radius:999px;background:#ffe56a;color:#6a4510;
-  box-shadow:0 3px 0 #e2b63a;padding:6px 12px;font-weight:800
-}
+.xp,.book{border:0;border-radius:999px;background:#ffe56a;color:#6a4510;box-shadow:0 3px 0 #e2b63a;padding:6px 12px;font-weight:800}
 .book{background:#fff;color:#16324a;box-shadow:0 3px 0 #e5e5e5}
 .model{margin:0 0 10px;color:#fff;font-weight:800;text-shadow:0 1px 0 #16324a55}
-.card{
-  background:#fffdf8;border-radius:24px;padding:16px;
-  box-shadow:0 8px 0 #e7f3ea;margin:0 0 12px
-}
-.banner{
-  min-height:132px;border-radius:24px;border:3px solid #fff;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;margin:0 0 12px;
-  background:
-    linear-gradient(180deg,#0000 20%,#16324acc 100%),
-    url("../art/lesson-scenes.webp") 0% center/300% auto no-repeat;
-  color:#fff
-}
+.card{background:#fffdf8;border-radius:24px;padding:16px;box-shadow:0 8px 0 #e7f3ea;margin:0 0 12px}
+.banner{min-height:128px;border-radius:24px;border:3px solid #fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;margin:0 0 12px;color:#fff;background:linear-gradient(180deg,#0000 20%,#16324acc),url("../art/lesson-scenes.webp") 0% center/300% auto no-repeat}
 .banner span{align-self:flex-start;background:#fff5d9;color:#66421b;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
-.banner h1{margin:6px 0 0;font-size:28px;line-height:1.15}
+.banner h1{margin:6px 0 0;font-size:28px}
 .banner p{margin:4px 0 0;font-weight:700}
-.lip{
-  width:100%;border-radius:18px;border:0;min-height:56px;font-weight:800;color:#fff;
-  box-shadow:0 4px 0 #c56a12;background:#f08c22
-}
-.lip:active{transform:translateY(4px);box-shadow:none}
-.lip.green{background:#1b7a4e;box-shadow:0 4px 0 #0e5534}
-.play{
-  position:relative;text-align:left;padding:12px 16px 12px 68px;min-height:76px
-}
-.play:before{
-  content:"▶";position:absolute;left:14px;top:50%;transform:translateY(-50%);
-  width:40px;height:40px;border-radius:50%;background:#ffe08a;color:#6a3a08;
-  display:grid;place-items:center
-}
-.play small,.play b{display:block}
-.play small{font-weight:700}
-.progress{height:10px;border-radius:999px;background:#e7f6ee;overflow:hidden;margin:8px 0 0}
-.progress span{display:block;height:100%;width:18%;background:#1b7a4e}
 .kicker{margin:0 0 8px;color:#0f6a58;font-weight:800}
-.lesson{text-align:center}
-.scene{
-  height:84px;margin:-16px -16px 12px;border-radius:24px 24px 14px 14px;
-  background:url("../art/lesson-scenes.webp") 18% center/300% auto no-repeat
-}
-.photo{
-  width:108px;height:108px;margin:0 auto;border-radius:18px;border:3px solid #fff;
-  box-shadow:0 6px 0 #f0dba9;background:#fff8e8;display:grid;place-items:center;font-size:54px
-}
-.lesson h1{margin:8px 0 0;font-size:44px;letter-spacing:-.04em}
-.sound{margin:4px 0 8px;color:#4d6b78}
-.listen,.ghost{
-  border-radius:16px;border:2px solid #e5e5e5;background:#fff;color:#4b4b4b;
-  box-shadow:0 4px 0 #e5e5e5;min-height:44px;font-weight:800;padding:8px 14px
-}
-.listen:active,.ghost:active{transform:translateY(4px);box-shadow:none}
-.meaning{margin:8px 0;font-size:22px}
-.example{background:#fff2d8;border-radius:16px;padding:14px;line-height:1.55}
-.example b{font-size:18px}
+.note{color:#4d6b78;font-weight:700;line-height:1.45}
+.lip{width:100%;border:0;border-radius:18px;min-height:56px;font-weight:800;color:#fff;background:#f08c22;box-shadow:0 4px 0 #c56a12}
+.lip:active{transform:translateY(4px);box-shadow:none}
+.lip:disabled{background:#e5e5e5;color:#afafaf;box-shadow:none}
+.play{position:relative;text-align:left;padding:12px 16px 12px 68px;min-height:76px}
+.play:before{content:"▶";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#ffe08a;color:#6a3a08;display:grid;place-items:center}
+.play small,.play b{display:block}
+.lengths,.modes{display:flex;gap:8px}
+.lengths button,.modes button{flex:1;min-height:58px;border-radius:16px;border:2px solid #e5e5e5;background:#fff;box-shadow:0 4px 0 #e5e5e5;font-weight:800;color:#16324a}
+.lengths button[aria-pressed="true"],.modes button[aria-pressed="true"]{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
+.lengths small,.modes small{display:block;font-weight:700}
+.ghost,.listen{border-radius:16px;border:2px solid #e5e5e5;background:#fff;color:#4b4b4b;box-shadow:0 4px 0 #e5e5e5;min-height:44px;font-weight:800;padding:8px 14px}
+.ghost:active,.listen:active{transform:translateY(4px);box-shadow:none}
 .row{display:flex;gap:10px;margin-top:12px}
 .row button{flex:1}
-.ghost:disabled{background:#e5e5e5;color:#afafaf;box-shadow:none}
-.nodes{display:grid;gap:10px}
-.node{
-  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  background:#fff;border:2px solid #e5e5e5;border-radius:16px;box-shadow:0 4px 0 #e5e5e5;
-  min-height:64px;padding:8px 12px;font-weight:800;color:#16324a
-}
-.node i{
-  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e7f6ee;color:#0f6a58
-}
-.node.now{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
-.node.now i{background:#fff;color:#1b7a4e}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tiles button{
-  min-height:92px;border-radius:18px;border:2px solid #e5e5e5;background:#fff;color:#16324a;
-  box-shadow:0 4px 0 #e5e5e5;font-weight:800
-}
-.tiles button:active{transform:translateY(4px);box-shadow:none}
-.order p{margin:0 0 8px;font-weight:800}
-.bank,.picked{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
-.picked{border-bottom:2px solid #d7eadf;margin-bottom:10px}
-.chip{
-  border-radius:14px;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;
-  min-height:40px;padding:6px 10px;font-weight:800
-}
+.photo{width:108px;height:108px;margin:0 auto;border-radius:18px;background:#fff8e8;border:3px solid #fff;box-shadow:0 6px 0 #f0dba9;display:grid;place-items:center;font-size:54px}
+.lesson{text-align:center}
+.lesson h1{margin:8px 0 0;font-size:44px}
+.sound{color:#4d6b78}
 .ok{color:#1b7a4e;font-weight:800;min-height:1.4em}
-.steps{display:flex;gap:6px;margin:0 0 12px}
-.steps i{flex:1;height:8px;border-radius:999px;background:#e7f6ee}
-.steps i.on{background:#f08c22}
-.steps i.done{background:#1b7a4e}
-.bubble{background:#fff;border:2px solid #e5e5e5;border-radius:16px;padding:12px;margin:8px 0;text-align:left;font-weight:800}
-.bubble.me{background:#e7f8ef;border-color:#b7e4c7}
+.bubble{background:#fff;border:2px solid #e5e5e5;border-radius:16px;padding:12px;margin:8px 0;text-align:left}
 .choice{width:100%;margin-top:8px}
 .choice.right{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
-.sticker{display:inline-block;background:#ffe56a;color:#6a4510;border-radius:999px;padding:4px 10px;font-weight:800;margin-bottom:8px}
-.lock{opacity:.72}
-.note{color:#4d6b78;font-weight:700;line-height:1.45}
-.lengths{display:flex;gap:8px}
-.lengths button{
-  flex:1;min-height:64px;border-radius:16px;border:2px solid #e5e5e5;background:#fff;
-  box-shadow:0 4px 0 #e5e5e5;font-weight:800;color:#16324a
-}
-.lengths button[aria-pressed="true"]{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
-.lengths small{display:block;font-weight:700}
-nav{
-  position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
-  width:min(400px,calc(100% - 16px));display:grid;grid-template-columns:repeat(4,1fr);
-  gap:4px;padding:6px;background:#fff;border-radius:22px;box-shadow:0 8px 24px #145a4a33
-}
+.bank,.picked{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px}
+.chip{border-radius:14px;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;min-height:40px;padding:6px 10px;font-weight:800}
+.meter{height:12px;border-radius:999px;background:#e7f6ee;overflow:hidden}
+.meter span{display:block;height:100%;background:#1b7a4e}
+.path{position:relative;height:330px;margin-top:8px}
+.path svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:168px;border:0;border-radius:18px;background:#fffdf8;box-shadow:0 6px 0 #e7f3ea;padding:10px;text-align:left;font-weight:800}
+.stop small{display:block;color:#4d6b78;font-weight:700}
+.stop.here{background:#1b7a4e;color:#fff;box-shadow:0 6px 0 #0e5534}
+.stop.here small{color:#e7f8ef}
+.stop:nth-of-type(1){left:8px;top:8px}
+.stop:nth-of-type(2){right:8px;top:118px}
+.stop:nth-of-type(3){left:8px;top:228px}
+.pins{display:flex;gap:6px;flex-wrap:wrap}
+.pin{border-radius:999px;border:2px solid #e5e5e5;background:#fff;padding:6px 10px;font-weight:800;color:#4d6b78}
+.reading{background:#fff2d8;border-radius:16px;padding:12px;line-height:1.5}
+nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:min(400px,calc(100% - 16px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;background:#fff;border-radius:22px;box-shadow:0 8px 24px #145a4a33}
 nav button{border:0;background:transparent;border-radius:14px;min-height:48px;font-weight:800;color:#8aa}
 nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
 [hidden]{display:none!important}
@@ -136,83 +71,20 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
 </head>
 <body>
 <div class="app">
-  <p class="model">แบบจำลอง · ยังไม่ใช่แอปจริง</p>
+  <p class="model">แบบจำลอง · โลก A1 เล่นแล้วจำความคืบหน้าในเครื่องนี้</p>
   <header>
     <img src="../icon.png" alt="">
     <strong>Vocab Quest</strong>
     <span class="spacer"></span>
-    <span class="xp">0 XP</span>
-    <button class="book" type="button">คลังศัพท์</button>
+    <span class="xp" id="xp">0 XP</span>
+    <button class="book" id="library" type="button">คลังศัพท์</button>
   </header>
-
-  <section id="home">
-    <div class="banner">
-      <span>โลก A1 · รอบนี้ยาวได้</span>
-      <h1>สัตว์เลี้ยง</h1>
-      <p id="bannerCount">คำที่ 1 / 10 · ไม่ต้องจำทั้งคลังวันนี้</p>
-    </div>
-    <div class="card">
-      <p class="kicker">รอบนี้เล่นกี่คำ</p>
-      <div class="lengths" id="lengths">
-        <button type="button" data-size="10" aria-pressed="true">10<small>พอดี</small></button>
-        <button type="button" data-size="20">20<small>ยาว</small></button>
-        <button type="button" data-size="30">30<small>ทั้งด่าน</small></button>
-      </div>
-      <p class="note">ห้าคำคือรอบสั้น วันไหนว่างกดยี่สิบหรือสามสิบได้ หยุดกลางรอบแล้วกลับมาต่อได้</p>
-    </div>
-    <button class="lip play" id="resume" type="button"><b>เล่นรอบนี้</b><small id="resumeSize">10 คำ · ฟัง พูด คุย สะกด เขียน</small></button>
-    <div class="card">
-      <p class="kicker">กบยังงงอยู่ 2 คำ</p>
-      <b>cat · bird</b>
-      <p class="note">คำที่พลาดจะกลับมาพรุ่งนี้ เป็นเกมสั้น ไม่ใช่การบ้าน</p>
-    </div>
-  </section>
-
-  <section id="lesson" class="card lesson" hidden>
-    <p class="kicker" id="stepLabel">1 · ฟัง</p>
-    <div class="steps" id="steps"></div>
-    <div id="beat"></div>
-    <button class="lip" id="stepNext" type="button">ต่อไป</button>
-  </section>
-
-  <section id="map" hidden>
-    <div class="card">
-      <p class="kicker">คลัง 5,000 คำ เดินทีละโลก</p>
-      <p class="note">พื้นฐาน 1,000 · TOEIC 2,000 · IELTS 2,000 โลก A1–C2 ในเกมตอนนี้มีอย่างละ 30 คำ หนึ่งรอบเลือกได้ 10, 20 หรือ 30 คำ แล้วยังหมุนฟัง พูด คุย สะกด เขียนทุกคำ</p>
-      <div class="nodes" id="nodes"></div>
-    </div>
-    <div class="card">
-      <p class="kicker">อ่านไว้ทีหลัง</p>
-      <p class="note">นิทานของโลกนี้เปิดเมื่อเล่นครบคำในด่านแล้ว จะได้อ่านแต่คำที่เคยเจอ ไม่เริ่มจากบทอ่านยาว</p>
-    </div>
-  </section>
-
-  <section id="practice" hidden>
-    <div class="card">
-      <p class="kicker">ฝึกหลังเรียน</p>
-      <div class="tiles" id="practiceTiles"></div>
-    </div>
-  </section>
-
-  <section id="order" class="card order" hidden>
-    <p class="kicker">เรียงประโยค</p>
-    <p id="prompt"></p>
-    <div class="picked" id="picked" aria-label="ประโยคที่เรียง"></div>
-    <div class="bank" id="bank"></div>
-    <p class="ok" id="orderStatus"></p>
-    <div class="row">
-      <button class="ghost" id="check" type="button">ตรวจคำตอบ</button>
-      <button class="lip" id="orderNext" type="button" hidden>ถัดไป →</button>
-    </div>
-  </section>
-
-  <section id="exam" hidden>
-    <div class="card">
-      <p class="kicker">ข้อสอบคือบอส ไม่ใช่หลักสูตรใหม่</p>
-      <p class="note">ใช้คำที่เล่นมาแล้ว ถามแบบข้อสอบ พลาดแล้วคำนั้นกลับไปหากบ ไม่โชว์คะแนนให้ตกใจ</p>
-      <div class="tiles" id="exams"></div>
-    </div>
-  </section>
+  <section id="home"></section>
+  <section id="lesson" class="card lesson" hidden></section>
+  <section id="map" hidden></section>
+  <section id="practice" hidden></section>
+  <section id="order" class="card" hidden></section>
+  <section id="exam" hidden></section>
 </div>
 <nav>
   <button type="button" data-tab="home" aria-current="page">บ้าน</button>
@@ -221,252 +93,325 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
   <button type="button" data-tab="exam">สอบ</button>
 </nav>
 <script>
+const LIBRARY = 5000
+const scenes = [
+  {id:"home", name:"บ้าน", x:70, y:70},
+  {id:"shop", name:"ร้านค้า", x:250, y:210},
+  {id:"work", name:"ที่ทำงาน", x:90, y:350}
+]
 const words = [
-  {en:"cat", th:"แมว", ipa:"/kæt/", sentence:"This is a cat.", gloss:"นี่คือแมว", photo:"🐈"},
-  {en:"dog", th:"สุนัข", ipa:"/dɔg/", sentence:"This is a dog.", gloss:"นี่คือสุนัข", photo:"🐕"},
-  {en:"bird", th:"นก", ipa:"/bɝd/", sentence:"This is a bird.", gloss:"นี่คือนก", photo:"🐦"},
-  {en:"fish", th:"ปลา", ipa:"/fɪʃ/", sentence:"This is a fish.", gloss:"นี่คือปลา", photo:"🐟"},
-  {en:"horse", th:"ม้า", ipa:"/hɔrs/", sentence:"This is a horse.", gloss:"นี่คือม้า", photo:"🐴"},
-  {en:"book", th:"หนังสือ", ipa:"/bʊk/", sentence:"This is a book.", gloss:"นี่คือหนังสือ", photo:"📕"},
-  {en:"pen", th:"ปากกา", ipa:"/pen/", sentence:"This is a pen.", gloss:"นี่คือปากกา", photo:"🖊️"},
-  {en:"bag", th:"กระเป๋า", ipa:"/bæg/", sentence:"This is a bag.", gloss:"นี่คือกระเป๋า", photo:"👜"},
-  {en:"water", th:"น้ำ", ipa:"/wɔtər/", sentence:"I drink water.", gloss:"ฉันดื่มน้ำ", photo:"💧"},
-  {en:"milk", th:"นม", ipa:"/mɪlk/", sentence:"I like milk.", gloss:"ฉันชอบนม", photo:"🥛"}
+  ["mother","แม่","บ้าน","This is my mother."],
+  ["father","พ่อ","บ้าน","This is my father."],
+  ["baby","ทารก","บ้าน","The baby is small."],
+  ["cat","แมว","บ้าน","I like my cat."],
+  ["dog","สุนัข","บ้าน","I have a dog."],
+  ["chair","เก้าอี้","บ้าน","This is a chair."],
+  ["water","น้ำ","ร้านค้า","I drink water."],
+  ["milk","นม","ร้านค้า","I like milk."],
+  ["rice","ข้าว","ร้านค้า","I eat rice."],
+  ["egg","ไข่","ร้านค้า","I want an egg."],
+  ["bread","ขนมปัง","ร้านค้า","I buy bread."],
+  ["fish","ปลา","ร้านค้า","I like fish."],
+  ["buy","ซื้อ","ร้านค้า","I buy milk."],
+  ["book","หนังสือ","ที่ทำงาน","This is my book."],
+  ["pen","ปากกา","ที่ทำงาน","I want a pen."],
+  ["desk","โต๊ะ","ที่ทำงาน","The book is on the desk."],
+  ["morning","เช้า","ที่ทำงาน","Good morning."],
+  ["day","วัน","ที่ทำงาน","Have a good day."],
+  ["week","สัปดาห์","ที่ทำงาน","See you next week."],
+  ["sister","พี่สาวหรือน้องสาว","บ้าน","This is my sister."],
+  ["brother","พี่ชายหรือน้องชาย","บ้าน","This is my brother."],
+  ["like","ชอบ","ร้านค้า","I like rice."],
+  ["want","อยาก","ร้านค้า","I want bread."],
+  ["bag","กระเป๋า","ร้านค้า","This is my bag."],
+  ["bird","นก","ร้านค้า","I like birds."],
+  ["eat","กิน","ที่ทำงาน","I eat at my desk."],
+  ["drink","ดื่ม","ที่ทำงาน","I drink water."],
+  ["night","คืน","ที่ทำงาน","Good night."],
+  ["year","ปี","ที่ทำงาน","Happy new year."],
+  ["horse","ม้า","บ้าน","I like horses."]
+].map(([en,th,scene,sentence]) => ({id:en, en, th, scene:{บ้าน:"home",ร้านค้า:"shop",ที่ทำงาน:"work"}[scene], sentence, photo:{mother:"👩",father:"👨",baby:"👶",cat:"🐈",dog:"🐕",chair:"🪑",water:"💧",milk:"🥛",rice:"🍚",egg:"🥚",bread:"🍞",fish:"🐟",buy:"🛍️",book:"📕",pen:"🖊️",desk:"🪵",morning:"🌅",day:"☀️",week:"📅",sister:"👧",brother:"👦",like:"💛",want:"✨",bag:"👜",bird:"🐦",eat:"🍽️",drink:"🥤",night:"🌙",year:"🎆",horse:"🐴"}[en]}))
+const later = [
+  ["A2","รอบเมือง","ยังไม่เปิด"],
+  ["B1","ที่ทำงานใหญ่","ปลดล็อก TOEIC และ KMITL-TEP"],
+  ["B2","อธิบายเหตุผล","ปลดล็อก IELTS"],
+  ["C1","ข่าวและความคิด","ปลดล็อก TOEFL"],
+  ["C2","บทอ่านยาว","บทอ่านยาวอยู่ที่นี่"]
 ]
-const worlds = [
-  ["A1","ชีวิตประจำวัน","เปิดอยู่ · 30 คำในเกม","หนึ่งรอบเลือก 10–30 คำ", false],
-  ["A2","รอบตัว","ล็อก","เปิดเมื่อผ่าน A1", true],
-  ["B1","งานและความคิด","ล็อก","ผ่านแล้วเปิดบอส TOEIC กับ KMITL-TEP", true],
-  ["B2","อธิบายเหตุผล","ล็อก","ผ่านแล้วเปิดบอส IELTS", true],
-  ["C1","ข่าวและความคิด","ล็อก","คำวิชาการจากคลัง IELTS", true],
-  ["C2","อ่านงานยาก","ล็อก","เรื่องอ่านยาวเปิดที่โลกนี้", true]
-]
-const exams = [
-  ["TOEIC","เปิดที่โลก B1","ใช้คำทำงานที่เล่นแล้ว"],
-  ["KMITL-TEP","เปิดที่โลก B1","ถามสั้นแบบข้อสอบ"],
-  ["IELTS","เปิดที่โลก B2","ใช้คำอธิบายเหตุผล"],
-  ["TOEFL","เปิดที่โลก C1","ฟังบรรยายจากคำที่รู้จัก"]
-]
-const drills = ["จับคู่","เรียงประโยค","ฝึกสะกดคำ","ทบทวนคำที่พลาด","ฟังแล้วเลือก","Crossword"]
-const beats = ["ฟัง","พูด","คุย","สะกด","เขียน"]
 const sentences = [
   ["รถไฟออกตอนเก้าโมง", ["The","train","leaves","at","nine."]],
   ["ฉันดื่มน้ำทุกวัน", ["I","drink","water","every","day."]]
 ]
-let roundSize = 10
-let card = 0
-let step = 0
-let spoke = false
-let talked = false
-let spelled = false
-let wrote = false
-let sentence = 0
-const screens = ["home","lesson","map","practice","order","exam"]
+const saveKey = "vq-model-a1"
+let audio
+let correctSounds = 0
+let state = load()
+let orderIndex = 0
+
+function load(){
+  try { return JSON.parse(localStorage.getItem(saveKey)) || fresh() }
+  catch { return fresh() }
+}
+function fresh(){
+  return {roundSize:10, full:false, reviewing:false, steps:null, index:0, met:[], missed:[], xp:0}
+}
+function save(){ localStorage.setItem(saveKey, JSON.stringify(state)) }
+function persist(){ save(); render() }
+function sceneOf(id){ return scenes.find(scene => scene.id === id) }
+function wordBy(id){ return words.find(word => word.id === id) }
+function metWords(sceneId){ return state.met.map(wordBy).filter(word => word && (!sceneId || word.scene === sceneId)) }
+function inRound(){ return state.steps && state.index < state.steps.length }
+function buildSteps(queue, full){
+  const missed = new Set(state.missed)
+  const steps = []
+  queue.forEach((word, index) => {
+    steps.push({kind:"listen", ids:[word.id]})
+    steps.push({kind:"use", ids:[word.id]})
+    if(full){
+      steps.push({kind:"speak", ids:[word.id]})
+      steps.push({kind:"write", ids:[word.id]})
+    }else if(missed.has(word.id) || index % 4 === 3){
+      steps.push({kind:"spell", ids:[word.id]})
+    }
+    if((index + 1) % 3 === 0) steps.push({kind:"talk", ids:queue.slice(index - 2, index + 1).map(item => item.id)})
+  })
+  return steps
+}
+function startRound(queue, reviewing){
+  state.reviewing = !!reviewing
+  state.steps = buildSteps(queue, state.full)
+  state.index = 0
+  save()
+  show("lesson")
+}
+function playCorrect(){
+  correctSounds += 1
+  window.__correctSounds = correctSounds
+  const Ctx = window.AudioContext || window.webkitAudioContext
+  if(!Ctx) return
+  audio = audio || new Ctx()
+  const now = audio.currentTime
+  ;[523.25, 659.25, 783.99].forEach((freq, index) => {
+    const osc = audio.createOscillator()
+    const gain = audio.createGain()
+    osc.type = "sine"
+    osc.frequency.value = freq
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02 + index * 0.07)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22 + index * 0.07)
+    osc.connect(gain); gain.connect(audio.destination)
+    osc.start(now + index * 0.07)
+    osc.stop(now + 0.26 + index * 0.07)
+  })
+}
+function miss(id){
+  if(!state.missed.includes(id)) state.missed.push(id)
+}
+function meet(id, clearMiss){
+  if(!state.met.includes(id)) state.met.push(id)
+  if(clearMiss && state.reviewing) state.missed = state.missed.filter(item => item !== id)
+  state.xp += 1
+}
 function show(id){
-  for(const name of screens) document.getElementById(name).hidden = name !== id
-  const tab = id === "lesson" ? "home" : id === "order" ? "practice" : id
+  for(const name of ["home","lesson","map","practice","order","exam"]) document.getElementById(name).hidden = name !== id
+  const tab = id === "lesson" || id === "order" ? (id === "order" ? "practice" : "home") : id
   for(const button of document.querySelectorAll("nav button")){
     if(button.dataset.tab === tab) button.setAttribute("aria-current","page")
     else button.removeAttribute("aria-current")
   }
+  if(id === "lesson") renderLesson()
+  else render()
   window.scrollTo(0,0)
 }
-function renderWord(){
-  const word = words[card]
-  spoke = talked = spelled = wrote = false
-  step = 0
-  document.getElementById("steps").innerHTML = beats.map((_, index) => `<i class="${index === 0 ? "on" : ""}"></i>`).join("")
-  paintBeat()
+function render(){
+  document.getElementById("xp").textContent = state.xp + " XP"
+  renderHome(); renderMap(); renderPractice(); renderExam()
+  if(!document.getElementById("lesson").hidden) renderLesson()
 }
-function paintBeat(){
-  const word = words[card]
-  const label = document.getElementById("stepLabel")
-  const beat = document.getElementById("beat")
-  const next = document.getElementById("stepNext")
-  document.getElementById("steps").querySelectorAll("i").forEach((bar, index) => {
-    bar.className = index < step ? "done" : index === step ? "on" : ""
-  })
-  label.textContent = "คำที่ " + (card + 1) + " / " + roundSize + " · " + beats[step]
-  next.disabled = false
-  if(step === 0){
-    beat.innerHTML = `<div class="photo">${word.photo}</div><h1>${word.en}</h1><p class="sound">เสียงอ่าน ${word.ipa} · ${word.th}</p><button class="listen" type="button">ฟังกบพูด</button>`
-    next.textContent = "ต่อไป"
-  }else if(step === 1){
-    beat.innerHTML = `<h1>${word.en}</h1><p class="note">พูดตามกบได้เลย ไม่มีคะแนน แค่ให้ปากได้ขยับ</p><button class="lip" id="speak" type="button">พูดตาม</button><p class="ok" id="heard"></p>`
-    next.disabled = !spoke
-    next.textContent = "ต่อไป"
-    document.getElementById("speak").onclick = () => {
-      spoke = true
-      document.getElementById("heard").textContent = "กบได้ยินแล้ว เก่งมาก"
-      next.disabled = false
+function renderHome(){
+  const current = inRound() ? state.steps[state.index] : null
+  const word = current ? wordBy(current.ids[0]) : null
+  const review = state.missed.map(wordBy).filter(Boolean)
+  document.getElementById("home").innerHTML = `
+    <div class="banner"><span>โลก A1 · ${sceneOf(word?.scene || "home").name}</span><h1>${word ? word.th : "เริ่มทางเดิน"}</h1><p>${inRound() ? "ค้างที่คำที่ " + (state.index + 1) + " / " + state.steps.length + " กิจกรรม" : "เลือกความยาวรอบ แล้วทุกคำได้ฟังและได้ใช้"}</p></div>
+    <div class="card"><p class="kicker">รอบนี้เล่นกี่คำ</p><div class="lengths">${[10,20,30].map(size => `<button type="button" data-size="${size}" aria-pressed="${state.roundSize === size}">${size}<small>${size === 10 ? "พอดี" : size === 20 ? "ยาว" : "ทั้งชุดตัวอย่าง"}</small></button>`).join("")}</div>
+    <div class="modes" style="margin-top:8px"><button type="button" data-full="0" aria-pressed="${!state.full}">สลับกิจกรรม<small>ไม่ครบ 5 อย่างทุกคำ</small></button><button type="button" data-full="1" aria-pressed="${state.full}">ฝึกครบทุกทักษะ<small>เลือกเมื่ออยากฝึกแน่น</small></button></div></div>
+    <button class="lip play" id="go" type="button"><b>${inRound() ? "กลับไปคำเดิม" : "เล่นรอบนี้"}</b><small>${state.roundSize} คำ · ${state.full ? "ครบทุกทักษะ" : "ฟัง ใช้ และสลับสะกดกับบทสนทนา"}</small></button>
+    <div class="card"><p class="kicker">กบยังงง ${review.length} คำ</p><b>${review.length ? review.map(item => item.en).join(" · ") : "ยังไม่มี"}</b><p class="note">คำที่พลาดจะชวนทวนใหม่ ไม่ได้แปลว่าสอบตก</p>${review.length ? '<button class="ghost" id="review" type="button" style="width:100%;margin-top:8px">ทวนกับกบ</button>' : ""}</div>`
+  document.getElementById("home").onclick = event => {
+    const size = event.target.closest("[data-size]")
+    const mode = event.target.closest("[data-full]")
+    if(size){ state.roundSize = Number(size.dataset.size); persist() }
+    if(mode){ state.full = mode.dataset.full === "1"; persist() }
+  }
+  document.getElementById("go").onclick = () => {
+    if(inRound()) show("lesson")
+    else startRound(words.slice(0, state.roundSize))
+  }
+  const reviewButton = document.getElementById("review")
+  if(reviewButton) reviewButton.onclick = () => startRound(state.missed.map(wordBy), true)
+}
+function renderLesson(){
+  if(!inRound()){ show("home"); return }
+  const step = state.steps[state.index]
+  const main = wordBy(step.ids[0])
+  const box = document.getElementById("lesson")
+  box.onclick = null
+  box.dataset.done = ""
+  const head = `<p class="kicker">กิจกรรม ${state.index + 1} / ${state.steps.length} · ${sceneOf(main.scene).name}</p>`
+  if(step.kind === "listen"){
+    box.innerHTML = head + `<div class="photo">${main.photo}</div><h1>${main.en}</h1><p class="sound">${main.th}</p><p class="note">${main.sentence}</p><div class="row"><button class="ghost" id="pause" type="button">พักก่อน</button><button class="lip" id="advance" type="button">ใช้คำนี้</button></div>`
+  }else if(step.kind === "use"){
+    const other = words.find(item => item.id !== main.id)
+    const choices = [main, other].sort(() => Math.random() - .5)
+    box.innerHTML = head + `<div class="photo">${main.photo}</div><h1>${main.en}</h1><p class="note">คำนี้แปลว่าอะไร</p>${choices.map(item => `<button class="listen choice" data-pick="${item.id}" type="button">${item.th}</button>`).join("")}<p class="ok" id="useStatus"></p>`
+    box.onclick = event => {
+      const pick = event.target.closest("[data-pick]")
+      if(!pick || box.dataset.done) return
+      if(pick.dataset.pick === main.id){
+        box.dataset.done = "1"
+        pick.classList.add("right")
+        playCorrect(); meet(main.id, true); save()
+        document.getElementById("useStatus").textContent = "กบยิ้มแล้ว"
+        setTimeout(nextStep, 500)
+      }else{
+        miss(main.id); save()
+        document.getElementById("useStatus").textContent = "กบยังงงคำนี้ ลองอีกครั้งได้"
+      }
     }
-  }else if(step === 2){
-    const other = word.en === "fish" ? "bird" : "fish"
-    beat.innerHTML = `<div class="bubble">Do you have a ${word.en}?</div><button class="listen choice" data-say="yes" type="button">Yes, I have a ${word.en}.</button><button class="listen choice" data-say="no" type="button">Yes, I have a ${other}.</button><p class="ok" id="chat"></p>`
-    next.disabled = !talked
-    next.textContent = "ต่อไป"
-    beat.onclick = event => {
-      const choice = event.target.closest("[data-say]")
-      if(!choice) return
-      const good = choice.dataset.say === "yes"
-      document.getElementById("chat").textContent = good ? "กบยิ้มแล้ว ประโยคนี้ใช้ได้" : "กบเอียงหัว ลองอีกประโยค"
-      if(good){ choice.classList.add("right"); talked = true; next.disabled = false }
-    }
-  }else if(step === 3){
-    const letters = word.en.toUpperCase().split("")
-    const tiles = [...letters, "X"].sort()
-    beat.innerHTML = `<p class="note">เรียงตัวอักษรของ ${word.th}</p><div class="picked" id="spellOut"></div><div class="bank" id="spellBank"></div><p class="ok" id="spellStatus"></p>`
-    next.disabled = !spelled
-    next.textContent = "ต่อไป"
+    return
+  }else if(step.kind === "speak"){
+    box.innerHTML = head + `<h1>${main.en}</h1><p class="note">พูดตามได้เลย ไม่มีคะแนน</p><button class="lip" id="speak" type="button">พูดตาม</button><p class="ok" id="heard"></p><div class="row"><button class="ghost" id="pause" type="button">พักก่อน</button><button class="lip" id="advance" type="button" disabled>ต่อไป</button></div>`
+    document.getElementById("speak").onclick = () => { document.getElementById("heard").textContent = "กบได้ยินแล้ว"; document.getElementById("advance").disabled = false; playCorrect() }
+  }else if(step.kind === "spell"){
+    box.innerHTML = head + `<p class="note">เรียงตัวอักษรของ ${main.th} ถ้ายังไม่ชิน กบจะชวนทวนทีหลัง</p><div class="picked" id="spellOut"></div><div class="bank" id="spellBank"></div><p class="ok" id="spellStatus"></p><button class="ghost" id="soft" type="button">ยังไม่ถูก เก็บให้กบทวน</button>`
     const bank = document.getElementById("spellBank")
-    tiles.forEach(letter => {
+    main.en.toUpperCase().split("").concat("X").sort(() => Math.random() - .5).forEach(letter => {
       const button = document.createElement("button")
-      button.className = "chip"
-      button.type = "button"
-      button.textContent = letter
+      button.className = "chip"; button.type = "button"; button.textContent = letter
       button.onclick = () => {
-        if(spelled) return
         button.disabled = true
         const chosen = document.createElement("button")
-        chosen.className = "chip"
-        chosen.type = "button"
-        chosen.textContent = letter
-        chosen.onclick = () => { chosen.remove(); button.disabled = false; document.getElementById("spellStatus").textContent = "" }
+        chosen.className = "chip"; chosen.type = "button"; chosen.textContent = letter
+        chosen.onclick = () => { chosen.remove(); button.disabled = false }
         document.getElementById("spellOut").append(chosen)
         const built = [...document.getElementById("spellOut").children].map(item => item.textContent).join("")
-        if(built === word.en.toUpperCase()){
-          spelled = true
-          document.getElementById("spellStatus").textContent = "ครบแล้ว " + word.en
-          next.disabled = false
-        }
+        if(built === main.en.toUpperCase()){ playCorrect(); meet(main.id, true); save(); document.getElementById("spellStatus").textContent = "ครบแล้ว"; setTimeout(nextStep, 400) }
       }
       bank.append(button)
     })
+    document.getElementById("soft").onclick = () => { miss(main.id); nextStep() }
+    return
+  }else if(step.kind === "talk"){
+    const trio = step.ids.map(wordBy)
+    box.innerHTML = head + `<div class="bubble">I like ${trio[0].en}. Do you want ${trio[1].en}?</div><button class="listen choice" data-say="yes" type="button">Yes, I want ${trio[1].en}.</button><button class="listen choice" data-say="no" type="button">Yes, I want a desk.</button><p class="ok" id="chat"></p>`
+    box.onclick = event => {
+      const choice = event.target.closest("[data-say]")
+      if(!choice || box.dataset.done) return
+      if(choice.dataset.say === "yes"){ box.dataset.done = "1"; choice.classList.add("right"); playCorrect(); trio.forEach(item => meet(item.id, true)); save(); document.getElementById("chat").textContent = "บทสนทนานี้ใช้ได้"; setTimeout(nextStep, 500) }
+      else { trio.forEach(item => miss(item.id)); save(); document.getElementById("chat").textContent = "กบเอียงหัว ลองประโยคแรก" }
+    }
+    return
   }else{
-    const target = word.sentence.replace(/\.$/, "").split(" ")
-    const sticker = target.includes("a") || target.includes("an") ? (target.includes("an") ? "an" : "a") + " + คำนาม" : "ประโยคสั้นคำเดียวพอ"
-    beat.innerHTML = `<span class="sticker">${sticker}</span><p class="note">เรียงเป็นประโยค ไม่ต้องเขียนเองทั้งบรรทัด</p><div class="picked" id="writeOut"></div><div class="bank" id="writeBank"></div><p class="ok" id="writeStatus"></p>`
-    next.disabled = !wrote
-    next.textContent = card + 1 >= Math.min(roundSize, words.length) && roundSize > words.length ? "รอบนี้ยังไปต่อในคลัง" : card + 1 >= Math.min(roundSize, words.length) ? "จบรอบ กลับแผนที่" : "คำถัดไป"
-    const parts = word.sentence.replace(/\.$/, "").split(" ").concat(".")
+    const parts = main.sentence.replace(/\.$/, "").split(" ").concat(".")
+    box.innerHTML = head + `<p class="note">เรียงประโยคของ ${main.th}</p><div class="picked" id="writeOut"></div><div class="bank" id="writeBank"></div><p class="ok" id="writeStatus"></p>`
     const bank = document.getElementById("writeBank")
     parts.slice().sort(() => Math.random() - .5).forEach(part => {
       const button = document.createElement("button")
-      button.className = "chip"
-      button.type = "button"
-      button.textContent = part
+      button.className = "chip"; button.type = "button"; button.textContent = part
       button.onclick = () => {
-        if(wrote) return
         button.disabled = true
         const chosen = document.createElement("button")
-        chosen.className = "chip"
-        chosen.type = "button"
-        chosen.textContent = part
+        chosen.className = "chip"; chosen.type = "button"; chosen.textContent = part
         chosen.onclick = () => { chosen.remove(); button.disabled = false }
         document.getElementById("writeOut").append(chosen)
-        const built = [...document.getElementById("writeOut").children].map(item => item.textContent).join(" ")
-        if(built === word.sentence.replace(/\.$/, "").split(" ").concat(".").join(" ")){
-          wrote = true
-          document.getElementById("writeStatus").textContent = word.sentence + " · " + word.gloss
-          next.disabled = false
+        if([...document.getElementById("writeOut").children].map(item => item.textContent).join(" ") === parts.join(" ")){
+          playCorrect(); meet(main.id, true); save(); document.getElementById("writeStatus").textContent = main.sentence; setTimeout(nextStep, 400)
         }
       }
       bank.append(button)
     })
+    return
+  }
+  const pause = document.getElementById("pause")
+  if(pause) pause.onclick = () => { persist(); show("home") }
+  const advance = document.getElementById("advance")
+  if(advance) advance.onclick = () => { if(step.kind === "listen") meet(main.id); nextStep() }
+}
+function nextStep(){
+  state.index += 1
+  if(!inRound()){ state.steps = null; state.index = 0; state.reviewing = false; save(); show("map"); return }
+  save(); renderLesson()
+}
+function renderMap(){
+  const met = state.met.length
+  const width = Math.max(4, Math.round(met / LIBRARY * 100))
+  document.getElementById("map").innerHTML = `
+    <div class="card"><p class="kicker">เดินในคลัง ${LIBRARY.toLocaleString()} คำ</p><b>เจอแล้ว ${met} คำ</b><div class="meter" style="margin-top:8px"><span style="width:${width}%"></span></div><p class="note">โลก A1 เป็นทางเข้าจากคลังพื้นฐาน 1,000 คำ สามฉากนี้คือชุดที่เล่นได้ในแบบจำลอง โลกไม่ได้จบที่ 30 คำ</p></div>
+    <div class="card"><p class="kicker">โลก A1 · เส้นทางฉาก</p><div class="path"><svg viewBox="0 0 320 330" aria-hidden="true"><path d="M78 42 C 78 100, 230 78, 236 150 S 86 210, 92 262" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M78 42 C 78 100, 230 78, 236 150 S 86 210, 92 262" fill="none" stroke="#1b7a4e" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/></svg>${scenes.map(scene => {
+      const all = words.filter(word => word.scene === scene.id)
+      const seen = metWords(scene.id)
+      const review = state.missed.map(wordBy).filter(word => word && word.scene === scene.id)
+      return `<button class="stop ${seen.length ? "here" : ""}" type="button" data-scene="${scene.id}">${scene.name}<small>มี ${all.length} คำ · เจอ ${seen.length}${review.length ? "<br>ทวน " + review.map(word => word.en).join(", ") : ""}</small></button>`
+    }).join("")}</div></div>
+    <div class="card" id="readingCard"></div>
+    <div class="card"><p class="kicker">โลกถัดไป</p><div class="pins">${later.map(([level, name, gate]) => `<span class="pin">${level} ${name} · ${gate}</span>`).join("")}</div><p class="note">ข้อความสั้นจากคำที่เคยเรียนโผล่ในฉากก่อน บทอ่านยาวเก็บบริบูรณ์ที่ C2</p></div>`
+  const seen = metWords("home")
+  document.getElementById("readingCard").innerHTML = seen.length >= 2
+    ? `<p class="kicker">ข้อความสั้นจากคำที่เจอที่บ้าน</p><div class="reading">${seen.slice(0,3).map(word => word.sentence).join(" ")}<br>${seen.slice(0,3).map(word => word.th).join(" · ")}</div>`
+    : `<p class="kicker">ข้อความสั้น</p><p class="note">เล่นอย่างน้อย 2 คำที่บ้าน แล้วข้อความสั้นจากคำเหล่านั้นจะอยู่ตรงนี้</p>`
+  document.getElementById("map").onclick = event => {
+    const stop = event.target.closest("[data-scene]")
+    if(!stop) return
+    startRound(words.filter(word => word.scene === stop.dataset.scene))
   }
 }
-function renderNodes(){
-  document.getElementById("nodes").innerHTML = worlds.map((world, index) => {
-    const [level, name, state, plan, locked] = world
-    return `<button class="node ${locked ? "lock" : "now"}" type="button" data-world="${index}" ${locked ? "disabled" : ""}><i>${level}</i><span>${name}<br><small>${state} · ${plan}</small></span></button>`
-  }).join("")
-}
 function renderPractice(){
-  document.getElementById("practiceTiles").innerHTML = drills.map(name => `<button type="button" data-drill="${name}">${name}</button>`).join("")
-}
-function renderExams(){
-  document.getElementById("exams").innerHTML = exams.map(([name, when, how]) => `<button class="lock" type="button" disabled>${name}<br><small>${when}<br>${how}</small></button>`).join("")
+  document.getElementById("practice").innerHTML = `<div class="card"><p class="kicker">โหมดฝึก เลือกเอง</p><div class="lengths"><button type="button" data-drill="เรียงประโยค">เรียงประโยค</button><button type="button" data-drill="ฝึกสะกดคำ">ฝึกสะกดคำ</button><button type="button" data-drill="ทบทวน">ทวนคำที่กบยังงง</button></div><p class="note">รอบเรียนสลับกิจกรรมให้ไม่ซ้ำ ใครอยากฝึกครบเลือกโหมดนี้หรือปุ่มฝึกครบทุกทักษะที่บ้าน</p></div>`
+  document.getElementById("practice").onclick = event => {
+    const drill = event.target.closest("[data-drill]")
+    if(!drill) return
+    if(drill.dataset.drill === "ทบทวน"){ if(state.missed.length) startRound(state.missed.map(wordBy), true); return }
+    if(drill.dataset.drill === "เรียงประโยค"){ orderIndex = 0; renderOrder(); show("order") }
+    if(drill.dataset.drill === "ฝึกสะกดคำ"){ state.full = false; startRound(words.slice(0, 4).map(word => ({...word}))); state.steps = words.slice(0,4).map(word => ({kind:"spell", ids:[word.id]})); state.index = 0; persist(); show("lesson") }
+  }
 }
 function renderOrder(){
-  const [thai, parts] = sentences[sentence % sentences.length]
-  document.getElementById("prompt").textContent = thai
-  document.getElementById("picked").replaceChildren()
-  document.getElementById("orderStatus").textContent = ""
-  document.getElementById("orderNext").hidden = true
-  document.getElementById("check").hidden = false
-  document.getElementById("bank").hidden = false
+  const [thai, parts] = sentences[orderIndex % sentences.length]
+  const box = document.getElementById("order")
+  box.innerHTML = `<p class="kicker">เรียงประโยค</p><p>${thai}</p><div class="picked" id="picked"></div><div class="bank" id="bank"></div><p class="ok" id="orderStatus"></p><div class="row"><button class="ghost" id="check" type="button">ตรวจคำตอบ</button><button class="lip" id="orderNext" type="button" hidden>ถัดไป →</button></div>`
   const bank = document.getElementById("bank")
-  bank.replaceChildren()
   parts.slice().sort(() => Math.random() - .5).forEach(part => {
     const button = document.createElement("button")
-    button.className = "chip"
-    button.type = "button"
-    button.textContent = part
+    button.className = "chip"; button.type = "button"; button.textContent = part
     button.onclick = () => {
-      if(document.getElementById("orderNext").hidden === false) return
+      if(!document.getElementById("orderNext").hidden) return
       button.disabled = true
       const chosen = document.createElement("button")
-      chosen.className = "chip"
-      chosen.type = "button"
-      chosen.textContent = part
+      chosen.className = "chip"; chosen.type = "button"; chosen.textContent = part
       chosen.onclick = () => { chosen.remove(); button.disabled = false }
       document.getElementById("picked").append(chosen)
     }
     bank.append(button)
   })
-}
-function setRound(size){
-  roundSize = size
-  document.getElementById("bannerCount").textContent = "คำที่ 1 / " + size + " · ไม่ต้องจำทั้งคลังวันนี้"
-  document.getElementById("resumeSize").textContent = size + " คำ · ฟัง พูด คุย สะกด เขียน"
-  for(const button of document.querySelectorAll("#lengths button")){
-    button.setAttribute("aria-pressed", button.dataset.size === String(size) ? "true" : "false")
+  document.getElementById("check").onclick = () => {
+    const built = [...document.getElementById("picked").children].map(item => item.textContent).join(" ")
+    if(built === parts.join(" ")){
+      playCorrect()
+      document.getElementById("orderStatus").textContent = "ถูกต้อง · " + parts.join(" ")
+      document.getElementById("orderNext").hidden = false
+      document.getElementById("check").hidden = true
+      bank.hidden = true
+    }else document.getElementById("orderStatus").textContent = "กบยังงง แตะคำด้านบนเพื่อเอาออก"
   }
+  document.getElementById("orderNext").onclick = () => { orderIndex += 1; renderOrder() }
 }
-document.getElementById("lengths").onclick = event => {
-  const choice = event.target.closest("[data-size]")
-  if(choice) setRound(Number(choice.dataset.size))
+function renderExam(){
+  document.getElementById("exam").innerHTML = `<div class="card"><p class="kicker">ข้อสอบเป็นบอสท้ายโลก</p><div class="pins"><span class="pin">B1 · TOEIC และ KMITL-TEP</span><span class="pin">B2 · IELTS</span><span class="pin">C1 · TOEFL</span></div><p class="note">ยังไม่เปิดในโลก A1 พอวงจรเริ่ม หยุด ทวน ใช้ได้จริง ค่อยเปิดด่านสอบ</p></div>`
 }
-document.getElementById("resume").onclick = () => { card = 0; renderWord(); show("lesson") }
-document.getElementById("stepNext").onclick = () => {
-  if(step < beats.length - 1){ step += 1; paintBeat(); return }
-  const playable = Math.min(roundSize, words.length)
-  if(card + 1 < playable){ card += 1; renderWord(); return }
-  show("map")
-}
-document.getElementById("nodes").onclick = event => {
-  const world = event.target.closest("[data-world]")
-  if(!world || world.dataset.world !== "0") return
-  card = 0
-  renderWord()
-  show("lesson")
-}
-document.getElementById("practiceTiles").onclick = event => {
-  const drill = event.target.closest("[data-drill]")
-  if(!drill || drill.dataset.drill !== "เรียงประโยค") return
-  sentence = 0
-  renderOrder()
-  show("order")
-}
-document.getElementById("check").onclick = () => {
-  const built = [...document.getElementById("picked").children].map(item => item.textContent).join(" ")
-  const answer = sentences[sentence % sentences.length][1].join(" ")
-  const status = document.getElementById("orderStatus")
-  if(built === answer){
-    status.textContent = "ถูกต้อง · " + answer
-    document.getElementById("orderNext").hidden = false
-    document.getElementById("check").hidden = true
-    document.getElementById("bank").hidden = true
-  }else status.textContent = "ยังไม่ใช่ประโยคนี้ แตะคำด้านบนเพื่อเอาออก"
-}
-document.getElementById("orderNext").onclick = () => { sentence += 1; renderOrder() }
-for(const button of document.querySelectorAll("nav button")){
-  button.onclick = () => show(button.dataset.tab)
-}
-renderNodes()
-renderPractice()
-renderExams()
-renderWord()
+for(const button of document.querySelectorAll("nav button")) button.onclick = () => show(button.dataset.tab)
+document.getElementById("library").onclick = () => show("map")
+render()
 </script>
 </body>
 </html>
