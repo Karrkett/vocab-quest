@@ -106,6 +106,24 @@ header .spacer{flex:1}
   min-height:40px;padding:6px 10px;font-weight:800
 }
 .ok{color:#1b7a4e;font-weight:800;min-height:1.4em}
+.steps{display:flex;gap:6px;margin:0 0 12px}
+.steps i{flex:1;height:8px;border-radius:999px;background:#e7f6ee}
+.steps i.on{background:#f08c22}
+.steps i.done{background:#1b7a4e}
+.bubble{background:#fff;border:2px solid #e5e5e5;border-radius:16px;padding:12px;margin:8px 0;text-align:left;font-weight:800}
+.bubble.me{background:#e7f8ef;border-color:#b7e4c7}
+.choice{width:100%;margin-top:8px}
+.choice.right{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
+.sticker{display:inline-block;background:#ffe56a;color:#6a4510;border-radius:999px;padding:4px 10px;font-weight:800;margin-bottom:8px}
+.lock{opacity:.72}
+.note{color:#4d6b78;font-weight:700;line-height:1.45}
+.lengths{display:flex;gap:8px}
+.lengths button{
+  flex:1;min-height:64px;border-radius:16px;border:2px solid #e5e5e5;background:#fff;
+  box-shadow:0 4px 0 #e5e5e5;font-weight:800;color:#16324a
+}
+.lengths button[aria-pressed="true"]{background:#1b7a4e;color:#fff;border-color:#1b7a4e;box-shadow:0 4px 0 #0e5534}
+.lengths small{display:block;font-weight:700}
 nav{
   position:fixed;left:50%;bottom:10px;transform:translateX(-50%);
   width:min(400px,calc(100% - 16px));display:grid;grid-template-columns:repeat(4,1fr);
@@ -129,42 +147,43 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
 
   <section id="home">
     <div class="banner">
-      <span>บทที่ 4 · พื้นฐาน</span>
+      <span>โลก A1 · รอบนี้ยาวได้</span>
       <h1>สัตว์เลี้ยง</h1>
-      <p>คำที่ 2 / 5 · dog</p>
+      <p id="bannerCount">คำที่ 1 / 10 · ไม่ต้องจำทั้งคลังวันนี้</p>
     </div>
-    <button class="lip play" id="resume" type="button"><b>เรียนต่อ</b><small>บทที่ 4 · สัตว์เลี้ยง</small></button>
     <div class="card">
-      <p class="kicker">เส้นนี้ผ่านแล้ว</p>
-      <b>3 / 30 บท</b>
-      <div class="progress" aria-hidden="true"><span></span></div>
+      <p class="kicker">รอบนี้เล่นกี่คำ</p>
+      <div class="lengths" id="lengths">
+        <button type="button" data-size="10" aria-pressed="true">10<small>พอดี</small></button>
+        <button type="button" data-size="20">20<small>ยาว</small></button>
+        <button type="button" data-size="30">30<small>ทั้งด่าน</small></button>
+      </div>
+      <p class="note">ห้าคำคือรอบสั้น วันไหนว่างกดยี่สิบหรือสามสิบได้ หยุดกลางรอบแล้วกลับมาต่อได้</p>
+    </div>
+    <button class="lip play" id="resume" type="button"><b>เล่นรอบนี้</b><small id="resumeSize">10 คำ · ฟัง พูด คุย สะกด เขียน</small></button>
+    <div class="card">
+      <p class="kicker">กบยังงงอยู่ 2 คำ</p>
+      <b>cat · bird</b>
+      <p class="note">คำที่พลาดจะกลับมาพรุ่งนี้ เป็นเกมสั้น ไม่ใช่การบ้าน</p>
     </div>
   </section>
 
   <section id="lesson" class="card lesson" hidden>
-    <div class="scene"></div>
-    <p class="kicker" id="lessonKicker">บทที่ 4 · สัตว์เลี้ยง</p>
-    <div id="photo" class="photo" aria-hidden="true"></div>
-    <h1 id="word">dog</h1>
-    <p class="sound" id="phonetic">เสียงอ่าน /dɔg/</p>
-    <button class="listen" type="button">ฟังคำอ่าน</button>
-    <p class="meaning" id="meaning">สุนัข <small>(คำนาม)</small></p>
-    <div class="example">
-      <b id="sentence">This is a dog.</b>
-      <div id="gloss">นี่คือสุนัข</div>
-      <button class="listen" type="button" style="margin-top:8px">ฟังประโยค</button>
-    </div>
-    <div class="row">
-      <button class="ghost" id="back" type="button" disabled>← ย้อนกลับ</button>
-      <button class="lip" id="nextWord" type="button">คำถัดไป →</button>
-    </div>
+    <p class="kicker" id="stepLabel">1 · ฟัง</p>
+    <div class="steps" id="steps"></div>
+    <div id="beat"></div>
+    <button class="lip" id="stepNext" type="button">ต่อไป</button>
   </section>
 
   <section id="map" hidden>
     <div class="card">
-      <p class="kicker">หลักสูตรที่เรียนอยู่</p>
-      <h2 style="margin:0 0 12px">พื้นฐาน</h2>
+      <p class="kicker">คลัง 5,000 คำ เดินทีละโลก</p>
+      <p class="note">พื้นฐาน 1,000 · TOEIC 2,000 · IELTS 2,000 โลก A1–C2 ในเกมตอนนี้มีอย่างละ 30 คำ หนึ่งรอบเลือกได้ 10, 20 หรือ 30 คำ แล้วยังหมุนฟัง พูด คุย สะกด เขียนทุกคำ</p>
       <div class="nodes" id="nodes"></div>
+    </div>
+    <div class="card">
+      <p class="kicker">อ่านไว้ทีหลัง</p>
+      <p class="note">นิทานของโลกนี้เปิดเมื่อเล่นครบคำในด่านแล้ว จะได้อ่านแต่คำที่เคยเจอ ไม่เริ่มจากบทอ่านยาว</p>
     </div>
   </section>
 
@@ -189,7 +208,8 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
 
   <section id="exam" hidden>
     <div class="card">
-      <p class="kicker">ซ้อมข้อสอบ · คนละคะแนนกับบทเรียน</p>
+      <p class="kicker">ข้อสอบคือบอส ไม่ใช่หลักสูตรใหม่</p>
+      <p class="note">ใช้คำที่เล่นมาแล้ว ถามแบบข้อสอบ พลาดแล้วคำนั้นกลับไปหากบ ไม่โชว์คะแนนให้ตกใจ</p>
       <div class="tiles" id="exams"></div>
     </div>
   </section>
@@ -204,16 +224,42 @@ nav button[aria-current="page"]{background:#dff8ea;color:#0c6b52}
 const words = [
   {en:"cat", th:"แมว", ipa:"/kæt/", sentence:"This is a cat.", gloss:"นี่คือแมว", photo:"🐈"},
   {en:"dog", th:"สุนัข", ipa:"/dɔg/", sentence:"This is a dog.", gloss:"นี่คือสุนัข", photo:"🐕"},
-  {en:"bird", th:"นก", ipa:"/bɝd/", sentence:"This is a bird.", gloss:"นี่คือนก", photo:"🐦"}
+  {en:"bird", th:"นก", ipa:"/bɝd/", sentence:"This is a bird.", gloss:"นี่คือนก", photo:"🐦"},
+  {en:"fish", th:"ปลา", ipa:"/fɪʃ/", sentence:"This is a fish.", gloss:"นี่คือปลา", photo:"🐟"},
+  {en:"horse", th:"ม้า", ipa:"/hɔrs/", sentence:"This is a horse.", gloss:"นี่คือม้า", photo:"🐴"},
+  {en:"book", th:"หนังสือ", ipa:"/bʊk/", sentence:"This is a book.", gloss:"นี่คือหนังสือ", photo:"📕"},
+  {en:"pen", th:"ปากกา", ipa:"/pen/", sentence:"This is a pen.", gloss:"นี่คือปากกา", photo:"🖊️"},
+  {en:"bag", th:"กระเป๋า", ipa:"/bæg/", sentence:"This is a bag.", gloss:"นี่คือกระเป๋า", photo:"👜"},
+  {en:"water", th:"น้ำ", ipa:"/wɔtər/", sentence:"I drink water.", gloss:"ฉันดื่มน้ำ", photo:"💧"},
+  {en:"milk", th:"นม", ipa:"/mɪlk/", sentence:"I like milk.", gloss:"ฉันชอบนม", photo:"🥛"}
 ]
-const lessons = ["มื้อเช้า","สิ่งที่ทำ","ของใช้","สัตว์เลี้ยง","สี"]
+const worlds = [
+  ["A1","ชีวิตประจำวัน","เปิดอยู่ · 30 คำในเกม","หนึ่งรอบเลือก 10–30 คำ", false],
+  ["A2","รอบตัว","ล็อก","เปิดเมื่อผ่าน A1", true],
+  ["B1","งานและความคิด","ล็อก","ผ่านแล้วเปิดบอส TOEIC กับ KMITL-TEP", true],
+  ["B2","อธิบายเหตุผล","ล็อก","ผ่านแล้วเปิดบอส IELTS", true],
+  ["C1","ข่าวและความคิด","ล็อก","คำวิชาการจากคลัง IELTS", true],
+  ["C2","อ่านงานยาก","ล็อก","เรื่องอ่านยาวเปิดที่โลกนี้", true]
+]
+const exams = [
+  ["TOEIC","เปิดที่โลก B1","ใช้คำทำงานที่เล่นแล้ว"],
+  ["KMITL-TEP","เปิดที่โลก B1","ถามสั้นแบบข้อสอบ"],
+  ["IELTS","เปิดที่โลก B2","ใช้คำอธิบายเหตุผล"],
+  ["TOEFL","เปิดที่โลก C1","ฟังบรรยายจากคำที่รู้จัก"]
+]
 const drills = ["จับคู่","เรียงประโยค","ฝึกสะกดคำ","ทบทวนคำที่พลาด","ฟังแล้วเลือก","Crossword"]
-const exams = ["TOEIC","IELTS","TOEFL","KMITL-TEP"]
+const beats = ["ฟัง","พูด","คุย","สะกด","เขียน"]
 const sentences = [
   ["รถไฟออกตอนเก้าโมง", ["The","train","leaves","at","nine."]],
   ["ฉันดื่มน้ำทุกวัน", ["I","drink","water","every","day."]]
 ]
-let card = 1
+let roundSize = 10
+let card = 0
+let step = 0
+let spoke = false
+let talked = false
+let spelled = false
+let wrote = false
 let sentence = 0
 const screens = ["home","lesson","map","practice","order","exam"]
 function show(id){
@@ -227,27 +273,119 @@ function show(id){
 }
 function renderWord(){
   const word = words[card]
-  document.getElementById("word").textContent = word.en
-  document.getElementById("phonetic").textContent = "เสียงอ่าน " + word.ipa
-  document.getElementById("meaning").innerHTML = word.th + " <small>(คำนาม)</small>"
-  document.getElementById("sentence").textContent = word.sentence
-  document.getElementById("gloss").textContent = word.gloss
-  document.getElementById("photo").textContent = word.photo
-  document.getElementById("back").disabled = card === 0
-  document.getElementById("nextWord").textContent = card === words.length - 1 ? "เล่นเกมท้ายบท" : "คำถัดไป →"
+  spoke = talked = spelled = wrote = false
+  step = 0
+  document.getElementById("steps").innerHTML = beats.map((_, index) => `<i class="${index === 0 ? "on" : ""}"></i>`).join("")
+  paintBeat()
+}
+function paintBeat(){
+  const word = words[card]
+  const label = document.getElementById("stepLabel")
+  const beat = document.getElementById("beat")
+  const next = document.getElementById("stepNext")
+  document.getElementById("steps").querySelectorAll("i").forEach((bar, index) => {
+    bar.className = index < step ? "done" : index === step ? "on" : ""
+  })
+  label.textContent = "คำที่ " + (card + 1) + " / " + roundSize + " · " + beats[step]
+  next.disabled = false
+  if(step === 0){
+    beat.innerHTML = `<div class="photo">${word.photo}</div><h1>${word.en}</h1><p class="sound">เสียงอ่าน ${word.ipa} · ${word.th}</p><button class="listen" type="button">ฟังกบพูด</button>`
+    next.textContent = "ต่อไป"
+  }else if(step === 1){
+    beat.innerHTML = `<h1>${word.en}</h1><p class="note">พูดตามกบได้เลย ไม่มีคะแนน แค่ให้ปากได้ขยับ</p><button class="lip" id="speak" type="button">พูดตาม</button><p class="ok" id="heard"></p>`
+    next.disabled = !spoke
+    next.textContent = "ต่อไป"
+    document.getElementById("speak").onclick = () => {
+      spoke = true
+      document.getElementById("heard").textContent = "กบได้ยินแล้ว เก่งมาก"
+      next.disabled = false
+    }
+  }else if(step === 2){
+    const other = word.en === "fish" ? "bird" : "fish"
+    beat.innerHTML = `<div class="bubble">Do you have a ${word.en}?</div><button class="listen choice" data-say="yes" type="button">Yes, I have a ${word.en}.</button><button class="listen choice" data-say="no" type="button">Yes, I have a ${other}.</button><p class="ok" id="chat"></p>`
+    next.disabled = !talked
+    next.textContent = "ต่อไป"
+    beat.onclick = event => {
+      const choice = event.target.closest("[data-say]")
+      if(!choice) return
+      const good = choice.dataset.say === "yes"
+      document.getElementById("chat").textContent = good ? "กบยิ้มแล้ว ประโยคนี้ใช้ได้" : "กบเอียงหัว ลองอีกประโยค"
+      if(good){ choice.classList.add("right"); talked = true; next.disabled = false }
+    }
+  }else if(step === 3){
+    const letters = word.en.toUpperCase().split("")
+    const tiles = [...letters, "X"].sort()
+    beat.innerHTML = `<p class="note">เรียงตัวอักษรของ ${word.th}</p><div class="picked" id="spellOut"></div><div class="bank" id="spellBank"></div><p class="ok" id="spellStatus"></p>`
+    next.disabled = !spelled
+    next.textContent = "ต่อไป"
+    const bank = document.getElementById("spellBank")
+    tiles.forEach(letter => {
+      const button = document.createElement("button")
+      button.className = "chip"
+      button.type = "button"
+      button.textContent = letter
+      button.onclick = () => {
+        if(spelled) return
+        button.disabled = true
+        const chosen = document.createElement("button")
+        chosen.className = "chip"
+        chosen.type = "button"
+        chosen.textContent = letter
+        chosen.onclick = () => { chosen.remove(); button.disabled = false; document.getElementById("spellStatus").textContent = "" }
+        document.getElementById("spellOut").append(chosen)
+        const built = [...document.getElementById("spellOut").children].map(item => item.textContent).join("")
+        if(built === word.en.toUpperCase()){
+          spelled = true
+          document.getElementById("spellStatus").textContent = "ครบแล้ว " + word.en
+          next.disabled = false
+        }
+      }
+      bank.append(button)
+    })
+  }else{
+    const target = word.sentence.replace(/\.$/, "").split(" ")
+    const sticker = target.includes("a") || target.includes("an") ? (target.includes("an") ? "an" : "a") + " + คำนาม" : "ประโยคสั้นคำเดียวพอ"
+    beat.innerHTML = `<span class="sticker">${sticker}</span><p class="note">เรียงเป็นประโยค ไม่ต้องเขียนเองทั้งบรรทัด</p><div class="picked" id="writeOut"></div><div class="bank" id="writeBank"></div><p class="ok" id="writeStatus"></p>`
+    next.disabled = !wrote
+    next.textContent = card + 1 >= Math.min(roundSize, words.length) && roundSize > words.length ? "รอบนี้ยังไปต่อในคลัง" : card + 1 >= Math.min(roundSize, words.length) ? "จบรอบ กลับแผนที่" : "คำถัดไป"
+    const parts = word.sentence.replace(/\.$/, "").split(" ").concat(".")
+    const bank = document.getElementById("writeBank")
+    parts.slice().sort(() => Math.random() - .5).forEach(part => {
+      const button = document.createElement("button")
+      button.className = "chip"
+      button.type = "button"
+      button.textContent = part
+      button.onclick = () => {
+        if(wrote) return
+        button.disabled = true
+        const chosen = document.createElement("button")
+        chosen.className = "chip"
+        chosen.type = "button"
+        chosen.textContent = part
+        chosen.onclick = () => { chosen.remove(); button.disabled = false }
+        document.getElementById("writeOut").append(chosen)
+        const built = [...document.getElementById("writeOut").children].map(item => item.textContent).join(" ")
+        if(built === word.sentence.replace(/\.$/, "").split(" ").concat(".").join(" ")){
+          wrote = true
+          document.getElementById("writeStatus").textContent = word.sentence + " · " + word.gloss
+          next.disabled = false
+        }
+      }
+      bank.append(button)
+    })
+  }
 }
 function renderNodes(){
-  document.getElementById("nodes").innerHTML = lessons.map((name, index) => {
-    const state = index < 3 ? "done" : index === 3 ? "now" : ""
-    const mark = index < 3 ? "✓" : index + 1
-    return `<button class="node ${state}" type="button" data-node="${index}"><i>${mark}</i><span>บทที่ ${index + 1} · ${name}</span></button>`
+  document.getElementById("nodes").innerHTML = worlds.map((world, index) => {
+    const [level, name, state, plan, locked] = world
+    return `<button class="node ${locked ? "lock" : "now"}" type="button" data-world="${index}" ${locked ? "disabled" : ""}><i>${level}</i><span>${name}<br><small>${state} · ${plan}</small></span></button>`
   }).join("")
 }
 function renderPractice(){
   document.getElementById("practiceTiles").innerHTML = drills.map(name => `<button type="button" data-drill="${name}">${name}</button>`).join("")
 }
 function renderExams(){
-  document.getElementById("exams").innerHTML = exams.map(name => `<button type="button">${name}<br><small>5 ข้อ</small></button>`).join("")
+  document.getElementById("exams").innerHTML = exams.map(([name, when, how]) => `<button class="lock" type="button" disabled>${name}<br><small>${when}<br>${how}</small></button>`).join("")
 }
 function renderOrder(){
   const [thai, parts] = sentences[sentence % sentences.length]
@@ -277,16 +415,29 @@ function renderOrder(){
     bank.append(button)
   })
 }
-document.getElementById("resume").onclick = () => { card = 1; renderWord(); show("lesson") }
-document.getElementById("nextWord").onclick = () => {
-  if(card < words.length - 1){ card += 1; renderWord() }
-  else show("map")
+function setRound(size){
+  roundSize = size
+  document.getElementById("bannerCount").textContent = "คำที่ 1 / " + size + " · ไม่ต้องจำทั้งคลังวันนี้"
+  document.getElementById("resumeSize").textContent = size + " คำ · ฟัง พูด คุย สะกด เขียน"
+  for(const button of document.querySelectorAll("#lengths button")){
+    button.setAttribute("aria-pressed", button.dataset.size === String(size) ? "true" : "false")
+  }
 }
-document.getElementById("back").onclick = () => { if(card > 0){ card -= 1; renderWord() } }
+document.getElementById("lengths").onclick = event => {
+  const choice = event.target.closest("[data-size]")
+  if(choice) setRound(Number(choice.dataset.size))
+}
+document.getElementById("resume").onclick = () => { card = 0; renderWord(); show("lesson") }
+document.getElementById("stepNext").onclick = () => {
+  if(step < beats.length - 1){ step += 1; paintBeat(); return }
+  const playable = Math.min(roundSize, words.length)
+  if(card + 1 < playable){ card += 1; renderWord(); return }
+  show("map")
+}
 document.getElementById("nodes").onclick = event => {
-  const node = event.target.closest("[data-node]")
-  if(!node || node.dataset.node !== "3") return
-  card = 1
+  const world = event.target.closest("[data-world]")
+  if(!world || world.dataset.world !== "0") return
+  card = 0
   renderWord()
   show("lesson")
 }
